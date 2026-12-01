@@ -2842,7 +2842,7 @@ $(eval $(call COMPOSER_RESERVED_DOITALL_ENV,$(TESTING)))
 ### {{{3 YAML Configuration
 ########################################
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP
+#WORKING:FIX:FORMAT
 #	remove "_" underscores from the few keys that have them
 #		auto_update needs some thought for a new name...
 #		might be worth keeping the variables/values the same...?
@@ -3647,8 +3647,6 @@ endif
 
 #> update: WILDCARD_YML
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP:DEPS
-
 override $(COMPOSER_PANDOC)-dependencies = $(strip $(filter-out $(3),\
 	$(COMPOSER) \
 	$(CUSTOM_PUBLISH_SH) \
@@ -3833,8 +3831,6 @@ endif
 
 #> update: $(PUBLISH)-library-$(@)
 #> update: library.folder
-
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP:DEPS
 
 override COMPOSER_LIBRARY_AUTO_UPDATE	:=
 #>		$(foreach RECURSIVE,$(COMPOSER_RECURSIVE),\
@@ -9268,7 +9264,7 @@ variables:
 
 ########################################
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST
+#WORKING:FIX:TESTING:CLISTVAR
 #	add a test for library metatitle entries
 
   $(PUBLISH)-nav-top:
@@ -11380,7 +11376,7 @@ _EOF_
 # x $(PUBLISH)-select 1+@		file path || function name + null || function arguments
 # x $(PUBLISH)-*
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
+#WORKING:FIX:TESTING:CLISTVAR:DIGEST
 #	COMPOSER_FILE[[=S]
 function $(PUBLISH)-file {
 	if [ -n "$${DIGEST_MARKDOWN}" ]; then
@@ -11431,7 +11427,7 @@ function $(PUBLISH)-file {
 # 1 file path || function name
 # @ null || function arguments
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
+#WORKING:FIX:TESTING:CLISTVAR:DIGEST
 #	COMPOSER_FILE[[=S]
 #	this metainfo-block is not accounting for c_list_match...?
 function $(PUBLISH)-select {
@@ -17259,7 +17255,7 @@ $(CONFIGS)-$(TARGETS)$(.)$(1): $(addprefix $(CONFIGS)-$(TARGETS)$(.)$(1)$(TOKEN)
 $(CONFIGS)-$(TARGETS)$(.)$(1):
 	@$$(ECHO) ""
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
+#WORKING:FIX:TESTING:CLISTVAR:DIGEST
 #	need to work out a better dependencies mechanism than just -nt... it doesn't account for c_list_match...
 
 .PHONY: $(CONFIGS)-$(TARGETS)$(.)$(1)$(TOKEN)%
@@ -18147,7 +18143,7 @@ override $(PUBLISH)-$(PUBLISH)-helpers = \
 #### {{{4 $(PUBLISH)-$(PUBLISH)-metainfo
 ########################################
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
+#WORKING:FIX:TESTING:CLISTVAR:DIGEST
 #	this metainfo-block is not accounting for c_list_match...?
 
 override $(PUBLISH)-$(PUBLISH)-metainfo = \
@@ -18361,9 +18357,6 @@ override $(PUBLISH)-$(PUBLISH)-readtime-done = \
 ### {{{3 $(PUBLISH)-cache
 ########################################
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
-#	cache output is once again showing up before headers on a file.extension call...
-
 $($(PUBLISH)-cache): $(call $(COMPOSER_PANDOC)-dependencies)
 $($(PUBLISH)-cache): $($(PUBLISH)-caches)
 $($(PUBLISH)-cache):
@@ -18443,8 +18436,6 @@ endif
 ########################################
 
 #> update: $(PUBLISH)-library-$(@)
-
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP:DEPS
 
 .PHONY: $(PUBLISH)-library-done
 $(PUBLISH)-library-done:
@@ -18538,13 +18529,14 @@ override $(PUBLISH)-$(COMPOSER_YML) = { \
 
 #> $(PUBLISH)-library-metadata > $(PUBLISH)-library-metadata-$(@) > $(PUBLISH)-library-metadata-create
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST
+#WORKING:FIX:TESTING:CLISTVAR
 #	consider creating some macros for *everything*... doing a lot of copy/pasta...
 #	add a file to site-template-+test that has metadata, but not a title... want to see "empty" come through...
 #	use PUBLISH_META(TITL|DATE) instead of title/date everywhere... along with $(KEY_NULL) instead of null...
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP:DEPS
+#WORKING:FIX:TESTING:CLISTVAR:DIGEST
 #	need to turn this into a *-glob pattern like digest/sitemap, to force rebuilds on new/updated files...
+#	also, this code can be tighted up, just like sitemap... particularly the metadata-create FILE*= madness...
 #	how does that play with COMPOSER_LIBRARY_AUTO_UPDATE though...?
 #	test final solution with site-library, to ensure that digest/sitemap are both working correctly... particularly sitemap...
 
@@ -18607,13 +18599,9 @@ $($(PUBLISH)-library-metadata):
 ##### {{{5 $(PUBLISH)-library-metadata-create
 ########################################
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
-#	this metainfo-block does not have full paths for $FILELIST...
-
 #> update: title / date / metalist:*
 #> update: YQ_WRITE.*title
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP
 override $(PUBLISH)-library-metadata-create = \
 	FILEPATH="$$($(ECHO) "$(2)" | $(SED) "s|^(.+)$(TOKEN)(.+)$(TOKEN)$(TOKEN)(.+)|\1\2|g")"; \
 	FILEBASE="$$($(ECHO) "$(2)" | $(SED) "s|^(.+)$(TOKEN)(.+)$(TOKEN)$(TOKEN)(.+)|\1|g")"; \
@@ -18871,7 +18859,6 @@ override $(PUBLISH)-library-digest-glob :=
 override $(PUBLISH)-library-digest-files :=
 override $(PUBLISH)-library-digests-glob :=
 override $(PUBLISH)-library-digests-files :=
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP:DEPS
 ifneq ($(and \
 	$(COMPOSER_LIBRARY_AUTO_UPDATE) ,\
 	$(filter-out $(PUBLISH)-library-sitemap,$(MAKECMDGOALS)) \
@@ -18880,7 +18867,7 @@ ifneq ($(wildcard $($(PUBLISH)-library-index)),)
 #> update: $(HEADERS)-note.*$(_H)
 $(info $(shell $(call $(HEADERS)-note,$(CURDIR),$(_H)$(COMPOSER_LIBRARY),$(PUBLISH)-digest)))
 #>		$(PUBLISH_METATITL)
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
+#WORKING:FIX:TESTING:CLISTVAR:DIGEST
 #	mixed make/shell syntax can be improved, here...
 #	use a double $(TOKEN) before the tags, just like $(COMPOSER)$(.)COMPOSER_EXPORTS_* ...
 override $(PUBLISH)-library-digest-glob := $(shell \
@@ -18932,10 +18919,6 @@ $(foreach FILE,$($(PUBLISH)-library-digests-glob),\
 endif
 endif
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
-#	want this target to work directly, just like sitemap...!?
-#	thoroughly evaluate commented dependencies below...
-
 .PHONY: $(PUBLISH)-library-digest
 ifneq ($(and \
 	$(filter $(MAKELEVEL),0) ,\
@@ -18980,8 +18963,6 @@ override $(PUBLISH)-library-digest-file = \
 
 #> update: YQ_WRITE.*title
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
-
 $($(PUBLISH)-library-digest-src): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
 #>$($(PUBLISH)-library-digest-src): $($(PUBLISH)-library-digest-files)
 #>$($(PUBLISH)-library-digest-src): $($(PUBLISH)-library-digests-files)
@@ -19014,8 +18995,6 @@ $($(PUBLISH)-library-digest-src):
 
 #> update: title / date / metalist:*
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
-
 $($(PUBLISH)-library-digest-files): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
 #>$($(PUBLISH)-library-digest-files): $($(PUBLISH)-library-digests-files)
 $($(PUBLISH)-library-digest-files): $(call $(PUBLISH)-library-digest-vars,lists)
@@ -19023,7 +19002,7 @@ $($(PUBLISH)-library-digest-files):
 #>	@$(call $(HEADERS)-note,$(@),*,$(PUBLISH)-digest)
 	@$(ECHO) "" >$(@).$(COMPOSER_BASENAME)
 #>			$(ECHO) "$(PUBLISH_METATITL): \"$$($(call $(PUBLISH)-library-index-title,$(TYPE),$(NAME)))\"\n";
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
+#WORKING:FIX:TESTING:CLISTVAR:DIGEST
 #	break out the overrides into macros, like sitemap...
 #	adding a double $(TOKEN) above will make this much cleaner and easier to read...
 	@shopt -s lastpipe; \
@@ -19067,7 +19046,7 @@ override $(PUBLISH)-library-digest-create = \
 	fi; \
 	$(ECHO) "$(_D)"
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
+#WORKING:FIX:TESTING:CLISTVAR:DIGEST
 #	this metainfo-block does not have full paths for $FILELIST...
 
 override $(PUBLISH)-library-digest-run = \
@@ -19095,7 +19074,7 @@ override $(PUBLISH)-library-digest-run = \
 
 #> update: title / date / metalist:*
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
+#WORKING:FIX:TESTING:CLISTVAR:DIGEST
 #	why does the configuration options table break in the config/index.md source-to-digest-to-html process...?
 #	give this code a good read, for speed and readability...
 
@@ -19207,8 +19186,6 @@ $($(PUBLISH)-library-digests-files):
 
 #> update: $(PUBLISH)-library-$(@)
 #WORKING:FIX:TESTING:CLIST
-#	remove actual filenames from sitemap... it should be a simple table with one column for the metadata/filename...
-#	to that end, should sorting be based on title or filename, and should this be configurable... how are we doing it now...
 #> update: $(CONFIGS)$(.)COMPOSER_.*
 
 override $(PUBLISH)-library-sitemap-vars = \
@@ -19218,7 +19195,6 @@ override $(PUBLISH)-library-sitemap-vars = \
 
 override $(PUBLISH)-library-sitemap-glob :=
 override $(PUBLISH)-library-sitemap-files :=
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP:DEPS
 ifneq ($(and \
 	$(COMPOSER_LIBRARY_AUTO_UPDATE) ,\
 	$(filter-out $(PUBLISH)-library-digest,$(MAKECMDGOALS)) \
@@ -19385,10 +19361,6 @@ $($(PUBLISH)-library-sitemap-src):
 ##### {{{5 $(PUBLISH)-library-sitemap-files
 ########################################
 
-#WORKING:FIX:TESTING:CLIST
-#> update: $(CONFIGS)$(.)COMPOSER_.*
-
-#WORKING:FIX:TESTING:CLISTVAR
 #> update: $(PUBLISH)-library-$(@)
 
 $($(PUBLISH)-library-sitemap-files): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
@@ -19442,16 +19414,17 @@ override $(PUBLISH)-library-sitemap-create = \
 		if [ "$${PIPESTATUS[0]}" != "0" ]; then exit 1; fi; \
 	$(ECHO) "$(_D)"
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP
+#WORKING:FIX:TESTING:CLISTVAR:DIGEST:SITEMAP
 #	readme.txt ends up with "--"... can't we try to parse it...?
 #		is there any case where we want "--" instead of a "no metadata" output...?
 #		this should probably be only for unknown file types, which we then need to add an example to the site... (or just convert readme.txt into a different extension...)
 #	need a sitemap fail condition for failed symlinks, yes..?
 #		need a test for redirect/sitemap excludes headers...
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
+#WORKING:FIX:FORMAT
 #	need to clean up all the "update" comments, now that everything is refactored...
 #	for example, TYPE_TARGETS no longer has any bearing here... we are all equal in the eyes of...
+
 #> update: TYPE_TARGETS
 override $(PUBLISH)-library-sitemap-run = \
 	ROOT="$(ROOT)"; \
@@ -19490,7 +19463,7 @@ override $(PUBLISH)-library-sitemap-run = \
 
 #> update: $(PUBLISH)-library-sort-yq
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST
+#WORKING:FIX:TESTING:CLISTVAR
 #>	| .[].\"$(COMPOSER_CMS)\".\"$(KEY_DATE)\" |= .\"$(COMPOSER_CMS)\".\"$(KEY_DATE_PARSE)\" \
 #>	| .[] |= pick([ \
 #>		\"\"$(COMPOSER_CMS)\".$(KEY_DATE)\", \
@@ -19724,7 +19697,7 @@ endif
 
 #> update: del(.*)
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST
+#WORKING:FIX:TESTING:CLISTVAR
 #		del(.\"$(COMPOSER_CMS)\") \
 #		| .\"$(1)\" \
 #		| del(.\"$(KEY_UPDATED)\") \
@@ -19769,7 +19742,7 @@ override $(PUBLISH)-$(PRINTER)-$(TARGETS) = \
 ### {{{3 $(PUBLISH)-$(EXAMPLE)
 ########################################
 
-#WORKING:FIX:TESTING:CLISTVAR:LIST
+#WORKING:FIX:TESTING:CLISTVAR
 #	add a breaking test to verify that COMPOSER_DEPENDS works correctly, particularly with COMPOSER_LIBRARY_AUTO_UPDATE
 #	what we need to see is: what about *.md files that are *constructed* in a lower directory?
 
