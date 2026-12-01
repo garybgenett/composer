@@ -998,9 +998,6 @@ override LIBRARY_AUTO_UPDATE		:= $(KEY_NULL)
 override LIBRARY_AUTO_UPDATE_ALT	:= 1
 override LIBRARY_AUTO_UPDATE_MOD	:= $(LIBRARY_AUTO_UPDATE_ALT)
 
-override LIBRARY_ANCHOR_LINKS		:= 1
-override LIBRARY_ANCHOR_LINKS_ALT	:= $(LIBRARY_ANCHOR_LINKS)
-override LIBRARY_ANCHOR_LINKS_MOD	:= $(KEY_NULL)
 override LIBRARY_APPEND			= $(KEY_NULL)
 override LIBRARY_APPEND_ALT		= $(PUBLISH_CMD_ROOT)/$(word 3,$(PUBLISH_DIRS))/$(PUBLISH_FILE_APPEND)
 #> update: $(COMPOSER_DOITALL_$(PUBLISH)-$(EXAMPLE)),$(TESTING)
@@ -1041,8 +1038,8 @@ override LIBRARY_SITEMAP_TITLE		:= Site Map
 override LIBRARY_SITEMAP_TITLE_ALT	:= Directory
 override LIBRARY_SITEMAP_TITLE_MOD	:= $(KEY_NULL)
 override LIBRARY_SITEMAP_EXCLUDE	= $(KEY_NULL)
-override LIBRARY_SITEMAP_EXCLUDE_ALT	= $(PUBLISH_REDIRECT_FILE).*
-override LIBRARY_SITEMAP_EXCLUDE_MOD	= $(PUBLISH_REDIRECT_EXCLUDE_ALT) $(PUBLISH_REDIRECT_FILE)$(_)$(call /,$(TESTING)).*
+override LIBRARY_SITEMAP_EXCLUDE_ALT	= $(PUBLISH_SITEMAP_FILE).*
+override LIBRARY_SITEMAP_EXCLUDE_MOD	= $(LIBRARY_SITEMAP_EXCLUDE_ALT) $(PUBLISH_SITEMAP_FILE)$(_)$(call /,$(TESTING)).*
 override LIBRARY_SITEMAP_EXPANDED	:= $(SPECIAL_VAL)
 override LIBRARY_SITEMAP_EXPANDED_ALT	:= $(KEY_NULL)
 override LIBRARY_SITEMAP_EXPANDED_MOD	:= 2
@@ -1642,7 +1639,8 @@ override PROCPS = \
 	$(eval override PROCPS_LDIR += $(filter-out $(PROCPS_LDIR),$(realpath $(PROCPS_LDIR)))) \
 	$(eval override PROCPS_LIST := $(if $(3),$(sort $(patsubst $(PHANTOM),$(PROCPS_TARGETS),$(3))),$(SPECIAL_VAL))) \
 	$(call $(HEADERS)-action,$(filter-out $(SPECIAL_VAL),$(PROCPS_LIST)),,,$(PROCPS_MAIN),1); \
-	$(TABLE_M2) "$(_C)[GNU Make]"		"$(_M)$$($(PS) -C $(DOMAKE)		| $(WC))"; \
+	$(TABLE_M2) "$(_C)[GNU Bash]"		"$(_M)$$($(PS) -C $(notdir $(BASH))	| $(WC))"; \
+	$(TABLE_M2) "$(_C)[GNU Make]"		"$(_M)$$($(PS) -C $(notdir $(MAKE))	| $(WC))"; \
 	$(TABLE_M2) "$(_C)[$(PANDOC_NAME)]"	"$(_M)$$($(PS) -C $(notdir $(PANDOC))	| $(WC))"; \
 	$(TABLE_M2) "$(_C)[$(YQ_NAME)]"		"$(_M)$$($(PS) -C $(notdir $(YQ))	| $(WC))"; \
 	$(call NEWLINE) \
@@ -2502,14 +2500,10 @@ override COMPOSER_OPTIONS_MAXLIST := \
 ### {{{3 Publish
 ########################################
 
-#> update: includes duplicates
-override NOTHING			:= $(.)null
-
 override define COMPOSER_OPTIONS_PUBLISH =
 override COMPOSER_INCLUDE := $(call COMPOSER_CONV,$$(COMPOSER_ROOT),$(call COMPOSER_CONV,$$(COMPOSER_DIR),$(shell $(call ENV_MAKE) --directory $(COMPOSER_LIBRARY_ROOT) $(CONFIGS)$(.)COMPOSER_INCLUDES_DIRS),,1,1),1,1,1) $$(CURDIR)
-override COMPOSER_DEPENDS :=
 override COMPOSER_FILEEXT := $(COMPOSER_FILEEXT_DEFAULT)
-override COMPOSER_TARGETS :=
+override COMPOSER_TARGETS := $(PHANTOM)
 override COMPOSER_SUBDIRS := $(NOTHING)
 override c_site := 1
 override c_type := $(EXTN_HTML)
@@ -2848,9 +2842,14 @@ $(eval $(call COMPOSER_RESERVED_DOITALL_ENV,$(TESTING)))
 ### {{{3 YAML Configuration
 ########################################
 
-override COMPOSER_YML_DATA_SKEL_COMMENT	:= 3
+#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP
+#	remove "_" underscores from the few keys that have them
+#		auto_update needs some thought for a new name...
+#		might be worth keeping the variables/values the same...?
 
 #> update: title / date / metalist:*
+
+override COMPOSER_YML_DATA_SKEL_COMMENT	:= 3
 
 #>$(PUBLISH_METATAGS): {
 #>  title:				"$(PUBLISH_METATAGS_TITLE)",
@@ -2936,7 +2935,6 @@ override define COMPOSER_YML_DATA_SKEL =
       auto_update:			$(LIBRARY_AUTO_UPDATE),
     },
     pages: {
-      anchor_links:			$(LIBRARY_ANCHOR_LINKS),
       append:				[ $(call COMPOSER_YML_ARRAY,$(LIBRARY_APPEND),1) ],
     },
     digest: {
@@ -3090,8 +3088,8 @@ endif
 override $(PUBLISH)-library		:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/$(PUBLISH)-library
 override $(PUBLISH)-library-metadata	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/_metadata.yml
 override $(PUBLISH)-library-index	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/_index.yml
-override $(PUBLISH)-library-digest	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/index$(COMPOSER_FILEEXT_DEFAULT)
-override $(PUBLISH)-library-digest-src	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/index-include$(COMPOSER_FILEEXT_SPECIAL)
+override $(PUBLISH)-library-digest	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/digest$(COMPOSER_FILEEXT_DEFAULT)
+override $(PUBLISH)-library-digest-src	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/digest-include$(COMPOSER_FILEEXT_SPECIAL)
 override $(PUBLISH)-library-digest-dir	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/digest
 override $(PUBLISH)-library-sitemap	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/sitemap$(COMPOSER_FILEEXT_DEFAULT)
 override $(PUBLISH)-library-sitemap-src	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/sitemap-include$(COMPOSER_FILEEXT_SPECIAL)
@@ -3141,26 +3139,6 @@ override COMPOSER_YML_DATA_METALIST = $(shell \
 	| $(YQ_WRITE) "keys | .[]" \
 	| $(call COMPOSER_YML_DATA_PARSE) \
 )
-
-########################################
-### {{{3 Library Auto Update
-########################################
-
-#> update: library.folder
-
-override COMPOSER_LIBRARY_AUTO_UPDATE	:=
-ifneq ($(and \
-	$(c_site) ,\
-	$(COMPOSER_LIBRARY) ,\
-	$(filter-out $(CURDIR),$(COMPOSER_LIBRARY)) \
-),)
-ifneq ($(or \
-	$(call COMPOSER_YML_DATA_VAL,library.folder.auto_update) ,\
-	$(filter $(DOFORCE),$(COMPOSER_DOITALL_$(PUBLISH))) ,\
-),)
-override COMPOSER_LIBRARY_AUTO_UPDATE	:= 1
-endif
-endif
 
 #######################################
 ### {{{3 Build Script
@@ -3260,6 +3238,7 @@ override PUBLISH_SH_LOCAL := \
 	COMPOSER_ROOT_REGEX \
 	COMPOSER_ROOT_PATH \
 	COMPOSER_LIBRARY_PATH \
+	COMPOSER_LIBRARY_METADATA \
 	COMPOSER_LIBRARY_INDEX \
 
 #>		$(filter-out $(TOKEN),$(PUBLISH_SH_GLOBAL))
@@ -3270,9 +3249,10 @@ override PUBLISH_SH_RUN = \
 		$(if $(filter $(FILE),YQ_WRITE),			$(FILE)="$(subst ",,$($(FILE)))" ,\
 		$(if $(filter $(FILE),YQ_WRITE_FILE),			$(FILE)="$(subst ",,$($(FILE)))" ,\
 		$(if $(filter $(FILE),COMPOSER_YML_DATA),		$(FILE)='$(call YQ_EVAL_DATA_FORMAT,$($(FILE)))' ,\
+		$(if $(filter $(FILE),COMPOSER_LIBRARY_METADATA),	$(FILE)="$($(PUBLISH)-library-metadata)" ,\
 		$(if $(filter $(FILE),COMPOSER_LIBRARY_INDEX),		$(FILE)="$($(PUBLISH)-library-index)" ,\
 		$(FILE)="$($(FILE))" \
-		)))) \
+		))))) \
 	) \
 	COMPOSER_FILE="$(1)" \
 	$(BASH) -e $(if $(COMPOSER_DEBUGIT_ALL),-x) $(CUSTOM_PUBLISH_SH)
@@ -3299,6 +3279,7 @@ override PUBLISH_INDEX			:= index
 override PUBLISH_OUT_README		:= $(PUBLISH_CMD_ROOT)/../$(PUBLISH_INDEX).$(EXTN_HTML)
 
 override PUBLISH_REDIRECT_FILE		:= redirect
+override PUBLISH_SITEMAP_FILE		:= sitemap
 
 #> update: $(PUBLISH)-library-sort-yq
 #> update: PUBLISH_DATES_PARSE [4] = PUBLISH_PAGES_DATE_FORMAT
@@ -3666,54 +3647,42 @@ endif
 
 #> update: WILDCARD_YML
 
-#>			$(if $(4),,$(eval $($(PUBLISH)-cache-root)$(_)$(notdir $(2)): $($(PUBLISH)-cache-root)))
-#>			$($(PUBLISH)-caches)
+#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP:DEPS
+
 override $(COMPOSER_PANDOC)-dependencies = $(strip $(filter-out $(3),\
 	$(COMPOSER) \
+	$(CUSTOM_PUBLISH_SH) \
 	$(COMPOSER_INCLUDES) \
 	$(COMPOSER_YML_LIST) \
 	$(call PANDOC_FILES_OVERRIDE,,$(2),yml,$(4)) \
-	$(if $(filter $(1),$(PUBLISH)-cache),\
-		$(CUSTOM_PUBLISH_SH) \
-		$(if $(COMPOSER_LIBRARY_AUTO_UPDATE),\
-			$($(PUBLISH)-library) \
-		) \
-	) \
-	$(if $(filter $(1),$(PUBLISH)),\
-		$(if $(COMPOSER_LIBRARY),\
-			$(COMPOSER_LIBRARY)/$(MAKEFILE) \
-			$($(PUBLISH)-library-metadata) \
-			$($(PUBLISH)-library-index) \
-			$(INCLUDE_FILE_APPEND) \
-		) \
-		$(if $(filter-out $(CURDIR),$(COMPOSER_LIBRARY)),\
-			$(COMPOSER_CONTENTS_FILEEXT) \
-		) \
+	$(if $(and \
+		$(filter $(1),$(COMPOSER_LIBRARY)) ,\
+		$(COMPOSER_LIBRARY) \
+	),\
+		$(COMPOSER_LIBRARY)/$(MAKEFILE) \
+		$($(PUBLISH)-library-metadata) \
+		$($(PUBLISH)-library-index) \
+		$(INCLUDE_FILE_APPEND) \
 	) \
 	$(if $(and \
+		$(filter $(1),$(TYPE_HTML)) ,\
 		$(call c_variable,$(strip \
 			$(word 1,$(subst $(TOKEN), ,$(call PANDOC_FILES_SPLIT,$(2))))),$(strip \
 			$(word 2,$(subst $(TOKEN), ,$(call PANDOC_FILES_SPLIT,$(2))))),$(strip \
 			c_site),$(strip \
 			$(c_site))) \
-		,\
-		$(filter $(1),$(TYPE_HTML)) \
 	),\
 		$(if $(call PANDOC_FILES_OVERRIDE,,$(2),yml),\
 			$($(PUBLISH)-cache-root)$(_)$(notdir $(2)) \
-			$(if $(4),,$(eval $($(PUBLISH)-cache-root)$(_)$(notdir $(2)): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH)-cache))) \
+			$(if $(4),,$(eval $($(PUBLISH)-cache-root)$(_)$(notdir $(2)): $($(PUBLISH)-cache-root))) \
 			,\
 			$($(PUBLISH)-cache) \
+			$($(PUBLISH)-caches) \
 		) \
 		$(INCLUDE_FILE_HEADER) \
 		$(INCLUDE_FILE_FOOTER) \
 	) \
-	$(if $(filter-out \
-		$(PUBLISH)-cache \
-		$(PUBLISH) \
-		,\
-		$(1) \
-	),\
+	$(if $(filter-out $(1),$(COMPOSER_LIBRARY)),\
 		$(call $(COMPOSER_PANDOC)-c_list_match,$(1),$(2),,$(4)) \
 	) \
 ))
@@ -3863,14 +3832,57 @@ endif
 ########################################
 
 #> update: $(PUBLISH)-library-$(@)
+#> update: library.folder
 
+#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP:DEPS
+
+override COMPOSER_LIBRARY_AUTO_UPDATE	:=
+#>		$(foreach RECURSIVE,$(COMPOSER_RECURSIVE),\
+#>			$(RECURSIVE) \
+#>			$(RECURSIVE)-% \
+#>		)
+#>		$($(COMPOSER_PANDOC)-$(LISTING))
+#>		$($(COMPOSER_PANDOC)-$(TARGETS))
+#>	$(if $($(>)$($(COMPOSER_PANDOC)-$(LISTING))),,1)
+ifneq ($(and \
+	$(and \
+		$(c_site) ,\
+		$(COMPOSER_LIBRARY) ,\
+		$(filter-out $(CURDIR),$(COMPOSER_LIBRARY)) \
+	) ,\
+	$(or \
+		$(filter $(MAKELEVEL),0) ,\
+		$(filter $(CURDIR),$(COMPOSER_LIBRARY_ROOT)) ,\
+	) ,\
+	$(or \
+		$(call COMPOSER_YML_DATA_VAL,library.folder.auto_update) ,\
+		$(filter $(DOFORCE),$(COMPOSER_DOITALL_$(PUBLISH))) ,\
+	) ,\
+	$(filter \
+		$(PUBLISH)-library \
+		$(PUBLISH)-library-% \
+		$(foreach RECURSIVE,$(PUBLISH) $(DOITALL),\
+			$(RECURSIVE) \
+			$(RECURSIVE)-$(DOITALL) \
+			$(RECURSIVE)-$(DOFORCE) \
+		) \
+		,\
+		$(MAKECMDGOALS) \
+	) \
+),)
+override COMPOSER_LIBRARY_AUTO_UPDATE	:= 1
+endif
+
+#>	$($(PUBLISH)-library)
 ifneq ($(COMPOSER_LIBRARY_AUTO_UPDATE),)
 $($(COMPOSER_PANDOC)-$(LISTING)) \
 $($(COMPOSER_PANDOC)-$(TARGETS)) \
 $(addprefix $(PUBLISH)-$(SUBDIRS)-,$(COMPOSER_SUBDIRS_LISTING)) \
 $(addprefix $(DOITALL)-$(SUBDIRS)-,$(COMPOSER_SUBDIRS_LISTING)) \
+$($(PUBLISH)-cache) \
+$($(PUBLISH)-caches) \
 	: \
-	$($(PUBLISH)-library)
+	$(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
 endif
 
 ################################################################################
@@ -4204,7 +4216,6 @@ $(HELPOUT)-website_library_%:
 	@$(TABLE_M3) "$(_C)[folder.name]"			"#WORK"					"$(_N)\"$(_M)$(LIBRARY_FOLDER)$(_N)\""
 	@$(TABLE_M3) "$(_C)[folder.auto_update]"		"#WORK"					"$(_M)$(LIBRARY_AUTO_UPDATE)"
 	@$(TABLE_M3) "$(_F)#WORKING:YML#####123"		"$(_F)#WORKING:YML###############123"	"$(_F)#WORKING:YML#########123"
-	@$(TABLE_M3) "$(_C)[pages.anchor_links]"		"#WORK"					"$(_M)$(LIBRARY_ANCHOR_LINKS)"
 	@$(TABLE_M3) "$(_C)[pages.append]"			"#WORK"					"$(_N)[$(_D) $(subst ",\",$(call COMPOSER_YML_ARRAY,$(LIBRARY_APPEND),,1)) $(_N)]"
 	@$(TABLE_M3) "$(_F)#WORKING:YML#####123"		"$(_F)#WORKING:YML###############123"	"$(_F)#WORKING:YML#########123"
 	@$(TABLE_M3) "$(_C)[digest.title]"			"#WORK"					"$(_N)\"$(_M)$(LIBRARY_DIGEST_TITLE)$(_N)\""
@@ -6429,10 +6440,6 @@ $(call $(HELPOUT)-$(DOITALL)-section,folder.auto_update)
 
 #WORK
 
-$(call $(HELPOUT)-$(DOITALL)-section,pages.anchor_links)
-
-#WORK
-
 $(call $(HELPOUT)-$(DOITALL)-section,pages.append)
 
 #WORK
@@ -6986,7 +6993,6 @@ override define PUBLISH_PAGE_1_CONFIGS =
 |:---				|:------						$(if $(1),|:------)
 | [folder.name]			| `$(LIBRARY_FOLDER)`						$(if $(1),| `$(notdir $(PUBLISH_LIBRARY_ALT))`)
 | [folder.auto_update]		| `$(LIBRARY_AUTO_UPDATE)`						$(if $(1),| `$(LIBRARY_AUTO_UPDATE_ALT)`)
-| [pages.anchor_links]		| `$(LIBRARY_ANCHOR_LINKS)`							$(if $(1),| `$(LIBRARY_ANCHOR_LINKS_ALT)`)
 | [pages.append]		| `[ $(call COMPOSER_YML_ARRAY,$(LIBRARY_APPEND),1,1) ]`						$(if $(1),| `[ $(call COMPOSER_YML_ARRAY,$(LIBRARY_APPEND_ALT),1,1) ]`)
 | [digest.title]		| `$(LIBRARY_DIGEST_TITLE)`					$(if $(1),| `$(LIBRARY_DIGEST_TITLE_ALT)`)
 | [digest.continue]		| `$(LIBRARY_DIGEST_CONTINUE)`						$(if $(1),| `$(LIBRARY_DIGEST_CONTINUE_ALT)`)
@@ -7002,7 +7008,7 @@ override define PUBLISH_PAGE_1_CONFIGS =
 | [sitemap.expanded]		| `$(LIBRARY_SITEMAP_EXPANDED)`							$(if $(1),| `$(LIBRARY_SITEMAP_EXPANDED_ALT)`)
 | [sitemap.spacer]		| `$(LIBRARY_SITEMAP_SPACER)`							$(if $(1),| `$(LIBRARY_SITEMAP_SPACER_ALT)`)
 
-*(For this test site, the $(if $(1),default )library [folder.name] has been enabled as `$(notdir $(PUBLISH_LIBRARY))`.$(if $(1),  In this `$(word 3,$(PUBLISH_DIRS))` sub-directory$(COMMA) the [pages.anchor_links] option is not changed from default$(COMMA) in order to demonstrate how it produces different results for a library that is not in [COMPOSER_ROOT][$(.)composer_root].))*
+*(For this test site, the $(if $(1),default )library [folder.name] has been enabled as `$(notdir $(PUBLISH_LIBRARY))`.)*
 endef
 
 ########################################
@@ -7060,7 +7066,6 @@ $(foreach FILE,\
 	\
 	folder.name \
 	folder.auto_update \
-	pages.anchor_links \
 	pages.append \
 	digest.title \
 	digest.continue \
@@ -7075,8 +7080,6 @@ $(foreach FILE,\
 	sitemap.exclude \
 	sitemap.expanded \
 	sitemap.spacer \
-	\
-	$(.)composer_root \
 ,$(call NEWLINE)[$(FILE)]: $(PUBLISH_OUT_README)#$(shell $(call $(HELPOUT)-$(TARGETS)-format,$(FILE))))
 endef
 
@@ -7871,7 +7874,6 @@ endef
 #### {{{4 $(PUBLISH) Include: Library (Template: Include)
 ########################################
 
-#>$(call PUBLISH_PAGE_LIBRARY$(1))
 override define PUBLISH_PAGE_INCLUDE_EXAMPLE =
 ---
 $(PUBLISH_METATITL): $(LIBRARY_DIGEST_TITLE$(1))
@@ -7880,6 +7882,20 @@ $(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
 $(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
 ---
 $(PUBLISH_CMD_BEG) $(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY$(1))/$(notdir $($(PUBLISH)-library-digest-src)) $(PUBLISH_CMD_END)
+endef
+
+########################################
+#### {{{4 $(PUBLISH) Include: Library (Template: Sitemap)
+########################################
+
+override define PUBLISH_PAGE_SITEMAP_EXAMPLE =
+---
+$(PUBLISH_METATITL): $(LIBRARY_SITEMAP_TITLE$(1))
+$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
+$(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
+$(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
+---
+$(PUBLISH_CMD_BEG) $(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY$(1))/$(notdir $($(PUBLISH)-library-sitemap-src)) $(PUBLISH_CMD_END)
 endef
 
 ########################################
@@ -7912,6 +7928,22 @@ endef
 
 override define PUBLISH_PAGE_INCLUDE_ALT =
 $(call PUBLISH_PAGE_INCLUDE_EXAMPLE,_ALT)
+endef
+
+########################################
+#### {{{4 $(PUBLISH) Include: Library (Sitemap)
+########################################
+
+override define PUBLISH_PAGE_SITEMAP =
+$(call PUBLISH_PAGE_SITEMAP_EXAMPLE)
+endef
+
+########################################
+#### {{{4 $(PUBLISH) Include: Library (Sitemap Alternate)
+########################################
+
+override define PUBLISH_PAGE_SITEMAP_ALT =
+$(call PUBLISH_PAGE_SITEMAP_EXAMPLE,_ALT)
 endef
 
 ########################################
@@ -8320,7 +8352,9 @@ override define HEREDOC_COMPOSER_MK_PUBLISH_REDIRECT_FILE =
 $(PUBLISH_REDIRECT_FILE)-$(PUBLISH) \\
 $(PUBLISH_REDIRECT_FILE)-$(DOITALL) \\
 :
-	@$$(call $(COMPOSER_TINYNAME)-ln,\\
+	$(if $(1),@if [ ! -f "$$(COMPOSER_ROOT)/$(PUBLISH_EXAMPLE).$(EXTN_HTML)" ]; then \\
+		$(patsubst $(word 1,$(TOUCH)),$(notdir $(word 1,$(TOUCH))),$(TOUCH)) $$(COMPOSER_ROOT)/$(PUBLISH_EXAMPLE).$(EXTN_HTML); \\
+	fi\n\t)@$$(call $(COMPOSER_TINYNAME)-ln,\\
 		$$(COMPOSER_ROOT)/$(PUBLISH_EXAMPLE).$(EXTN_HTML) ,\\
 		$(PUBLISH_REDIRECT_FILE).$(EXTN_HTML) \\
 	)$(if $(1),$(call NEWLINE)	@$$(call $(COMPOSER_TINYNAME)-ln,\\
@@ -8329,6 +8363,9 @@ $(PUBLISH_REDIRECT_FILE)-$(DOITALL) \\
 	))$(if $(1),$(call NEWLINE)	@$$(call $(COMPOSER_TINYNAME)-ln,\\
 		$$(COMPOSER_ROOT)/$(PUBLISH_PAGEDIR).$(EXTN_LPDF) ,\\
 		$(PUBLISH_REDIRECT_FILE)$(_)$(call /,$(TESTING)).$(EXTN_LPDF) \\
+	))$(if $(1),$(call NEWLINE)	@$$(call $(COMPOSER_TINYNAME)-ln,\\
+		$(PUBLISH_SITEMAP_FILE).$(EXTN_HTML) ,\\
+		$(PUBLISH_SITEMAP_FILE)$(_)$(call /,$(TESTING)).$(EXTN_HTML) \\
 	))
 
 .PHONY: $(PUBLISH_REDIRECT_FILE)-$(CLEANER)
@@ -8339,6 +8376,8 @@ $(PUBLISH_REDIRECT_FILE)-$(CLEANER):
 		$(PUBLISH_REDIRECT_FILE)$(_)$(call /,$(TESTING)).$(EXTN_HTML) \\
 	))$(if $(1),$(call NEWLINE)	@$$(call $(COMPOSER_TINYNAME)-rm,\\
 		$(PUBLISH_REDIRECT_FILE)$(_)$(call /,$(TESTING)).$(EXTN_LPDF) \\
+	))$(if $(1),$(call NEWLINE)	@$$(call $(COMPOSER_TINYNAME)-rm,\\
+		$(PUBLISH_SITEMAP_FILE)$(_)$(call /,$(TESTING)).$(EXTN_HTML) \\
 	))
 endef
 
@@ -8355,12 +8394,12 @@ override define HEREDOC_COMPOSER_MK_PUBLISH_EXAMPLE =
 ifneq ($$(COMPOSER_CURDIR),)
 ################################################################################
 $(if $(1),$(call NEWLINE)override COMPOSER_FAILIFW		:=)
-override COMPOSER_IGNORES		:= $(notdir $(PUBLISH_INCLUDE))$(COMPOSER_FILEEXT_DEFAULT)
+override COMPOSER_IGNORES		:= $(notdir $(PUBLISH_INCLUDE))$(COMPOSER_FILEEXT_DEFAULT) $(notdir $(PUBLISH_SITEMAP_FILE))$(COMPOSER_FILEEXT_DEFAULT)
 
 ########################################
 
-#$(MARKER)$(notdir $(PUBLISH_INCLUDE)).$(EXTN_HTML):			$$(COMPOSER_ROOT)/$(PUBLISH_LIBRARY)/$(notdir $($(PUBLISH)-library-digest-src))
 $(notdir $(PUBLISH_INCLUDE)).$(EXTN_HTML):			$$(COMPOSER_ROOT)/$(PUBLISH_LIBRARY)/$(notdir $($(PUBLISH)-library-digest))
+$(notdir $(PUBLISH_SITEMAP_FILE)).$(EXTN_HTML):				$$(COMPOSER_ROOT)/$(PUBLISH_LIBRARY)/$(notdir $($(PUBLISH)-library-sitemap))
 $(notdir $(PUBLISH_EXAMPLE)).$(EXTN_HTML):				$(PUBLISH_EXAMPLE).yml
 
 ########################################
@@ -8443,12 +8482,12 @@ ifneq ($$(COMPOSER_CURDIR),)
 ################################################################################
 
 override COMPOSER_TARGETS		:= $(PHANTOM)$(if $(1), $(notdir $(PUBLISH_PAGEDIR)).$(EXTN_HTML)) $(notdir $(PUBLISH_PAGEDIR)).$(EXTN_LPDF)
-override COMPOSER_IGNORES		:= $(notdir $(PUBLISH_INCLUDE_ALT))$(COMPOSER_FILEEXT_DEFAULT)
+override COMPOSER_IGNORES		:= $(notdir $(PUBLISH_INCLUDE_ALT))$(COMPOSER_FILEEXT_DEFAULT) $(notdir $(PUBLISH_SITEMAP_FILE))$(COMPOSER_FILEEXT_DEFAULT)
 
 ########################################
 
-#$(MARKER)$(notdir $(PUBLISH_INCLUDE_ALT)).$(EXTN_HTML):			$$(COMPOSER_ROOT)/$(PUBLISH_LIBRARY_ALT)/$(notdir $($(PUBLISH)-library-digest-src))
 $(notdir $(PUBLISH_INCLUDE_ALT)).$(EXTN_HTML):			$$(COMPOSER_ROOT)/$(PUBLISH_LIBRARY_ALT)/$(notdir $($(PUBLISH)-library-digest))
+$(notdir $(PUBLISH_SITEMAP_FILE)).$(EXTN_HTML):				$$(COMPOSER_ROOT)/$(PUBLISH_LIBRARY_ALT)/$(notdir $($(PUBLISH)-library-sitemap))
 
 ########################################
 
@@ -8710,7 +8749,6 @@ $(_S)########################################$(_D)
 $(_S)#$(MARKER)$(_D)   $(_C)auto_update$(_D):			$(_M)$(LIBRARY_AUTO_UPDATE)$(_D)
 
 $(_S)#$(MARKER)$(_D) $(_C)pages$(_D):
-$(_S)#$(MARKER)$(_D)   $(_C)anchor_links$(_D):			$(_M)$(LIBRARY_ANCHOR_LINKS)$(_D)
 $(_S)#$(MARKER)$(_D)   $(_C)append$(_D):				$(_N)[$(_D) $(call COMPOSER_YML_ARRAY,$(LIBRARY_APPEND),,1) $(_N)]$(_D)
 
 $(_S)#$(MARKER)$(_D) $(_C)digest$(_D):
@@ -9210,7 +9248,6 @@ variables:
       name:				"$(notdir $(PUBLISH_LIBRARY_ALT))"
       auto_update:			$(if $(COMPOSER_DEBUGIT),$(KEY_NULL),$(LIBRARY_AUTO_UPDATE$(if $(1),_MOD,_ALT)))
     pages:
-      anchor_links:			$(LIBRARY_ANCHOR_LINKS$(if $(1),_MOD,_ALT))
       append:				[ $(call COMPOSER_YML_ARRAY,$(LIBRARY_APPEND$(if $(1),_MOD,_ALT)),1,1) ]
     digest:
       title:				"$(LIBRARY_DIGEST_TITLE$(if $(1),_MOD,_ALT))"
@@ -9622,7 +9659,8 @@ function $(PUBLISH)-metainfo-block {
 	if [ "$$($${SED} -n "1{/^---$$/p}" $${2})" ]; then
 		META="$$(
 			$${SED} -n "1,/^---$$/p" $${2} \\
-			| $${SED} "/^---$$/d"
+			| $${SED} "/^---$$/d" \\
+			| COMPOSER_YML_DATA_PARSE
 		)"
 		if [[ -n "$${META}" ]]; then
 			META_KEY="$${KEY_TRUE}"
@@ -9713,7 +9751,7 @@ function $(PUBLISH)-metainfo-block {
 ########################################
 
 	META_LIST=
-	META_EMPT=
+	META_EMPT="$$(COMPOSER_YML_DATA_VAL helpers.metainfo.empty)"
 	INFO_LIST=()
 	INFO_EMPT=()
 	NUM="0"; for FILE in $${COMPOSER_YML_DATA_METALIST}; do
@@ -9747,7 +9785,9 @@ function $(PUBLISH)-metainfo-block {
 					| $${TR} -d "\\n"
 			)"
 		fi
-		if [ -z "$${INFO_LIST[$${NUM}]}" ]; then
+		if [ -n "$${INFO_LIST[$${NUM}]}" ]; then
+			META_EMPT=
+		else
 			INFO_EMPT[$${NUM}]="$${SPECIAL_VAL}"
 #> magic token!
 			if	[ "$${FILE}" = "$(PUBLISH_METATITL)" ] &&
@@ -9762,8 +9802,6 @@ function $(PUBLISH)-metainfo-block {
 			else
 				INFO_LIST[$${NUM}]="$$(COMPOSER_YML_DATA_VAL helpers.metalist.[\"$${FILE}\"].empty)"
 			fi
-		else
-			META_EMPT="$$(COMPOSER_YML_DATA_VAL helpers.metainfo.empty)"
 		fi
 		NUM="$$($${EXPR} $${NUM} + 1)"
 	done
@@ -13904,6 +13942,17 @@ endif
 #> $(@) > $(COMPOSER_PANDOC) > $(EXAMPLE) > $(SUBDIRS)
 
 #WORKING:FIX:FORMAT
+#	it may be the next evolution to turn COMPOSER_YML_DATA into a COMPOSER_TMP file, and pass around that value instead of a blob...
+#	add ifneq ... MAKECMDGOALS delimeters throughout, to (hopefully) get lighter and faster...
+#		create COMPOSER_RECURSIVE and other one-shot checkers, similar to PUBLISH_MAKECMDGOALS...
+#			COMPOSER_LIBRARY + COMPOSER_LIBRARY_AUTO_UPDATE
+#			DEBUGIT + TESTING
+#			HELPOUT
+#			CREATOR
+#			PUBLISH-PRINTER
+#			PUBLISH-EXAMPLE
+#			etc.
+#		really focus on wrapping all the HEREDOC entries, which are just burning memory and processing...
 #	shouldn't $(EXAMPLE) be below $(@)?  and what about the formatting/structure for $(@)-options?
 #	verify general header consistency; from "Reserved" section: grep -E -e "[{][{][{][0-9]+" -e "^([#][>])?[.]PHONY[:]" Makefile
 
@@ -15818,10 +15867,10 @@ endif
 	@$(call $(TESTING)-find,MAKECMDGOALS)
 	@$(call $(TESTING)-find,$(PUBLISH)-$(DOFORCE).+$(DIVIDE))
 	@$(call $(TESTING)-find,^real)
-	@$(TABLE_M2) "$(_H)$(MARKER) Directories"	"$(_C)$(shell $(FIND) $(call $(TESTING)-pwd) \( -path \*/$(notdir $(COMPOSER_TMP)) -prune \) -o \( -path \*/$(notdir $(PUBLISH_LIBRARY)) -prune \) -o \( -type d -print \) | $(WC))"
-	@$(TABLE_M2) "$(_H)$(MARKER) $(MAKEFILE)s"	"$(_C)$(shell $(SED) -n "/Creating.+$(MAKEFILE)/p" $(call $(TESTING)-log,,init) | $(WC))"
-	@$(TABLE_M2) "$(_H)$(MARKER) Sources"		"$(_C)$(shell $(FIND) $(call $(TESTING)-pwd) \( -path \*/$(notdir $(COMPOSER_TMP)) -prune \) -o \( -path \*/$(notdir $(PUBLISH_LIBRARY)) -prune \) -o \( -type f -print \) | $(SED) -n "/[^/]+$(subst .,[.],$(COMPOSER_FILEEXT_DEFAULT))$$/p" | $(WC))"
-	@$(TABLE_M2) "$(_H)$(MARKER) Outputs"		"$(_C)$(shell $(SED) -n "/Creating.+[.]$(EXTN_DEFAULT)/p" $(call $(TESTING)-log,,init) | $(WC))"
+	@$(TABLE_M2) "$(_H)$(MARKER) Directories"	"$(_C)$$($(FIND) $(call $(TESTING)-pwd) \( -path \*/$(notdir $(COMPOSER_TMP)) -prune \) -o \( -path \*/$(notdir $(PUBLISH_LIBRARY)) -prune \) -o \( -type d -print \) | $(WC))"
+	@$(TABLE_M2) "$(_H)$(MARKER) $(MAKEFILE)s"	"$(_C)$$($(SED) -n "/Creating.+$(MAKEFILE)/p" $(call $(TESTING)-log,,init) | $(WC))"
+	@$(TABLE_M2) "$(_H)$(MARKER) Sources"		"$(_C)$$($(FIND) $(call $(TESTING)-pwd) \( -path \*/$(notdir $(COMPOSER_TMP)) -prune \) -o \( -path \*/$(notdir $(PUBLISH_LIBRARY)) -prune \) -o \( -type f -print \) | $(SED) -n "/[^/]+$(subst .,[.],$(COMPOSER_FILEEXT_DEFAULT))$$/p" | $(WC))"
+	@$(TABLE_M2) "$(_H)$(MARKER) Outputs"		"$(_C)$$($(SED) -n "/Creating.+[.]$(EXTN_DEFAULT)/p" $(call $(TESTING)-log,,init) | $(WC))"
 	@$(TABLE_M2) "$(_H)$(MARKER) Jobs"		"$(_C)$(TESTING_MAKEJOBS)"
 	@$(TABLE_M2) "$(_H)$(MARKER) Debug"		"$(_C)$(if $(wildcard $(call $(TESTING)-pwd)/.$(DEBUGIT)),1,-)"
 
@@ -16259,19 +16308,19 @@ $(TESTING)-COMPOSER_RECURSIVE-done:
 		$(call $(TESTING)-count,5,$(call /,$(TESTING))-1-$(RECURSIVE));									$(call NEWLINE) \
 	)
 	@$(TABLE_M2) "$(_H)$(MARKER) Directories" \
-		"$(_C)$(shell \
+		"$(_C)$$( \
 			$(FIND) $(call $(TESTING)-pwd) \
 			\( -path "$(call $(TESTING)-pwd)/*/$(notdir $(COMPOSER_TMP))" -prune \) \
 			-o \( -path "$(call $(TESTING)-pwd)/$(notdir $(COMPOSER_EXPORT_DEFAULT))" -prune \) \
 			-o \( -path "$(call $(TESTING)-pwd)/.github" -prune \) \
 			-o -type d -print \
 			| $(WC) \
-		)$(_D) - $(_C)$(shell \
+		)$(_D) - $(_C)$$( \
 			$(FIND) $(call $(TESTING)-pwd)/data \
 			\( -path "$(call $(TESTING)-pwd)/*/$(notdir $(COMPOSER_TMP))" -prune \) \
 			-o -type d -print \
 			| $(WC) \
-		)$(_D) - $(_C)$(shell \
+		)$(_D) - $(_C)$$( \
 			$(FIND) $(call $(TESTING)-pwd)/doc \
 			\( -path "$(call $(TESTING)-pwd)/*/$(notdir $(COMPOSER_TMP))" -prune \) \
 			-o -type d -print \
@@ -17597,7 +17646,7 @@ override $(EXPORTS)-redirect-glob := \
 		$(if $(filter $(realpath $(CURDIR)/$(FILE)),$(CURDIR)/$(FILE)),,$(FILE)) \
 	)
 override $(EXPORTS)-redirect-files := \
-	$(addprefix $(COMPOSER_EXPORT)/$(call COMPOSER_CONV,,$(CURDIR),1,1),\
+	$(addprefix $(call COMPOSER_CONV,$(COMPOSER_EXPORT),$(CURDIR),1,1)/,\
 	$(filter-out $(subst *,%,$(REDIRECT_EXCLUDE)),\
 		$(filter %.$(EXTN_HTML),$($(EXPORTS)-redirect-glob)) \
 	))
@@ -17627,7 +17676,7 @@ endif
 
 #> update: REDIRECT_[A-Z]*
 
-$($(EXPORTS)-redirect-files): $(filter-out $($(PUBLISH)-cache)%,$(call $(COMPOSER_PANDOC)-dependencies,$(TYPE_HTML)))
+$($(EXPORTS)-redirect-files): $(filter-out $($(PUBLISH)-cache)%,$(call $(COMPOSER_PANDOC)-dependencies,$(TYPE_HTML),,,1))
 $($(EXPORTS)-redirect-files):
 #>	@$(call $(HEADERS)-note,$(@),*,$(EXPORTS)-redirect)
 	@$(eval override REDIRECT_URL	:= $(shell $(REALPATH) $(CURDIR) $(realpath $(CURDIR)/$(notdir $(@))) 2>/dev/null))
@@ -18315,12 +18364,12 @@ override $(PUBLISH)-$(PUBLISH)-readtime-done = \
 #WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
 #	cache output is once again showing up before headers on a file.extension call...
 
-$($(PUBLISH)-cache): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH)-cache)
+$($(PUBLISH)-cache): $(call $(COMPOSER_PANDOC)-dependencies)
 $($(PUBLISH)-cache): $($(PUBLISH)-caches)
 $($(PUBLISH)-cache):
 	@$(ECHO) "$(call COMPOSER_TIMESTAMP)\n" >$(@)
 
-$($(PUBLISH)-caches): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH)-cache)
+$($(PUBLISH)-caches): $(call $(COMPOSER_PANDOC)-dependencies)
 $($(PUBLISH)-caches):
 	@$(eval $(@) := $(patsubst $($(PUBLISH)-cache).%.$(EXTN_HTML),%,$(@)))
 #> update: WILDCARD_YML
@@ -18373,15 +18422,15 @@ $(PUBLISH)-library: $(PUBLISH)-library-$(HEADERS)
 $(PUBLISH)-library-$(HEADERS):
 	@$(call $(HEADERS),$(PUBLISH)-library)
 
-$(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH)) \
+$(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY)) \
 : | \
 	$(PUBLISH)-library-$(HEADERS)
 endif
 
 ifneq ($(COMPOSER_LIBRARY),)
 $(PUBLISH)-library: $($(PUBLISH)-library)
-$(PUBLISH)-library: $($(PUBLISH)-library)-$(TARGETS)
-$(PUBLISH)-library: $($(PUBLISH)-library)-$(DOITALL)
+$(PUBLISH)-library: $($(PUBLISH)-library)-digest
+$(PUBLISH)-library: $($(PUBLISH)-library)-sitemap
 $(PUBLISH)-library:
 	@$(ECHO) ""
 else
@@ -18395,35 +18444,32 @@ endif
 
 #> update: $(PUBLISH)-library-$(@)
 
+#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP:DEPS
+
 .PHONY: $(PUBLISH)-library-done
 $(PUBLISH)-library-done:
-ifneq ($(and \
-	$(filter $(MAKELEVEL),0) ,\
-	$(COMPOSER_LIBRARY_AUTO_UPDATE) \
-),)
+ifneq ($(COMPOSER_LIBRARY_AUTO_UPDATE),)
 	@$(MAKE) \
 		COMPOSER_DOITALL_$(PUBLISH)="$(DOFORCE)" \
 		$(PUBLISH)-library
 endif
 	@$(ECHO) ""
 
-$($(PUBLISH)-library): $($(PUBLISH)-library)-$(TARGETS)
-#>$($(PUBLISH)-library): $($(PUBLISH)-library)-$(DOITALL)
+$($(PUBLISH)-library): $($(PUBLISH)-library)-digest
+$($(PUBLISH)-library): $($(PUBLISH)-library)-sitemap
 $($(PUBLISH)-library):
 #>	@$(MAKE) --directory $(COMPOSER_LIBRARY) $(PUBLISH)
 	@$(ECHO) "$(call COMPOSER_TIMESTAMP)\n" >$(@)
 
-$($(PUBLISH)-library)-$(TARGETS): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH))
-$($(PUBLISH)-library)-$(TARGETS): $($(PUBLISH)-library-digest)
-$($(PUBLISH)-library)-$(TARGETS):
-#WORKING:FIX:TESTING:CLISTVAR:LIST
+$($(PUBLISH)-library)-digest: $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
+$($(PUBLISH)-library)-digest: $($(PUBLISH)-library-digest)
+$($(PUBLISH)-library)-digest:
 	@$(MAKE) --directory $(COMPOSER_LIBRARY) $(PUBLISH)
 	@$(ECHO) "$(call COMPOSER_TIMESTAMP)\n" >$(@)
 
-$($(PUBLISH)-library)-$(DOITALL): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH))
-$($(PUBLISH)-library)-$(DOITALL): $($(PUBLISH)-library-sitemap)
-$($(PUBLISH)-library)-$(DOITALL):
-#WORKING:FIX:TESTING:CLISTVAR:LIST
+$($(PUBLISH)-library)-sitemap: $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
+$($(PUBLISH)-library)-sitemap: $($(PUBLISH)-library-sitemap)
+$($(PUBLISH)-library)-sitemap:
 	@$(MAKE) --directory $(COMPOSER_LIBRARY) $(PUBLISH)
 	@$(ECHO) "$(call COMPOSER_TIMESTAMP)\n" >$(@)
 
@@ -18433,7 +18479,7 @@ $($(PUBLISH)-library-sitemap) \
 $($(PUBLISH)-library-sitemap-src) \
 $($(PUBLISH)-library-sitemap-files) \
 	: \
-	$($(PUBLISH)-library)-$(TARGETS)
+	$($(PUBLISH)-library)-digest
 endif
 
 ########################################
@@ -18442,7 +18488,7 @@ endif
 
 #> update: COMPOSER_OPTIONS
 
-$(COMPOSER_LIBRARY)/$(MAKEFILE): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH),,\
+$(COMPOSER_LIBRARY)/$(MAKEFILE): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY),,\
 	$(COMPOSER_LIBRARY)/$(MAKEFILE) \
 	$($(PUBLISH)-library-metadata) \
 	$($(PUBLISH)-library-index) \
@@ -18463,17 +18509,23 @@ $(COMPOSER_LIBRARY)/$(MAKEFILE):
 
 override $(PUBLISH)-$(COMPOSER_SETTINGS) = { \
 	$(call DO_HEREDOC,COMPOSER_OPTIONS_PUBLISH); \
-	$(ECHO) "$(call PUBLISH_LIBRARY_ITEM,digest): $(notdir $($(PUBLISH)-library-digest-src))\n"; \
-	$(ECHO) "$(call PUBLISH_LIBRARY_ITEM,sitemap): $(notdir $($(PUBLISH)-library-sitemap-src))\n"; \
+	$(ECHO) "\n"; \
+	$(ECHO) ".PHONY: library-$(PUBLISH) library-$(DOITALL)\n"; \
+	$(ECHO) "library-$(PUBLISH) library-$(DOITALL):\n"; \
+	$(ECHO) "\t@\$$(call $(COMPOSER_TINYNAME)-ln,$(call PUBLISH_LIBRARY_ITEM,digest),$(PUBLISH_INDEX).$(EXTN_HTML))\n"; \
 }
+
+#> $(PUBLISH)-helpers > $(PUBLISH)-library
 
 #> update: library.folder
 override $(PUBLISH)-$(COMPOSER_YML) = { \
 	$(if $(wildcard $(COMPOSER_LIBRARY).yml),\
 		$(YQ_READ) $(COMPOSER_LIBRARY).yml \
 		| $(YQ_WRITE_FILE) " \
-			.variables.$(PUBLISH)-library.folder.name = $(KEY_NULL) \
-			| .variables.$(PUBLISH)-library.folder.auto_update = $(KEY_NULL) \
+				.variables.$(PUBLISH)-library.folder.name		= $(KEY_NULL) \
+			|	.variables.$(PUBLISH)-library.folder.auto_update	= $(KEY_NULL) \
+			|	.variables.$(PUBLISH)-library.sitemap.exclude		= [ \"$(PUBLISH_INDEX).$(EXTN_HTML)\" ] \
+			|	.variables.$(PUBLISH)-helpers.redirect.exclude		= [ \"$(PUBLISH_INDEX).$(EXTN_HTML)\" ] \
 		"; \
 	,\
 		$(ECHO) "{}"; \
@@ -18487,12 +18539,14 @@ override $(PUBLISH)-$(COMPOSER_YML) = { \
 #> $(PUBLISH)-library-metadata > $(PUBLISH)-library-metadata-$(@) > $(PUBLISH)-library-metadata-create
 
 #WORKING:FIX:TESTING:CLISTVAR:LIST
-#	change format of entries, to centralize metadata: .Composer: { .updated: date, .(newkey=title): <true|false>, ... }
-#	this is going to ripple out *ev-er-y-where*...
-#	ensure all three metadata files have a consistent structure...
 #	consider creating some macros for *everything*... doing a lot of copy/pasta...
 #	add a file to site-template-+test that has metadata, but not a title... want to see "empty" come through...
 #	use PUBLISH_META(TITL|DATE) instead of title/date everywhere... along with $(KEY_NULL) instead of null...
+
+#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP:DEPS
+#	need to turn this into a *-glob pattern like digest/sitemap, to force rebuilds on new/updated files...
+#	how does that play with COMPOSER_LIBRARY_AUTO_UPDATE though...?
+#	test final solution with site-library, to ensure that digest/sitemap are both working correctly... particularly sitemap...
 
 ########################################
 ##### {{{5 $(PUBLISH)-library-metadata
@@ -18501,7 +18555,7 @@ override $(PUBLISH)-$(COMPOSER_YML) = { \
 #WORKING:FIX:TESTING:CLIST
 #> update: $(CONFIGS)$(.)COMPOSER_.*
 
-$($(PUBLISH)-library-metadata): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH),,\
+$($(PUBLISH)-library-metadata): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY),,\
 	$($(PUBLISH)-library-metadata) \
 	$($(PUBLISH)-library-index) \
 )
@@ -18559,18 +18613,24 @@ $($(PUBLISH)-library-metadata):
 #> update: title / date / metalist:*
 #> update: YQ_WRITE.*title
 
+#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP
 override $(PUBLISH)-library-metadata-create = \
 	FILEPATH="$$($(ECHO) "$(2)" | $(SED) "s|^(.+)$(TOKEN)(.+)$(TOKEN)$(TOKEN)(.+)|\1\2|g")"; \
 	FILEBASE="$$($(ECHO) "$(2)" | $(SED) "s|^(.+)$(TOKEN)(.+)$(TOKEN)$(TOKEN)(.+)|\1|g")"; \
 	FILEFEXT="$$($(ECHO) "$(2)" | $(SED) "s|^(.+)$(TOKEN)(.+)$(TOKEN)$(TOKEN)(.+)|\2|g")"; \
 	FILELIST="$$($(ECHO) "$(2)" | $(SED) "s|^(.+)$(TOKEN)(.+)$(TOKEN)$(TOKEN)(.+)|\3|g")"; \
+	FILEROOT="$$($(ECHO) "$(COMPOSER_LIBRARY_ROOT)/$${FILEPATH}" | $(SED) "s|[/]?[^/]+$$||g")"; \
 	$(call $(HEADERS)-note,$(patsubst %.$(COMPOSER_BASENAME),%,$(1)),$${FILEPATH},$(PUBLISH)-metadata); \
 	$(ECHO) "$(_N)"; \
 	$(ECHO) ",\"$${FILEPATH}\":" | $(TEE) --append $(1) $($(DEBUGIT)-output); \
-	cd $(COMPOSER_LIBRARY_ROOT)/$$( \
-		$(ECHO) "$${FILEPATH}" | $(SED) "s|[/]?[^/]+$$||g" \
-	) && \
-		$(call PUBLISH_SH_RUN) metainfo-block $(TOKEN) $(COMPOSER_LIBRARY_ROOT)/$${FILEPATH} $${FILELIST//$(TOKEN)/ } \
+	$(call PUBLISH_SH_RUN) metainfo-block $(TOKEN) \
+			$$(for INCL in $${FILELIST//$(TOKEN)/ }; do \
+				if [ "$${INCL}" != "$$($(ECHO) "$${INCL}" | $(SED) "s|^[/]||g")" ]; then \
+					$(ECHO) " $${INCL}"; \
+				else \
+					$(ECHO) " $${FILEROOT}/$${INCL}"; \
+				fi; \
+			done) \
 		$($(PUBLISH)-$(DEBUGIT)-date) \
 		| $(YQ_WRITE_JSON) \
 		| $(YQ_WRITE) ". $(YQ_EVAL) { \"$(COMPOSER_CMS)\": { \
@@ -18599,6 +18659,7 @@ override $(PUBLISH)-library-metadata-create = \
 $(PUBLISH)-library-metadata: override c_type := $(TYPE_$(call PANDOC_FILES_TYPE,EXTN,	$(word 2,$(subst $(TOKEN), ,$(call PANDOC_FILES_SPLIT,$($(call /,$(KEY_META))))))))
 $(PUBLISH)-library-metadata: override c_base :=						$(word 1,$(subst $(TOKEN), ,$(call PANDOC_FILES_SPLIT,$($(call /,$(KEY_META))))))
 $(PUBLISH)-library-metadata: $(call COMPOSER_VARIABLES,$($(call /,$(KEY_META))),,$(PUBLISH)-library-metadata)
+$(PUBLISH)-library-metadata: $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
 $(PUBLISH)-library-metadata:
 	@$(call $(HEADERS)-action,$(call c_list_var),,,,1)
 #>			| $(call COMPOSER_YML_DATA_PARSE)
@@ -18632,6 +18693,7 @@ $(PUBLISH)-library-metadata:
 			)); \
 			$(SED) -i -e "s|^[$(COMMA)]|{|g" -e "s|$$|}|g" $(COMPOSER_TMP)/$(@); \
 			$(YQ_READ) $(COMPOSER_TMP)/$(@) | $(YQ_WRITE_OUT) $(YQ_WRITE_OUT_COLOR); \
+			$(call NEWLINE) \
 		) \
 		$(LINERULE); \
 		$(if $(filter $(FILE),$(TOKEN)),	$(ECHO) "$(_C)"; \
@@ -18653,7 +18715,7 @@ $(PUBLISH)-library-metadata:
 ##### {{{5 $(PUBLISH)-library-index
 ########################################
 
-$($(PUBLISH)-library-index): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH),,\
+$($(PUBLISH)-library-index): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY),,\
 	$($(PUBLISH)-library-index) \
 )
 $($(PUBLISH)-library-index):
@@ -18798,7 +18860,6 @@ override $(PUBLISH)-library-index-title = \
 #> update: $(PUBLISH)-library-$(@)
 
 override $(PUBLISH)-library-digest-vars = \
-	$(eval override ANCHOR_LINKS		:= $(call COMPOSER_YML_DATA_VAL,library.pages.anchor_links)) \
 	$(eval override DIGEST_CONTINUE		:= $(call COMPOSER_YML_DATA_VAL,library.digest.continue)) \
 	$(eval override DIGEST_PERMALINK	:= $(call COMPOSER_YML_DATA_VAL,library.digest.permalink)) \
 	$(eval override DIGEST_CHARS		:= $(call COMPOSER_YML_DATA_VAL,library.digest.chars)) \
@@ -18810,21 +18871,10 @@ override $(PUBLISH)-library-digest-glob :=
 override $(PUBLISH)-library-digest-files :=
 override $(PUBLISH)-library-digests-glob :=
 override $(PUBLISH)-library-digests-files :=
+#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP:DEPS
 ifneq ($(and \
 	$(COMPOSER_LIBRARY_AUTO_UPDATE) ,\
-	$(filter \
-		$(PUBLISH)-library \
-		$(PUBLISH)-library-% \
-		$(if $($(>)$($(COMPOSER_PANDOC)-$(LISTING))),,\
-			$($(COMPOSER_PANDOC)-$(LISTING)) \
-			$($(COMPOSER_PANDOC)-$(TARGETS)) \
-		),\
-		$(filter-out \
-			$(PUBLISH)-library-sitemap \
-			,\
-			$(MAKECMDGOALS) \
-		) \
-	) \
+	$(filter-out $(PUBLISH)-library-sitemap,$(MAKECMDGOALS)) \
 ),)
 ifneq ($(wildcard $($(PUBLISH)-library-index)),)
 #> update: $(HEADERS)-note.*$(_H)
@@ -18891,6 +18941,7 @@ ifneq ($(and \
 	$(filter $(MAKELEVEL),0) ,\
 	$(filter $(PUBLISH)-library-digest,$(MAKECMDGOALS)) \
 ),)
+$(PUBLISH)-library-digest: $($(PUBLISH)-library)-digest
 $(PUBLISH)-library-digest: $($(PUBLISH)-library-digest)
 endif
 $(PUBLISH)-library-digest: $($(PUBLISH)-library-digest-src)
@@ -18903,7 +18954,7 @@ $(PUBLISH)-library-digest:
 ##### {{{5 $(PUBLISH)-library-digest
 ########################################
 
-$($(PUBLISH)-library-digest): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH))
+$($(PUBLISH)-library-digest): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
 $($(PUBLISH)-library-digest): $($(PUBLISH)-library-digest-src)
 $($(PUBLISH)-library-digest): $($(PUBLISH)-library-digest-files)
 $($(PUBLISH)-library-digest): $($(PUBLISH)-library-digests-files)
@@ -18931,7 +18982,7 @@ override $(PUBLISH)-library-digest-file = \
 
 #WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
 
-$($(PUBLISH)-library-digest-src): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH))
+$($(PUBLISH)-library-digest-src): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
 #>$($(PUBLISH)-library-digest-src): $($(PUBLISH)-library-digest-files)
 #>$($(PUBLISH)-library-digest-src): $($(PUBLISH)-library-digests-files)
 $($(PUBLISH)-library-digest-src): $(call $(PUBLISH)-library-digest-vars,digest)
@@ -18965,7 +19016,7 @@ $($(PUBLISH)-library-digest-src):
 
 #WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
 
-$($(PUBLISH)-library-digest-files): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH))
+$($(PUBLISH)-library-digest-files): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
 #>$($(PUBLISH)-library-digest-files): $($(PUBLISH)-library-digests-files)
 $($(PUBLISH)-library-digest-files): $(call $(PUBLISH)-library-digest-vars,lists)
 $($(PUBLISH)-library-digest-files):
@@ -19048,7 +19099,7 @@ override $(PUBLISH)-library-digest-run = \
 #	why does the configuration options table break in the config/index.md source-to-digest-to-html process...?
 #	give this code a good read, for speed and readability...
 
-$($(PUBLISH)-library-digests-files): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH))
+$($(PUBLISH)-library-digests-files): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
 $($(PUBLISH)-library-digests-files): $(call $(PUBLISH)-library-digest-vars,lists)
 $($(PUBLISH)-library-digests-files):
 	@$(eval override $(@) := $(patsubst $($(PUBLISH)-library-digest-dir)/%,%,$(@)))
@@ -19057,16 +19108,17 @@ $($(PUBLISH)-library-digests-files):
 	@$(ECHO) "$(_S)"
 	@$(MKDIR) $(abspath $(dir $(@))) $($(DEBUGIT)-output)
 	@$(ECHO) "$(_N)"
+#>		$(ECHO) "<!-- $(MARKER) $($(@)) -->\n"; \
 #>		$(ECHO) "<!-- $($(@)) $(MARKER) "; \
 #>		cd $(COMPOSER_LIBRARY_ROOT)/$(dir $($(@))) && \
-#>			$(call PUBLISH_SH_RUN) metainfo-block . $(filter-out $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH)),$(^)) \
+#>			$(call PUBLISH_SH_RUN) metainfo-block . $(filter-out $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY)),$(^)) \
 #>				$($(PUBLISH)-$(DEBUGIT)-date) \
 #>				; \
 #>		$(ECHO) " -->\n\n"
+#> magic token!
 	@{ \
-		$(ECHO) "<!-- $(MARKER) $($(@)) -->\n"; \
 		$(call PUBLISH_SH_RUN) $(MENU_SELF) \
-				$(filter-out $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH)),$(^)) \
+				$(filter-out $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY)),$(^)) \
 				$($(PUBLISH)-library-append) \
 				$(INCLUDE_FILE_APPEND) \
 			$($(PUBLISH)-$(DEBUGIT)-date) \
@@ -19116,19 +19168,21 @@ $($(PUBLISH)-library-digests-files):
 		if [ "$${BLK}" -lt "$${LEN}" ]; then \
 			$(ECHO) "$(DIGEST_CONTINUE)\n"; \
 		fi; \
+		COMPOSER_FILEEXT="$$( \
+			$(YQ_WRITE) " \
+				.\"$($(@))\".\"$(COMPOSER_CMS)\".\"$(KEY_FILE)\".\"$(KEY_FILE_EXT)\" \
+			" $($(PUBLISH)-library-metadata) \
+		)"; \
 		$(ECHO) "[$$( \
 				if [ -n "$(DIGEST_PERMALINK)" ]; then \
 					$(ECHO) "$(DIGEST_PERMALINK)"; \
 				else \
-					$(ECHO) "$(COMPOSER_LIBRARY_ROOT)/$($(@))" \
-					| $(SED) \
-						-e "s|^$(if $(ANCHOR_LINKS),$(COMPOSER_LIBRARY_ROOT_REGEX),$(COMPOSER_ROOT_REGEX))[/]||g" \
-						-e "s|$(subst .,[.],$(COMPOSER_FILEEXT))$$|.$(EXTN_HTML)|g" \
-						; \
+					$(ECHO) "$(notdir $($(@)))" \
+					| $(SED) "s|$${COMPOSER_FILEEXT}$$||g"; \
 				fi \
 			)]($(call COMPOSER_CONV,$(PUBLISH_CMD_ROOT),$(COMPOSER_LIBRARY_ROOT),1,1)/$$( \
 				$(ECHO) "$($(@))" \
-				| $(SED) "s|$(subst .,[.],$(COMPOSER_FILEEXT))$$|.$(EXTN_HTML)|g" \
+				| $(SED) "s|$${COMPOSER_FILEEXT}$$|.$(EXTN_HTML)|g" \
 			))\n"; \
 	} \
 		| $(TEE) $(@).$(COMPOSER_BASENAME) $($(PUBLISH)-$(DEBUGIT)-output)
@@ -19158,28 +19212,20 @@ $($(PUBLISH)-library-digests-files):
 #> update: $(CONFIGS)$(.)COMPOSER_.*
 
 override $(PUBLISH)-library-sitemap-vars = \
-	$(eval override ANCHOR_LINKS		:= $(call COMPOSER_YML_DATA_VAL,library.pages.anchor_links)) \
-	$(eval override SITEMAP_EXCLUDE		:= $(call COMPOSER_YML_DATA_VAL,helpers.redirect.exclude,, $(NULL))) \
+	$(eval override SITEMAP_EXCLUDE		:= $(call COMPOSER_YML_DATA_VAL,library.sitemap.exclude,, $(NULL))) \
 	$(eval override SITEMAP_EXPANDED	:= $(call COMPOSER_YML_DATA_VAL,library.sitemap.expanded)) \
 	$(eval override SITEMAP_SPACER		:= $(call COMPOSER_YML_DATA_VAL,library.sitemap.spacer)) \
 
 override $(PUBLISH)-library-sitemap-glob :=
 override $(PUBLISH)-library-sitemap-files :=
+#WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST:SITEMAP:DEPS
 ifneq ($(and \
 	$(COMPOSER_LIBRARY_AUTO_UPDATE) ,\
-	$(filter \
-		$(PUBLISH)-library \
-		$(PUBLISH)-library-% \
-		$(if $($(>)$($(COMPOSER_PANDOC)-$(LISTING))),,\
-			$($(COMPOSER_PANDOC)-$(LISTING)) \
-			$($(COMPOSER_PANDOC)-$(TARGETS)) \
-		),\
-		$(filter-out \
-			$(PUBLISH)-library-digest \
-			,\
-			$(MAKECMDGOALS) \
-		) \
-	) \
+	$(filter-out $(PUBLISH)-library-digest,$(MAKECMDGOALS)) \
+),)
+ifneq ($(and \
+	$(wildcard $($(PUBLISH)-library-index)) ,\
+	$(wildcard $($(PUBLISH)-library-metadata)) \
 ),)
 #> update: $(HEADERS)-note.*$(_H)
 $(info $(shell $(call $(HEADERS)-note,$(CURDIR),$(_H)$(COMPOSER_LIBRARY),$(PUBLISH)-sitemap)))
@@ -19190,8 +19236,8 @@ override $(PUBLISH)-library-sitemap-glob := $(shell \
 		$(CONFIGS)$(.)COMPOSER_EXPORTS_LISTING \
 	) \
 	$(abspath $(dir			$($(PUBLISH)-library-sitemap) \
-	))$(TOKEN)$(notdir		$(patsubst %$(COMPOSER_FILEEXT_DEFAULT),%.$(EXTN_HTML),$($(PUBLISH)-library-sitemap) \
-	))$(TOKEN)$(TOKEN)$(notdir	$($(PUBLISH)-library-sitemap) \
+	))$(TOKEN)$(notdir		$(call PUBLISH_LIBRARY_ITEM,sitemap) \
+	)$(TOKEN)$(TOKEN)$(notdir	$($(PUBLISH)-library-sitemap) \
 	)
 override $(PUBLISH)-library-sitemap-files := \
 	$(patsubst $(COMPOSER_LIBRARY_ROOT)/%,$($(PUBLISH)-library-sitemap-dir)/%,\
@@ -19233,6 +19279,14 @@ override $(PUBLISH)-library-sitemap-link = \
 		))% ,\
 		$($(PUBLISH)-library-sitemap-glob) \
 	))))
+$(foreach FILE,$($(PUBLISH)-library-sitemap-files),\
+	$(eval $(FILE): \
+		$(filter-out $(COMPOSER_LIBRARY)/$(call PUBLISH_LIBRARY_ITEM,sitemap),\
+		$(addprefix $(call $(PUBLISH)-library-sitemap-root,$(FILE))/,$(call $(PUBLISH)-library-sitemap-tgts,$(FILE))) \
+		) \
+	) \
+)
+endif
 endif
 
 .PHONY: $(PUBLISH)-library-sitemap
@@ -19240,6 +19294,7 @@ ifneq ($(and \
 	$(filter $(MAKELEVEL),0) ,\
 	$(filter $(PUBLISH)-library-sitemap,$(MAKECMDGOALS)) \
 ),)
+$(PUBLISH)-library-sitemap: $($(PUBLISH)-library)-sitemap
 $(PUBLISH)-library-sitemap: $($(PUBLISH)-library-sitemap)
 endif
 $(PUBLISH)-library-sitemap: $($(PUBLISH)-library-sitemap-src)
@@ -19251,7 +19306,7 @@ $(PUBLISH)-library-sitemap:
 ifeq ($(filter $(PUBLISH)-library-sitemap,$(MAKECMDGOALS)),)
 $($(PUBLISH)-library-sitemap-files) \
 	: \
-	$($(PUBLISH)-library)-$(TARGETS)
+	$($(PUBLISH)-library)-digest
 endif
 
 ########################################
@@ -19260,10 +19315,7 @@ endif
 
 #> update: $(PUBLISH)-library-$(@)
 
-$($(PUBLISH)-library-sitemap): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH),,\
-	$($(PUBLISH)-library-metadata) \
-	$($(PUBLISH)-library-index) \
-)
+$($(PUBLISH)-library-sitemap): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
 $($(PUBLISH)-library-sitemap): $($(PUBLISH)-library-sitemap-src)
 $($(PUBLISH)-library-sitemap): $($(PUBLISH)-library-sitemap-files)
 $($(PUBLISH)-library-sitemap):
@@ -19283,9 +19335,9 @@ override $(PUBLISH)-library-sitemap-file = \
 	}
 
 override $(PUBLISH)-library-sitemap-self = \
-	if [ ! -f "$(patsubst %$(COMPOSER_FILEEXT_DEFAULT),%.$(EXTN_HTML),$($(PUBLISH)-library-sitemap))" ]; then \
+	if [ ! -f "$(COMPOSER_LIBRARY)/$(call PUBLISH_LIBRARY_ITEM,sitemap)" ]; then \
 		$(call $(PUBLISH)-library-sitemap-file) >$($(PUBLISH)-library-sitemap); \
-		$(TOUCH) $(patsubst %$(COMPOSER_FILEEXT_DEFAULT),%.$(EXTN_HTML),$($(PUBLISH)-library-sitemap)); \
+		$(TOUCH) $(COMPOSER_LIBRARY)/$(call PUBLISH_LIBRARY_ITEM,sitemap); \
 	fi
 
 ########################################
@@ -19294,10 +19346,7 @@ override $(PUBLISH)-library-sitemap-self = \
 
 #> update: $(PUBLISH)-library-$(@)
 
-$($(PUBLISH)-library-sitemap-src): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH),,\
-	$($(PUBLISH)-library-metadata) \
-	$($(PUBLISH)-library-index) \
-)
+$($(PUBLISH)-library-sitemap-src): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
 $($(PUBLISH)-library-sitemap-src): $($(PUBLISH)-library-sitemap-files)
 $($(PUBLISH)-library-sitemap-src): $(call $(PUBLISH)-library-sitemap-vars)
 $($(PUBLISH)-library-sitemap-src):
@@ -19342,24 +19391,24 @@ $($(PUBLISH)-library-sitemap-src):
 #WORKING:FIX:TESTING:CLISTVAR
 #> update: $(PUBLISH)-library-$(@)
 
-$($(PUBLISH)-library-sitemap-files): $(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH),,\
-	$($(PUBLISH)-library-metadata) \
-	$($(PUBLISH)-library-index) \
-)
+$($(PUBLISH)-library-sitemap-files): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
 $($(PUBLISH)-library-sitemap-files): $(call $(PUBLISH)-library-sitemap-vars)
 $($(PUBLISH)-library-sitemap-files):
 	@$(eval override NAME := $(call $(PUBLISH)-library-sitemap-name,$(@)))
 	@$(eval override ROOT := $(call $(PUBLISH)-library-sitemap-root,$(@)))
 	@$(call $(HEADERS)-note,$(@),$(NAME),$(PUBLISH)-sitemap)
+#> magic token!
 	@$(eval override SITEMAP_EXCLUDE := $(shell \
 		$(call ENV_MAKE) --directory $(ROOT) $(CONFIGS)$(.)yml \
-		| $(YQ_WRITE) ".variables.$(PUBLISH)-helpers.redirect.exclude" \
+		| $(YQ_WRITE) ".variables.$(PUBLISH)-library.sitemap.exclude" \
 		| $(call COMPOSER_YML_DATA_PARSE,, $(NULL)) \
 	))
-	@$(MKDIR) $(abspath $(dir $(@))) $($(DEBUGIT)-output)
 	@$(if $(filter $(ROOT),$(COMPOSER_LIBRARY)),\
 		$(call $(PUBLISH)-library-sitemap-self) \
 	)
+	@$(ECHO) "$(_S)"
+	@$(MKDIR) $(abspath $(dir $(@))) $($(DEBUGIT)-output)
+	@$(ECHO) "$(_D)"
 	@$(ECHO) "" >$(@).$(COMPOSER_BASENAME)
 	@$(ECHO) "|||\n|:------|:---|\n" >>$(@).$(COMPOSER_BASENAME)
 #> update: $(HEADERS)-note.*$(_H)
@@ -19399,8 +19448,6 @@ override $(PUBLISH)-library-sitemap-create = \
 #		this should probably be only for unknown file types, which we then need to add an example to the site... (or just convert readme.txt into a different extension...)
 #	need a sitemap fail condition for failed symlinks, yes..?
 #		need a test for redirect/sitemap excludes headers...
-#	anchor_links seems to be of increasingly dubious value... remove it and flatten to library_root where it matters...
-#		for digests, just the base filename is probably fine, and for sitemap the realpath can maybe just be $(2)...
 
 #WORKING:FIX:TESTING:CLISTVAR:LIST:DIGEST
 #	need to clean up all the "update" comments, now that everything is refactored...
@@ -19429,7 +19476,6 @@ override $(PUBLISH)-library-sitemap-run = \
 			if [ -L "$(ROOT)/$(2)" ]; then \
 				$(ECHO) " *$(MARKER)* *[$$( \
 					$(REALPATH) $(ROOT) $${DEST} \
-					| $(SED) "s|^$(if $(ANCHOR_LINKS),$(COMPOSER_LIBRARY_ROOT_REGEX),$(COMPOSER_ROOT_REGEX))[/]||g" \
 				)]($$( \
 					$(ECHO) "$${DEST}" \
 					| $(SED) "s|^$(COMPOSER_ROOT_REGEX)|$(PUBLISH_CMD_ROOT)|g" \
@@ -19731,6 +19777,11 @@ override $(PUBLISH)-$(PRINTER)-$(TARGETS) = \
 #### {{{4 $(PUBLISH)-$(EXAMPLE)
 ########################################
 
+#WORKING:FIX:TESTING
+#	the testing version is simply too unweildy to be useful...
+#		collapse into a single two-tier directory that expresses all the various tests...
+#		exclude the directory from sitemap...
+
 #> update: $(COMPOSER_DOITALL_$(PUBLISH)-$(EXAMPLE)),$(TESTING)
 
 #> $(PUBLISH)-$(EXAMPLE): $(.)$(PUBLISH)-$(INSTALL)
@@ -19890,9 +19941,11 @@ $($(PUBLISH)-$(EXAMPLE)-$(PRINTER)):
 	@$(MKDIR)	$(PUBLISH_ROOT)/$(.)$(PUBLISH)-$(PRINTER)		$($(DEBUGIT)-output)
 	@$(RM)		$(PUBLISH_ROOT)/$(.)$(PUBLISH)-$(PRINTER)/$(POUT)	$($(DEBUGIT)-output)
 	@$(ECHO) "$(_D)"
+#>		{ $(call $(HEADERS)-action,$(PDIR),$(PCMD),$(LOUT),$(PUBLISH)-$(EXAMPLE)-$(PRINTER),1); }
 	@$(foreach PLST,$(PUBLISH_DIRS_PRINTER_LIST),\
 		$(eval override LOUT := $(subst $(TOKEN), ,$(PLST))) \
-		{ $(call $(HEADERS)-action,$(PDIR),$(PCMD),$(LOUT),$(PUBLISH)-$(EXAMPLE)-$(PRINTER),1); } \
+		$(ENDOLINE) | $(TEE) --append $(PDST)/$(POUT); \
+		$(call $(HEADERS)-note,$(PDIR),$(LOUT),$(PCMD),$(PUBLISH)-$(EXAMPLE)-$(PRINTER)) \
 			| $(TEE) --append $(PDST)/$(POUT) \
 			; \
 		$(call NEWLINE) \
@@ -20170,6 +20223,8 @@ $(PUBLISH)-$(EXAMPLE)$(_)$(notdir $(PUBLISH_LIBRARY)):
 	@$(call DO_HEREDOC,PUBLISH_PAGE_LIBRARY_ALT)	>$(PUBLISH_ROOT)/$(PUBLISH_LIBRARY_ALT)$(COMPOSER_FILEEXT_SPECIAL)
 	@$(call DO_HEREDOC,PUBLISH_PAGE_INCLUDE)	>$(PUBLISH_ROOT)/$(PUBLISH_INCLUDE)$(COMPOSER_FILEEXT_DEFAULT)
 	@$(call DO_HEREDOC,PUBLISH_PAGE_INCLUDE_ALT)	>$(PUBLISH_ROOT)/$(PUBLISH_INCLUDE_ALT)$(COMPOSER_FILEEXT_DEFAULT)
+	@$(call DO_HEREDOC,PUBLISH_PAGE_SITEMAP)	>$(PUBLISH_ROOT)/$(word 1,$(PUBLISH_DIRS))/$(PUBLISH_SITEMAP_FILE)$(COMPOSER_FILEEXT_DEFAULT)
+	@$(call DO_HEREDOC,PUBLISH_PAGE_SITEMAP_ALT)	>$(PUBLISH_ROOT)/$(word 3,$(PUBLISH_DIRS))/$(PUBLISH_SITEMAP_FILE)$(COMPOSER_FILEEXT_DEFAULT)
 
 ########################################
 #### {{{4 $(PUBLISH)-$(EXAMPLE)$(_)$(COMPOSER_BASENAME)
@@ -20257,6 +20312,10 @@ ifneq ($(COMPOSER_RELEASE),)
 	@$(call ENV_MAKE,$(MAKEJOBS),,,COMPOSER_RELEASE_EXAMPLE $(if $(filter $(COMPOSER_DOITALL_$(PUBLISH)-$(EXAMPLE)),$(TESTING)),COMPOSER_DOITALL_$(PUBLISH)-$(EXAMPLE))) \
 		$(PUBLISH)-$(EXAMPLE)-$(PRINTER) \
 		| $(SED) -n "/$(PUBLISH)-$(EXAMPLE)-$(PRINTER)/p"
+	@$(TABLE_M2) "$(_H)$(MARKER) Source (core)"	"$(_C)$$($(call ENV_MAKE,$(TESTING_MAKEJOBS)) --directory $(PUBLISH_ROOT) COMPOSER_DOITALL_$(CONFIGS)="$(DOITALL)" $(CONFIGS)$(.)COMPOSER_EXPORTS_FILEEXT | $(SED) "/^.+$(TOKEN)$$/d"	| $(WC))"
+	@$(TABLE_M2) "$(_H)$(MARKER) Source (library)"	"$(_C)$$($(call ENV_MAKE,$(TESTING_MAKEJOBS)) --directory $(PUBLISH_ROOT) COMPOSER_DOITALL_$(CONFIGS)="$(DOITALL)" $(CONFIGS)$(.)COMPOSER_EXPORTS_FILEEXT				| $(WC))"
+	@$(TABLE_M2) "$(_H)$(MARKER) Export (core)"	"$(_C)$$($(call ENV_MAKE,$(TESTING_MAKEJOBS)) --directory $(PUBLISH_ROOT) COMPOSER_DOITALL_$(CONFIGS)="$(DOITALL)" $(CONFIGS)$(.)COMPOSER_EXPORTS_LISTING | $(SED) "/^.+$(TOKEN)$$/d"	| $(WC))"
+	@$(TABLE_M2) "$(_H)$(MARKER) Export (library)"	"$(_C)$$($(call ENV_MAKE,$(TESTING_MAKEJOBS)) --directory $(PUBLISH_ROOT) COMPOSER_DOITALL_$(CONFIGS)="$(DOITALL)" $(CONFIGS)$(.)COMPOSER_EXPORTS_LISTING				| $(WC))"
 endif
 endif
 	@$(ECHO) ""
@@ -20526,9 +20585,13 @@ $(foreach RECURSIVE,$(COMPOSER_RECURSIVE),\
 				$(filter $(RECURSIVE),$(PUBLISH)) ,\
 				$(filter $(RECURSIVE),$(DOITALL)) \
 			)),\
-			$(call $(COMPOSER_PANDOC)-$(TESTING)) \
+			$(call $(COMPOSER_PANDOC)-$(TESTING),\
+				$($(COMPOSER_PANDOC)-$(LISTING)) \
+				$($(COMPOSER_PANDOC)-$(TARGETS)) \
+			) \
 		),\
-			$(call $(COMPOSER_PANDOC)-dependencies,$(PUBLISH),,,1) \
+			$(if $(COMPOSER_LIBRARY_AUTO_UPDATE),\
+			$(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))) \
 			$(call $(COMPOSER_PANDOC)-dependencies,$(TYPE_HTML),,,1) \
 		) \
 	) \
@@ -20753,7 +20816,7 @@ $($(COMPOSER_PANDOC)-$(TARGETS)) \
 		) ,\
 		$(filter-out $(TOKEN)$($(>)c_site),$(TOKEN)$(c_site)) ,\
 	),\
-		$(MAKE) $(>)$(@)="$(@)" $(call COMPOSER_OPTIONS_EXPORT) $(@); \
+		$(MAKE) $(call COMPOSER_OPTIONS_EXPORT) $(>)$(@)="$(@)" $(@); \
 		$(call NEWLINE) \
 	,\
 		$(call $(COMPOSER_PANDOC)-$(HEADERS)) \
