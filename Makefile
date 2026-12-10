@@ -5228,6 +5228,7 @@ endef
 #	do something about mouse-over highlighting color for folding boxes... the gray is alright for the defaults, but looks awful in custom, and probably others, also...
 #	there is a 1:1 html:md when using c_site library - no good way to work around this... see pages.md for implementation...
 #	may be a foolish consistency, but keep an an eye on $(filter statements during final code review...
+#	track down all the metainfo/metalist "skips", and somehow denote them in the default configuration file...
 
 #> update: $(HOME)
 #	composer_include - home directory .composer.mk, then composer, then curdur
@@ -8268,12 +8269,6 @@ override EXT_ICON_CC			:= iVBORw0KGgoAAAANSUhEUgAAAFgAAAAfCAMAAABUFvrSAAAAIGNIUk
 
 # https://rssvalidator.app/atom-vs-rss
 # https://validator.w3.org/feed
-
-#WORKING:ADD:RSS:DESC
-#	description -- add to README, examples, digests, sitemap, etc., etc., etc.
-#	verify quotes around all METATITL/pagetitle...
-#	make sure *all* files have a description and that everything is consistent... make +test-heredoc
-#	track down all the metainfo/metalist "skips", and somehow denote them in the default configuration file...
 
 #WORKING:ADD:RSS
 #	add rss file creation to digest
@@ -13923,7 +13918,6 @@ eval
 expr
 extn
 fileext
-filepath
 firacct
 firproj
 fullname
@@ -14018,12 +14012,10 @@ metalisttitletitle
 navbarsbrand
 navbarscomposer
 navbarscopyright
-navbarshomepage
 navbarssearchcall
 navbarssearchform
 navbarssearchname
 navbarssearchsite
-pagesanchor
 pagesappend
 pagescopy
 pagescss
