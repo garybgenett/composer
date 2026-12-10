@@ -28,9 +28,10 @@ override VIM_FOLDING = $(subst -,$(if $(2),},{),---$(if $(1),$(1),1))
 # purchase these options, and a whole lot more, is to run the following Vim
 # commands (or, better yet, put them in your ".vimrc"):
 #
+#	:set nomodelinestrict
 #	:set modeline
-#	:set modelines=5
 #	:set modelineexpr
+#	:set modelines=5
 #	:syntax on
 #	:highlight comment guibg=black ctermbg=none guifg=darkgreen ctermfg=darkgreen
 #	:highlight folded guibg=darkblue ctermbg=darkblue guifg=darkcyan ctermfg=darkcyan
@@ -291,6 +292,9 @@ override COMPOSER_FILENAME		:= $(COMPOSER_BASENAME)-$(COMPOSER_VERSION)
 override COMPOSER_HEADLINE		:= $(COMPOSER_TECHNAME): Content Make System
 override COMPOSER_LICENSE_HEADLINE	:= $(COMPOSER_TECHNAME): License
 override COMPOSER_LICENSE		:= License: GPL
+
+#> update: COMPOSER_METADESC
+override COMPOSER_METADESC		:= A powerful and feature-rich Markdown publisher and static website generator
 #>override COMPOSER_CLOSING		:= Go Do A Thing
 override COMPOSER_CLOSING		:= Go Make A Thing
 override COMPOSER_TAGLINE		:= *Happy Making!*
@@ -454,8 +458,8 @@ override KEY_DATE			:= $(.)date
 override KEY_DATE_PARSE			:= $(.)input
 override KEY_DATE_LIBRARY		:= $(.)index
 override KEY_NULL			:= null
-override KEY_TRUE			:= true
 override KEY_FALSE			:= false
+override KEY_TRUE			:= true
 
 override HTML_SPACE			:= &nbsp;
 override HTML_BREAK			:= <p></p>
@@ -916,13 +920,14 @@ override PUBLISH_DATES_TIMEZONE_MOD	:= $(KEY_NULL)
 #> update: title / date / metalist:*
 
 override PUBLISH_METATITL		:= title
+override PUBLISH_METADESC		:= description
 override PUBLISH_METADATE		:= date
 override PUBLISH_METAAUTH		:= author
 override PUBLISH_METATAGS		:= tags
 
 override PUBLISH_METAINFO_DISPLAY	:= <$(PUBLISH_METADATE)> $(DIVIDE) <$(PUBLISH_METATITL)><|> -- <$(PUBLISH_METAAUTH)|; >
 override PUBLISH_METAINFO_DISPLAY_ALT	:= <$(PUBLISH_METATITL)>$(HTML_SPACE)$(HTML_SPACE)*(<$(PUBLISH_METADATE)>)*<|><br />*-- <$(PUBLISH_METAAUTH)| -- >*<br />*. <$(PUBLISH_METATAGS)| . >*
-override PUBLISH_METAINFO_DISPLAY_MOD	:= <$(PUBLISH_METATITL)>$(HTML_SPACE)$(HTML_SPACE)*(<$(PUBLISH_METADATE)>)*<|><br />*-- <$(PUBLISH_METAAUTH)>*<br />*. <$(PUBLISH_METATAGS)>*
+override PUBLISH_METAINFO_DISPLAY_MOD	:= <$(PUBLISH_METATITL)>$(HTML_SPACE)$(HTML_SPACE)*(<$(PUBLISH_METADATE)>)*<|><br />*-- <$(PUBLISH_METAAUTH)>*<br />*. <$(PUBLISH_METATAGS)><br /><$(PUBLISH_METADESC)>*
 override PUBLISH_METAINFO_EMPTY		:= *(no metadata)*
 override PUBLISH_METAINFO_EMPTY_ALT	:= *(none)*
 override PUBLISH_METAINFO_EMPTY_MOD	:= $(KEY_NULL)
@@ -930,12 +935,21 @@ override PUBLISH_METAINFO_EMPTY_MOD	:= $(KEY_NULL)
 override PUBLISH_METATITL_TITLE		:= Title: <name>
 override PUBLISH_METATITL_TITLE_ALT	:= Article: <name>
 override PUBLISH_METATITL_TITLE_MOD	:= $(KEY_NULL)
-override PUBLISH_METATITL_DISPLAY	:= Title: <|>, <|>
+override PUBLISH_METATITL_DISPLAY	:= Title: <|><|>
 override PUBLISH_METATITL_DISPLAY_ALT	:= <ul><li><|></li><li><|></li></ul>
 override PUBLISH_METATITL_DISPLAY_MOD	:= $(KEY_NULL)
 override PUBLISH_METATITL_EMPTY		:= *(no $(PUBLISH_METATITL))*
 override PUBLISH_METATITL_EMPTY_ALT	:= *(none)*
 override PUBLISH_METATITL_EMPTY_MOD	:= $(KEY_NULL)
+override PUBLISH_METADESC_TITLE		:= Description: <name>
+override PUBLISH_METADESC_TITLE_ALT	:= Summary: <name>
+override PUBLISH_METADESC_TITLE_MOD	:= $(KEY_NULL)
+override PUBLISH_METADESC_DISPLAY	:= Description: <|><|>
+override PUBLISH_METADESC_DISPLAY_ALT	:= <ul><li><|></li><li><|></li></ul>
+override PUBLISH_METADESC_DISPLAY_MOD	:= $(KEY_NULL)
+override PUBLISH_METADESC_EMPTY		:= *(no $(PUBLISH_METADESC))*
+override PUBLISH_METADESC_EMPTY_ALT	:= *(none)*
+override PUBLISH_METADESC_EMPTY_MOD	:= $(KEY_NULL)
 override PUBLISH_METADATE_TITLE		:= Year: <name>
 override PUBLISH_METADATE_TITLE_ALT	:= Date: <name>
 override PUBLISH_METADATE_TITLE_MOD	:= $(KEY_NULL)
@@ -1906,9 +1920,12 @@ override CSS_ICON_ARROW_D		:= $(FONTAWES_DIR)/svgs/solid/chevron-down.svg
 override CSS_ICON_ARROW_L		:= $(FONTAWES_DIR)/svgs/solid/chevron-left.svg
 override CSS_ICON_ARROW_R		:= $(FONTAWES_DIR)/svgs/solid/chevron-right.svg
 override CSS_ICON_SEARCH		:= $(FONTAWES_DIR)/svgs/solid/magnifying-glass.svg
-override CSS_ICON_COPYRIGHT		:= $(FONTAWES_DIR)/svgs/regular/copyright.svg
+override CSS_ICON_RSS			:= $(FONTAWES_DIR)/svgs/solid/rss.svg
+override CSS_ICON_ATOM			:= $(FONTAWES_DIR)/svgs/solid/atom.svg
 override CSS_ICON_GITHUB		:= $(FONTAWES_DIR)/svgs/brands/github.svg
+override CSS_ICON_COPYRIGHT		:= $(FONTAWES_DIR)/svgs/regular/copyright.svg
 
+#>	|github		;svg	;$(CSS_ICON_GITHUB)	;author		;GitHub					;https://github.com
 override CSS_ICONS = $(subst |, ,$(subst $(NULL) ,,$(strip \
 	|menu		;svg	;$(CSS_ICON_MENU)	;$(TOKEN)	;Menu \
 	|arrow-up	;svg	;$(CSS_ICON_ARROW_U)	;$(TOKEN)	;Arrow$(TOKEN)Up \
@@ -1916,10 +1933,12 @@ override CSS_ICONS = $(subst |, ,$(subst $(NULL) ,,$(strip \
 	|arrow-left	;svg	;$(CSS_ICON_ARROW_L)	;$(TOKEN)	;Arrow$(TOKEN)Left \
 	|arrow-right	;svg	;$(CSS_ICON_ARROW_R)	;$(TOKEN)	;Arrow$(TOKEN)Right \
 	|search		;svg	;$(CSS_ICON_SEARCH)	;search		;Search \
+	|rss		;svg	;$(CSS_ICON_RSS)	;$(TOKEN)	;RSS \
+	|atom		;svg	;$(CSS_ICON_ATOM)	;$(TOKEN)	;Atom \
+	|github		;svg	;$(CSS_ICON_GITHUB)	;author		;GitHub \
 	|gpl		;png	;$(EXT_ICON_GPL)	;license	;GPL$(TOKEN)License			;https://www.gnu.org/licenses/gpl-3.0.html \
 	|cc-by-nc-nd	;png	;$(EXT_ICON_CC)		;license	;CC$(TOKEN)License			;https://creativecommons.org/licenses/by-nc-nd/4.0 \
 	|copyright	;svg	;$(CSS_ICON_COPYRIGHT)	;license	;All$(TOKEN)Rights$(TOKEN)Reserved	;https://wikipedia.org/wiki/All_rights_reserved \
-	|github		;svg	;$(CSS_ICON_GITHUB)	;author		;GitHub					;https://github.com \
 )))
 
 ########################################
@@ -2253,6 +2272,9 @@ override PANDOC_JSON_TO_LINT		:= $(PANDOC_FROM) --from="json" --to="$(TMPL_LINT)
 #> update: PANDOC_FILES
 #> update: EXTRACT.*MAKECMDGOALS
 
+#>		$(call COMPOSER_YML_DATA_VAL,config.navbars.$(COMPOSER_TINYNAME))
+#>		--variable=generator="$(COMPOSER_FULLNAME)"
+#>		--variable=generator="$(PANDOC_NAME) $(PANDOC_VER)"
 #>		$(foreach FILE,$(call PANDOC_FILES_HEADER	,$(c_type),$(c_base),$(EXTN_OUTPUT),,1),--include-in-header="$(FILE)")
 #>		$(foreach FILE,$(call PANDOC_FILES_CSS		,$(c_type),$(c_base),$(EXTN_OUTPUT),,1),--css="$(FILE)")
 override PANDOC_OPTIONS = $(strip \
@@ -2273,7 +2295,12 @@ override PANDOC_OPTIONS = $(strip \
 	--data-dir="$(COMPOSER_DAT)" \
 	$(if $(wildcard $(COMPOSER_DAT)/template.$(TMPL_OUTPUT)),	--template="$(COMPOSER_DAT)/template.$(TMPL_OUTPUT)") \
 	$(if $(wildcard $(COMPOSER_DAT)/reference.$(TMPL_OUTPUT)),	--reference-doc="$(COMPOSER_DAT)/reference.$(TMPL_OUTPUT)") \
-	\
+	$(if $(and \
+		$(c_site) ,\
+		$(filter $(c_type),$(TYPE_HTML)) \
+	),\
+		--variable=generator="$(COMPOSER_TECHNAME)" \
+	) \
 	$(if $(c_lang),\
 		--variable=lang="$(c_lang)" \
 	) \
@@ -2861,9 +2888,13 @@ override define COMPOSER_YML_DATA_SKEL =
   title-prefix:				$(KEY_NULL),
 
   $(PUBLISH)-config: {
+    metadata: {
+      homepage:				$(KEY_NULL),
+      description:			$(KEY_NULL),
+    },
+
     navbars: {
       brand:				$(KEY_NULL),
-      homepage:				$(KEY_NULL),
       search: {
         name:				$(KEY_NULL),
         site:				$(KEY_NULL),
@@ -2905,6 +2936,11 @@ override define COMPOSER_YML_DATA_SKEL =
         title:				"$(PUBLISH_METATITL_TITLE)",
         display:			"$(PUBLISH_METATITL_DISPLAY)",
         empty:				"$(PUBLISH_METATITL_EMPTY)",
+      },
+      $(PUBLISH_METADESC): {
+        title:				"$(PUBLISH_METADESC_TITLE)",
+        display:			"$(PUBLISH_METADESC_DISPLAY)",
+        empty:				"$(PUBLISH_METADESC_EMPTY)",
       },
       $(PUBLISH_METADATE): {
         title:				"$(PUBLISH_METADATE_TITLE)",
@@ -2968,9 +3004,8 @@ override define COMPOSER_YML_DATA_SKEL =
 }}
 endef
 
-#>$(foreach FILE,$(COMPOSER_YML_DATA_METALIST),$(call NEWLINE)  $(FILE):				{ $(KEY_NULL): [], $(KEY_TRUE): [], $(KEY_FALSE): [] },)
 override define COMPOSER_YML_DATA_SKEL_METALIST =
-$(foreach FILE,$(COMPOSER_YML_DATA_METALIST),$(call NEWLINE)  $(FILE):				{ $(KEY_NULL): [], $(KEY_FALSE): [], $(KEY_TRUE): [] },)
+$(foreach FILE,$(COMPOSER_YML_DATA_METALIST),$(call NEWLINE)  $(FILE):$(if $(filter $(FILE),description),,	)			{ $(KEY_NULL): [], $(KEY_FALSE): [], $(KEY_TRUE): [] },)
 endef
 
 ########################################
@@ -3183,8 +3218,8 @@ override PUBLISH_SH_GLOBAL := \
 	KEY_DATE_PARSE \
 	KEY_DATE_LIBRARY \
 	KEY_NULL \
-	KEY_TRUE \
 	KEY_FALSE \
+	KEY_TRUE \
 	$(TOKEN) \
 	\
 	HTML_SPACE \
@@ -3316,6 +3351,8 @@ override PUBLISH_LIBRARY		:= $(patsubst ./%,%,$(word 1,$(PUBLISH_DIRS))/$(LIBRAR
 override PUBLISH_LIBRARY_ALT		:= $(patsubst ./%,%,$(word 3,$(PUBLISH_DIRS))/$(LIBRARY_FOLDER_ALT)-$(CONFIGS))
 override PUBLISH_INCLUDE		:= $(patsubst ./%,%,$(word 1,$(PUBLISH_DIRS))/$(PUBLISH_INDEX)-digest)
 override PUBLISH_INCLUDE_ALT		:= $(patsubst ./%,%,$(word 3,$(PUBLISH_DIRS))/$(notdir $(PUBLISH_INCLUDE)))
+override PUBLISH_SITEMAP		:= $(patsubst ./%,%,$(word 1,$(PUBLISH_DIRS))/$(PUBLISH_SITEMAP_FILE))
+override PUBLISH_SITEMAP_ALT		:= $(patsubst ./%,%,$(word 3,$(PUBLISH_DIRS))/$(notdir $(PUBLISH_SITEMAP)))
 override PUBLISH_LIBRARY_ITEM		= $(patsubst %$(COMPOSER_FILEEXT_DEFAULT),%.$(EXTN_HTML),$(notdir $($(PUBLISH)-library-$(1))))
 
 override PUBLISH_DIRS_CONFIGS := \
@@ -3341,6 +3378,8 @@ override PUBLISH_DIRS_DEBUGIT := \
 #	$(PUBLISH_PAGEONE).$(EXTN_HTML) \
 #	$(PUBLISH_INCLUDE).$(EXTN_HTML) \
 #	$(PUBLISH_INCLUDE_ALT).$(EXTN_HTML) \
+#	$(PUBLISH_SITEMAP).$(EXTN_HTML) \
+#	$(PUBLISH_SITEMAP_ALT).$(EXTN_HTML) \
 #	$(PUBLISH_SHOWDIR)/$(PUBLISH) \
 
 #> $(PUBLISH)-$(PRINTER)-$(DOITALL) > $(PUBLISH)-$(PRINTER)-$(PRINTER)
@@ -3361,8 +3400,8 @@ override PUBLISH_DIRS_PRINTER_LIST := \
 	$(subst $(NULL) ,$(TOKEN),MANUAL.md) \
 	$(subst $(NULL) ,$(TOKEN),John MacFarlane) \
 	$(subst $(NULL) ,$(TOKEN),$(KEY_NULL)) \
-	$(subst $(NULL) ,$(TOKEN),$(KEY_TRUE)) \
 	$(subst $(NULL) ,$(TOKEN),$(KEY_FALSE)) \
+	$(subst $(NULL) ,$(TOKEN),$(KEY_TRUE)) \
 
 ########################################
 ## {{{2 Filesystem
@@ -4134,8 +4173,9 @@ $(HELPOUT)-website_config_%:
 	@$(TABLE_M3) "$(_H)[YAML].$(PUBLISH)-config"		"$(_H)Purpose"				"$(_H)Default"
 	@$(TABLE_M3_HEADER_L)
 	@$(TABLE_M3) "$(_F)#WORKING:YML#####123"		"$(_F)#WORKING:YML###############123"	"$(_F)#WORKING:YML#########123"
+	@$(TABLE_M3) "$(_C)[metadata.homepage]"			"Link to website homepage"		"$(_M)$(KEY_NULL)"
+	@$(TABLE_M3) "$(_C)[metadata.description]"		"#WORK"					"$(_M)$(KEY_NULL)"
 	@$(TABLE_M3) "$(_C)[navbars.brand]"			"Navigation bar branding text"		"$(_M)$(KEY_NULL)"
-	@$(TABLE_M3) "$(_C)[navbars.homepage]"			"Link to website homepage"		"$(_M)$(KEY_NULL)"
 	@$(TABLE_M3) "$(_C)[navbars.search.name]"		"#WORK"					"$(_M)$(KEY_NULL)"
 	@$(TABLE_M3) "$(_C)[navbars.search.site]"		"#WORK"					"$(_M)$(KEY_NULL)"
 	@$(TABLE_M3) "$(_C)[navbars.search.call]"		"#WORK"					"$(_M)$(KEY_NULL)"
@@ -4179,6 +4219,9 @@ $(HELPOUT)-website_helpers_%:
 	@$(TABLE_M3) "$(_C)[metalist.$(PUBLISH_METATITL).title]"	"#WORK"					"$(_N)\"$(_M)$(PUBLISH_METATITL_TITLE)$(_N)\""
 	@$(TABLE_M3) "$(_C)[metalist.$(PUBLISH_METATITL).display]"	"#WORK"					"$(_N)\"$(_M)$(subst <|>,$(_N)<|>$(_M),$(PUBLISH_METATITL_DISPLAY))$(_N)\""
 	@$(TABLE_M3) "$(_C)[metalist.$(PUBLISH_METATITL).empty]"	"#WORK"					"$(_N)\"$(_M)$(subst <|>,$(_N)<|>$(_M),$(PUBLISH_METATITL_EMPTY))$(_N)\""
+	@$(TABLE_M3) "$(_C)[metalist.$(PUBLISH_METADESC).title]"	"#WORK"					"$(_N)\"$(_M)$(PUBLISH_METADESC_TITLE)$(_N)\""
+	@$(TABLE_M3) "$(_C)[metalist.$(PUBLISH_METADESC).display]"	"#WORK"					"$(_N)\"$(_M)$(subst <|>,$(_N)<|>$(_M),$(PUBLISH_METADESC_DISPLAY))$(_N)\""
+	@$(TABLE_M3) "$(_C)[metalist.$(PUBLISH_METADESC).empty]"	"#WORK"					"$(_N)\"$(_M)$(subst <|>,$(_N)<|>$(_M),$(PUBLISH_METADESC_EMPTY))$(_N)\""
 	@$(TABLE_M3) "$(_C)[metalist.$(PUBLISH_METADATE).title]"	"#WORK"					"$(_N)\"$(_M)$(PUBLISH_METADATE_TITLE)$(_N)\""
 	@$(TABLE_M3) "$(_C)[metalist.$(PUBLISH_METADATE).display]"	"#WORK"					"$(_N)\"$(_M)$(subst <|>,$(_N)<|>$(_M),$(PUBLISH_METADATE_DISPLAY))$(_N)\""
 	@$(TABLE_M3) "$(_C)[metalist.$(PUBLISH_METADATE).empty]"	"#WORK"					"$(_N)\"$(_M)$(subst <|>,$(_N)<|>$(_M),$(PUBLISH_METADATE_EMPTY))$(_N)\""
@@ -4715,8 +4758,8 @@ $(HELPOUT)-$(TARGETS):
 	@$(eval override LIST := $(shell $(call $(HELPOUT)-$(TARGETS)-sections) \
 			| $(SED) -n "/[/]/p" \
 		))$(foreach FILE,$(subst |, ,$(subst $(NULL) ,$(TOKEN),$(LIST))),\
-			$(foreach HEAD,$(subst /, ,$(FILE)),\
-				$(PRINT) "$(_S)[$(strip $(subst $(TOKEN), ,$(HEAD)))]: #$(shell \
+			$(foreach ITEM,$(subst /, ,$(FILE)),\
+				$(PRINT) "$(_S)[$(strip $(subst $(TOKEN), ,$(ITEM)))]: #$(shell \
 					$(call $(HELPOUT)-$(TARGETS)-format,$(FILE)) \
 				)"; \
 				$(call NEWLINE) \
@@ -4799,6 +4842,7 @@ override $(HELPOUT)-$(TARGETS)-format = \
 override define $(HELPOUT)-$(DOITALL)-title =
 $(_M)---$(_D)
 $(_M)$(PUBLISH_METATITL): "$(COMPOSER_HEADLINE)"$(_D)
+$(_M)$(PUBLISH_METADESC): "$(COMPOSER_METADESC)"$(_D)
 $(_M)$(PUBLISH_METADATE): $(COMPOSER_VERSION) ($(COMPOSER_RELDATE))$(_D)
 $(_M)$(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)$(_D)
 $(_M)---$(_D)
@@ -4912,6 +4956,8 @@ endef
 ### {{{3 $(HELPOUT)-$(DOITALL)-overview
 ########################################
 
+#> update: COMPOSER_METADESC
+
 override define $(HELPOUT)-$(DOITALL)-overview =
 **$(_C)[$(COMPOSER_BASENAME)]$(_D) is a powerful and feature-rich $(_C)[Markdown]$(_D) publisher and static
 website generator** based on $(_C)[$(PANDOC_NAME)]$(_D), $(_C)[$(BOOTSTRAP_NAME)]$(_D) and $(_C)[GNU Make]$(_D).  It is a
@@ -4933,7 +4979,7 @@ Traditionally, CMS stands for $(_M)Content Management System$(_D).  $(_C)[$(COMP
 to be a $(_M)Content **Make** System$(_D).  Written content is vastly easier to manage as
 plain text, which can be crafted with simple editors and tracked with revision
 control.  However, professional documentation, publications, and websites
-require formatting that is dynamic and feature-rich.
+require formatting that is polished and dynamic.
 
 $(_C)[$(PANDOC_NAME)]$(_D) is an extremely powerful document conversion tool, and is a widely used
 standard for processing $(_C)[Markdown]$(_D) into other formats.  While it has reasonable
@@ -5172,9 +5218,6 @@ endef
 #	make a note of all "singular" targets...
 #		extract
 #		file.json = when c_type != json and makecmdgoals > 1
-#	add rss file creation to digest
-#		add fontawesome rss to icons
-#		add icon to examples/configurations and personal sites
 #	oxford commas, everywhere
 #	standardize on 2-space indents for all lists, instead of 4-spaces
 #	create a "clean" target that only removes ".composer.*" directories/files...?
@@ -5197,6 +5240,40 @@ endef
 #			current thought, at addition time, is that this may be desired behavior in a single-user environment (the likely widespread case), such as my own...
 #				...as a user, i can have my own personal defaults, so that it works as i want it to ad-hoc, and then follows repositories like my own case...
 #				...a central composer for universal use, and then specific configurations per-site/repository
+
+#WORK:ADD:CACHING
+#	finally add a no-standalone/caching/assets/resources option
+#		features
+#			uses pandoc-internal option for per-resource non-inclusion, like carousel images
+#			for sure, all bootstrap/css/icons should become external resources
+#				easiest might be to use user-provided name of the folder, library-style
+#				translate artifacts paths directly into that folder
+#				duplicate library_auto_update/digest process to ensure it is kept up to date, using rsync
+#				make a dependency of all composer_pandoc-listing/targets whenever is is enabled
+#			user-provided content is potentially trickier
+#				simplest might be to simply rely on the non-inclusion, and require composer_root/...
+#				do we provide an error if outside composer_root, or simply document and let it fail?
+#		resourcs
+#			https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload
+
+#WORK:ADD:SPANNER
+#	add a page-spanner feature, to automatically chain several pages together in a series
+#		this will likely be best done with a dedicated carousel-eqsue yml file
+#			use an identical navbars-menu-style heirarchal structure
+#			use some form of "menu:" or "tree:" attribute, so there is room for future growth/settings/etc.
+#		available composer-objects
+#			re-use "helper-contents" for automated contents tree with links to the resources, both in-menu and in-page
+#				something like "contents <name>", which simply uses <name>.yml as the source
+#			small table with previous/next resized buttons and title text for the related pages... detect first/last page and leave cell blank
+#				decide format, or make it an option in the yml file
+#					force 50/50 split in all cases
+#					< title :---|:--- > title
+#					< title :---|---: title >
+#					< title ---:|:--- title >
+#				resources
+#					https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/prefetch
+#					https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel#prev
+#					https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel#next
 
 #WORK
 #	features
@@ -6244,11 +6321,15 @@ endef
 #		sitemap is based on COMPOSER_EXPORTS
 
 override define $(HELPOUT)-$(DOITALL)-website_config =
-$(call $(HELPOUT)-$(DOITALL)-section,navbars.brand)
+$(call $(HELPOUT)-$(DOITALL)-section,metadata.homepage)
 
 #WORK
 
-$(call $(HELPOUT)-$(DOITALL)-section,navbars.homepage)
+$(call $(HELPOUT)-$(DOITALL)-section,metadata.description)
+
+#WORK
+
+$(call $(HELPOUT)-$(DOITALL)-section,navbars.brand)
 
 #WORK
 
@@ -6357,6 +6438,18 @@ $(call $(HELPOUT)-$(DOITALL)-section,metalist.$(PUBLISH_METATITL).display)
 #WORK
 
 $(call $(HELPOUT)-$(DOITALL)-section,metalist.$(PUBLISH_METATITL).empty)
+
+#WORK
+
+$(call $(HELPOUT)-$(DOITALL)-section,metalist.$(PUBLISH_METADESC).title)
+
+#WORK
+
+$(call $(HELPOUT)-$(DOITALL)-section,metalist.$(PUBLISH_METADESC).display)
+
+#WORK
+
+$(call $(HELPOUT)-$(DOITALL)-section,metalist.$(PUBLISH_METADESC).empty)
 
 #WORK
 
@@ -6817,6 +6910,7 @@ endef
 ########################################
 
 override PUBLISH_PAGE_1_NAME		:= Introduction
+override PUBLISH_PAGE_1_DESC		:= Main page, with information about this test site and how to use it
 
 ########################################
 #### {{{4 $(PUBLISH) Page: Main
@@ -6826,7 +6920,8 @@ override PUBLISH_PAGE_1_NAME		:= Introduction
 
 override define PUBLISH_PAGE_1 =
 ---
-$(if $(1),,$(PUBLISH_METATITL): $(PUBLISH_PAGE_1_NAME))
+$(if $(1),,$(PUBLISH_METATITL): "$(PUBLISH_PAGE_1_NAME)")
+$(if $(1),,$(PUBLISH_METADESC): "$(PUBLISH_PAGE_1_DESC)")
 $(if $(1),,$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW)))
 $(if $(1),,$(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER))
 $(if $(1),,$(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN))
@@ -6877,48 +6972,54 @@ override define PUBLISH_PAGE_1_INCLUDE =
 ----
 
 [$(PUBLISH_PAGE_1_NAME)]($(PUBLISH_CMD_ROOT)/$(word 1,$(PUBLISH_FILES)))
-: Main page, with information about this test site and how to use it.
+: $(PUBLISH_PAGE_1_DESC)
 
 [$(PUBLISH_PAGE_2_NAME)]($(PUBLISH_CMD_ROOT)/$(word 2,$(PUBLISH_FILES)))
-: An empty configuration, to demonstrate a simple page with no layout or elements.
+: $(PUBLISH_PAGE_2_DESC)
 
 [$(PUBLISH_PAGE_3_NAME)]($(PUBLISH_CMD_ROOT)/$(word 3,$(PUBLISH_FILES)))
-: All settings changed, showcasing the full flexibility of layout and behavior.
+: $(PUBLISH_PAGE_3_DESC)
 
 [$(PUBLISH_PAGE_4_NAME)]($(PUBLISH_CMD_ROOT)/$(word 4,$(PUBLISH_FILES)))
-: A [$(PANDOC_NAME)]($(PUBLISH_OUT_README)#document-formatting) [markdown]($(PUBLISH_OUT_README)#pandoc-extensions) file, without any [$(COMPOSER_BASENAME)]($(PUBLISH_OUT_README)#overview) embedded elements.
+: $(PUBLISH_PAGE_4_DESC)
 
 [$(PUBLISH_PAGE_5_NAME)]($(PUBLISH_CMD_ROOT)/$(word 5,$(PUBLISH_FILES)))
-: A [markdown]($(PUBLISH_OUT_README)#pandoc-extensions) file with default [$(BOOTSTRAP_NAME)]($(PUBLISH_OUT_README)#static-websites) colors instead of [themes and overlays]($(PUBLISH_CMD_ROOT)/$(PUBLISH_SHOWDIR)/$(PUBLISH_INDEX).$(EXTN_HTML)).
+: $(PUBLISH_PAGE_5_DESC)
 
 ----
 
 [$(PUBLISH_PAGE_EXAMPLE_NAME)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_EXAMPLE).$(EXTN_HTML))
-: All documentation for [c_site]($(PUBLISH_OUT_README)#c_site) layout and embeddable page elements, with examples.
+: $(PUBLISH_PAGE_EXAMPLE_DESC)
 
 [$(PUBLISH_PAGE_PAGEDIR_NAME)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_PAGEDIR).$(EXTN_HTML))
-: A longer page assembled from a collection of files and their metadata, with instructions.
+: $(PUBLISH_PAGE_PAGEDIR_DESC)
 
 [$(PUBLISH_PAGE_PAGEONE_NAME)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_PAGEONE).$(EXTN_HTML))
-: A single file from the collection above, showing how to span metadata across contexts.
+: $(PUBLISH_PAGE_PAGEONE_DESC)
 
 [$(PUBLISH_PAGE_SHOWDIR_NAME)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_SHOWDIR)/$(PUBLISH_INDEX).$(EXTN_HTML))
-: Gallery of included themes and overlays, for all [HTML]($(PUBLISH_OUT_README)#html)-based formats.
+: $(PUBLISH_PAGE_SHOWDIR_DESC)
 
 ----
 
 [$(PUBLISH_PAGE_LIBRARY_NAME)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY)/$(call PUBLISH_LIBRARY_ITEM,digest))
-: Starting page for the library, which is a digest of the most recently dated files.
+: $(PUBLISH_PAGE_LIBRARY_DESC)
 
-[$(PUBLISH_PAGE_LIBRARY_ALT_NAME)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY_ALT)/$(call PUBLISH_LIBRARY_ITEM,digest))
-: Same as above, for a version of the library specific to the `$(word 3,$(PUBLISH_DIRS))` directory.
+[$(PUBLISH_PAGE_LIBRARY_NAME_ALT)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY_ALT)/$(call PUBLISH_LIBRARY_ITEM,digest))
+: $(PUBLISH_PAGE_LIBRARY_DESC_ALT)
+
+[$(PUBLISH_PAGE_SITEMAP_NAME)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_SITEMAP).$(EXTN_HTML))
+: $(PUBLISH_PAGE_SITEMAP_DESC)
 
 <!-- #$(MARKER)
 [$(PUBLISH_PAGE_INCLUDE_NAME)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_INCLUDE).$(EXTN_HTML))
-: Demonstration of using the library digest include file.
+: $(PUBLISH_PAGE_INCLUDE_DESC)
 
-[$(PUBLISH_PAGE_INCLUDE_ALT_NAME)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_INCLUDE_ALT).$(EXTN_HTML))
-: Same as above, for the version of the library specific to the `$(word 3,$(PUBLISH_DIRS))` directory.
+[$(PUBLISH_PAGE_INCLUDE_NAME_ALT)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_INCLUDE_ALT).$(EXTN_HTML))
+: $(PUBLISH_PAGE_INCLUDE_DESC_ALT)
+
+[$(PUBLISH_PAGE_SITEMAP_NAME_ALT)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_SITEMAP_ALT).$(EXTN_HTML))
+: $(PUBLISH_PAGE_SITEMAP_DESC_ALT)
 #$(MARKER) -->
 endef
 
@@ -6935,8 +7036,9 @@ endef
 override define PUBLISH_PAGE_1_CONFIGS =
 | $(PUBLISH)-config			| defaults						$(if $(1),| values)
 |:---				|:------						$(if $(1),|:------)
+| [metadata.homepage]		| `$(KEY_NULL)`						$(if $(1),| `$(KEY_NULL)`)
+| [metadata.description]	| `$(KEY_NULL)`						$(if $(1),| `$(KEY_NULL)`)
 | [navbars.brand]		| `$(KEY_NULL)`						$(if $(1),| `$(KEY_NULL)`)
-| [navbars.homepage]		| `$(KEY_NULL)`						$(if $(1),| `$(KEY_NULL)`)
 | [navbars.search.name]		| `$(KEY_NULL)`						$(if $(1),| `$(KEY_NULL)`)
 | [navbars.search.site]		| `$(KEY_NULL)`						$(if $(1),| `$(KEY_NULL)`)
 | [navbars.search.call]		| `$(KEY_NULL)`						$(if $(1),| `$(KEY_NULL)`)
@@ -6958,7 +7060,7 @@ override define PUBLISH_PAGE_1_CONFIGS =
 | [dates.library]		| `$(PUBLISH_DATES_LIBRARY)`						$(if $(1),| `$(PUBLISH_DATES_LIBRARY_ALT)`)
 | [dates.timezone]		| `$(PUBLISH_DATES_TIMEZONE)`						$(if $(1),| `$(PUBLISH_DATES_TIMEZONE_ALT)`)
 
-*(For this test site, the [navbars.brand], [navbars.homepage], [navbars.search.name], and [navbars.copyright] options have all been configured.)*
+*(For this test site, the [metadata.homepage], [metadata.description], [navbars.brand], [navbars.search.name], and [navbars.copyright] options have all been configured.)*
 
 | $(PUBLISH)-helpers			| defaults						$(if $(1),| values)
 |:---				|:------						$(if $(1),|:------)
@@ -6967,6 +7069,9 @@ override define PUBLISH_PAGE_1_CONFIGS =
 | [metalist.$(PUBLISH_METATITL).title]	| `$(PUBLISH_METATITL_TITLE)`					$(if $(1),| `$(PUBLISH_METATITL_TITLE_ALT)`)
 | [metalist.$(PUBLISH_METATITL).display]	| `$(PUBLISH_METATITL_DISPLAY)`					$(if $(1),| `$(PUBLISH_METATITL_DISPLAY_ALT)`)
 | [metalist.$(PUBLISH_METATITL).empty]	| `$(PUBLISH_METATITL_EMPTY)`					$(if $(1),| `$(PUBLISH_METATITL_EMPTY_ALT)`)
+| [metalist.$(PUBLISH_METADESC).title]	| `$(PUBLISH_METADESC_TITLE)`					$(if $(1),| `$(PUBLISH_METADESC_TITLE_ALT)`)
+| [metalist.$(PUBLISH_METADESC).display]	| `$(PUBLISH_METADESC_DISPLAY)`					$(if $(1),| `$(PUBLISH_METADESC_DISPLAY_ALT)`)
+| [metalist.$(PUBLISH_METADESC).empty]	| `$(PUBLISH_METADESC_EMPTY)`					$(if $(1),| `$(PUBLISH_METADESC_EMPTY_ALT)`)
 | [metalist.$(PUBLISH_METADATE).title]		| `$(PUBLISH_METADATE_TITLE)`					$(if $(1),| `$(PUBLISH_METADATE_TITLE_ALT)`)
 | [metalist.$(PUBLISH_METADATE).display]	| `$(PUBLISH_METADATE_DISPLAY)`					$(if $(1),| `$(PUBLISH_METADATE_DISPLAY_ALT)`)
 | [metalist.$(PUBLISH_METADATE).empty]		| `$(PUBLISH_METADATE_EMPTY)`						$(if $(1),| `$(PUBLISH_METADATE_EMPTY_ALT)`)
@@ -7016,8 +7121,9 @@ endef
 
 override define PUBLISH_PAGE_1_CONFIGS_LINKS =
 $(foreach FILE,\
+	metadata.homepage \
+	metadata.description \
 	navbars.brand \
-	navbars.homepage \
 	navbars.search.name \
 	navbars.search.site \
 	navbars.search.call \
@@ -7044,6 +7150,9 @@ $(foreach FILE,\
 	metalist.$(PUBLISH_METATITL).title \
 	metalist.$(PUBLISH_METATITL).display \
 	metalist.$(PUBLISH_METATITL).empty \
+	metalist.$(PUBLISH_METADESC).title \
+	metalist.$(PUBLISH_METADESC).display \
+	metalist.$(PUBLISH_METADESC).empty \
 	metalist.$(PUBLISH_METADATE).title \
 	metalist.$(PUBLISH_METADATE).display \
 	metalist.$(PUBLISH_METADATE).empty \
@@ -7084,6 +7193,7 @@ endef
 ########################################
 
 override PUBLISH_PAGE_2_NAME		:= Default Site
+override PUBLISH_PAGE_2_DESC		:= An empty configuration, to demonstrate a simple page with no layout or elements
 
 ########################################
 #### {{{4 $(PUBLISH) Page: Nothing
@@ -7092,7 +7202,8 @@ override PUBLISH_PAGE_2_NAME		:= Default Site
 #>$(PUBLISH_CMD_BEG) metainfo $(MENU_SELF) box-begin $(SPECIAL_VAL) $(PUBLISH_CMD_END)
 override define PUBLISH_PAGE_2 =
 ---
-$(PUBLISH_METATITL): $(PUBLISH_PAGE_2_NAME)
+$(PUBLISH_METATITL): "$(PUBLISH_PAGE_2_NAME)"
+$(PUBLISH_METADESC): "$(PUBLISH_PAGE_2_DESC)"
 $(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
 $(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
 $(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
@@ -7118,6 +7229,7 @@ endef
 ########################################
 
 override PUBLISH_PAGE_3_NAME		:= Configured Site
+override PUBLISH_PAGE_3_DESC		:= All settings changed, showcasing the full flexibility of layout and behavior
 
 ########################################
 #### {{{4 $(PUBLISH) Page: Config (Header)
@@ -7168,7 +7280,8 @@ endef
 #>$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
 override define PUBLISH_PAGE_3 =
 ---
-$(PUBLISH_METATITL): $(PUBLISH_PAGE_3_NAME)
+$(PUBLISH_METATITL): "$(PUBLISH_PAGE_3_NAME)"
+$(PUBLISH_METADESC): "$(PUBLISH_PAGE_3_DESC)"
 $(PUBLISH_METADATE): $(shell $(call DATEFORMAT,$(DATENOW),$(PUBLISH_PAGES_DATE_FORMAT)))
 $(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
 $(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
@@ -7196,6 +7309,7 @@ endef
 ########################################
 
 override PUBLISH_PAGE_4_NAME		:= $(PANDOC_NAME) Markdown
+override PUBLISH_PAGE_4_DESC		:= A [$(PANDOC_NAME)]($(PUBLISH_OUT_README)\#document-formatting) [markdown]($(PUBLISH_OUT_README)\#pandoc-extensions) file, without any [$(COMPOSER_BASENAME)]($(PUBLISH_OUT_README)\#overview) embedded elements
 
 ########################################
 #### {{{4 $(PUBLISH) Page: Pandoc (Header)
@@ -7223,6 +7337,7 @@ endef
 ########################################
 
 override PUBLISH_PAGE_5_NAME		:= $(BOOTSTRAP_NAME) Default
+override PUBLISH_PAGE_5_DESC		:= A [markdown]($(PUBLISH_OUT_README)\#pandoc-extensions) file with default [$(BOOTSTRAP_NAME)]($(PUBLISH_OUT_README)\#static-websites) colors instead of [themes and overlays]($(PUBLISH_CMD_ROOT)/$(PUBLISH_SHOWDIR)/$(PUBLISH_INDEX).$(EXTN_HTML))
 
 ########################################
 #### {{{4 $(PUBLISH) Page: Bootstrap (Header)
@@ -7248,6 +7363,7 @@ endef
 ########################################
 
 override PUBLISH_PAGE_EXAMPLE_NAME	:= Layout & Elements
+override PUBLISH_PAGE_EXAMPLE_DESC	:= All documentation for [c_site]($(PUBLISH_OUT_README)\#c_site) layout and embeddable page elements, with examples
 
 ########################################
 #### {{{4 $(PUBLISH) Example: Elements
@@ -7257,7 +7373,8 @@ override PUBLISH_PAGE_EXAMPLE_NAME	:= Layout & Elements
 
 override define PUBLISH_PAGE_EXAMPLE =
 ---
-$(PUBLISH_METATITL): $(PUBLISH_PAGE_EXAMPLE_NAME)
+$(PUBLISH_METATITL): "$(PUBLISH_PAGE_EXAMPLE_NAME)"
+$(PUBLISH_METADESC): "$(PUBLISH_PAGE_EXAMPLE_DESC)"
 $(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
 $(PUBLISH_METAAUTH): [ $(COMPOSER_COMPOSER)$(if	$(1),$(COMMA) $(DONOTDO)-$(PUBLISH_METAAUTH)) ]
 $(PUBLISH_METATAGS): [ $(PUBLISH_TAGSMAIN)$(if	$(1),$(COMMA) $(DONOTDO)-$(PUBLISH_METATAGS)) ]
@@ -7288,8 +7405,13 @@ endef
 
 override define PUBLISH_PAGE_EXAMPLE_INCLUDE =
 ---
-$(PUBLISH_METATITL): $(PUBLISH_PAGE_EXAMPLE_NAME) [Include File]
+$(PUBLISH_METATITL): "$(PUBLISH_PAGE_EXAMPLE_NAME) [Include File]"
+$(PUBLISH_METADESC): "$(PUBLISH_PAGE_EXAMPLE_DESC)"
+$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
+$(PUBLISH_METAAUTH): [ $(COMPOSER_COMPOSER)$(if	$(1),$(COMMA) $(DONOTDO)-$(PUBLISH_METAAUTH)) ]
+$(PUBLISH_METATAGS): [ $(PUBLISH_TAGSMAIN)$(if	$(1),$(COMMA) $(DONOTDO)-$(PUBLISH_METATAGS)) ]
 ---
+
 # Page Layout
 
 $(call PUBLISH_PAGE_EXAMPLE_LAYOUT)
@@ -7716,6 +7838,7 @@ endef
 #WORK
 #	also needs a different name...?
 override PUBLISH_PAGE_PAGEDIR_NAME	:= Metainfo Page
+override PUBLISH_PAGE_PAGEDIR_DESC	:= A longer page assembled from a collection of files and their metadata, with instructions
 
 ########################################
 #### {{{4 $(PUBLISH) Example: Pages Directory (Header)
@@ -7723,7 +7846,8 @@ override PUBLISH_PAGE_PAGEDIR_NAME	:= Metainfo Page
 
 override define PUBLISH_PAGE_PAGEDIR_HEADER =
 ---
-$(PUBLISH_METATITL): $(PUBLISH_PAGE_PAGEDIR_NAME)
+$(PUBLISH_METATITL): "$(PUBLISH_PAGE_PAGEDIR_NAME)"
+$(PUBLISH_METADESC): "$(PUBLISH_PAGE_PAGEDIR_DESC)"
 $(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
 $(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
 $(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
@@ -7746,15 +7870,18 @@ endef
 ########################################
 
 override PUBLISH_PAGE_PAGEONE_NAME	:= Metainfo File
+override PUBLISH_PAGE_PAGEONE_DESC	:= A single file from the collection above, showing how to span metadata across contexts
 
 ########################################
 #### {{{4 $(PUBLISH) Example: Page One (Template)
 ########################################
 
 #> update: $(PUBLISH)-library-sort-yq
+
 override define PUBLISH_PAGE_PAGEONE =
 ---
 $(PUBLISH_METATITL): "Page #$(word 2,$(1)) in $(word 1,$(1))"
+$(PUBLISH_METADESC): "$(PUBLISH_PAGE_PAGEONE_DESC)"
 $(PUBLISH_METADATE): $(word 1,$(1))$(PUBLISH_PAGES_DATE)
 $(PUBLISH_METAAUTH): [ $(COMPOSER_COMPOSER), Author 1, Author 2, Author 3 ]
 $(PUBLISH_METATAGS): [ Tag $(word 2,$(1)), Tag 1, Tag 2, Tag 3 ]
@@ -7776,6 +7903,7 @@ endef
 ########################################
 
 override PUBLISH_PAGE_SHOWDIR_NAME	:= Themes & Overlays
+override PUBLISH_PAGE_SHOWDIR_DESC	:= Gallery of included themes and overlays, for all [HTML]($(PUBLISH_OUT_README)\#html)-based formats
 
 ########################################
 #### {{{4 $(PUBLISH) Example: Themes
@@ -7783,7 +7911,8 @@ override PUBLISH_PAGE_SHOWDIR_NAME	:= Themes & Overlays
 
 override define PUBLISH_PAGE_SHOWDIR =
 ---
-$(PUBLISH_METATITL): $(PUBLISH_PAGE_SHOWDIR_NAME)
+$(PUBLISH_METATITL): "$(PUBLISH_PAGE_SHOWDIR_NAME)"
+$(PUBLISH_METADESC): "$(PUBLISH_PAGE_SHOWDIR_DESC)"
 $(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
 $(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
 $(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
@@ -7844,8 +7973,17 @@ override PUBLISH_PAGE_SHOWDIR_INCLUDE = $(strip \
 
 override PUBLISH_PAGE_LIBRARY_NAME	:= Default Library Page
 override PUBLISH_PAGE_INCLUDE_NAME	:= Default Digest Page
-override PUBLISH_PAGE_LIBRARY_ALT_NAME	:= Configured Library Page
-override PUBLISH_PAGE_INCLUDE_ALT_NAME	:= Configured Digest Page
+override PUBLISH_PAGE_SITEMAP_NAME	:= Default Sitemap Page
+override PUBLISH_PAGE_LIBRARY_NAME_ALT	:= Configured Library Page
+override PUBLISH_PAGE_INCLUDE_NAME_ALT	:= Configured Digest Page
+override PUBLISH_PAGE_SITEMAP_NAME_ALT	:= Configured Sitemap Page
+
+override PUBLISH_PAGE_LIBRARY_DESC	:= Starting page for the library, which is a digest of the most recently dated files
+override PUBLISH_PAGE_INCLUDE_DESC	:= Demonstration of using the library digest include file
+override PUBLISH_PAGE_SITEMAP_DESC	:= Complete site listing for all [COMPOSER_EXPORTS]($(PUBLISH_OUT_README)\#composer_exports) exported files
+override PUBLISH_PAGE_LIBRARY_DESC_ALT	:= Same as above, for the version of the library specific to the `$(word 3,$(PUBLISH_DIRS))` directory
+override PUBLISH_PAGE_INCLUDE_DESC_ALT	:= Same as above, for the version of the library specific to the `$(word 3,$(PUBLISH_DIRS))` directory
+override PUBLISH_PAGE_SITEMAP_DESC_ALT	:= Same as above, for the version of the library specific to the `$(word 3,$(PUBLISH_DIRS))` directory
 
 ########################################
 #### {{{4 $(PUBLISH) Include: Library (Template: Example)
@@ -7859,8 +7997,9 @@ $(PUBLISH_CMD_BEG) box-begin $(SPECIAL_VAL) #WORK $(PUBLISH_CMD_END)
 : `$(PUBLISH_LIBRARY$(1))/$(notdir $($(PUBLISH)-library-digest-src))`
 : `$(PUBLISH_LIBRARY$(1))/$(notdir $($(PUBLISH)-library-sitemap-src))`
 
-  * Library Index Page: [$(PUBLISH_LIBRARY$(1))/$(call PUBLISH_LIBRARY_ITEM,digest)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY$(1))/$(call PUBLISH_LIBRARY_ITEM,digest))
-  * Library Include Page: [$(PUBLISH_INCLUDE$(1)).$(EXTN_HTML)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_INCLUDE$(1)).$(EXTN_HTML))
+  * $(PUBLISH_PAGE_LIBRARY_NAME): [$(PUBLISH_LIBRARY$(1))/$(call PUBLISH_LIBRARY_ITEM,digest)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY$(1))/$(call PUBLISH_LIBRARY_ITEM,digest))
+  * $(PUBLISH_PAGE_INCLUDE_NAME): [$(PUBLISH_INCLUDE$(1)).$(EXTN_HTML)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_INCLUDE$(1)).$(EXTN_HTML))
+  * $(PUBLISH_PAGE_SITEMAP_NAME): [$(PUBLISH_SITEMAP$(1)).$(EXTN_HTML)]($(PUBLISH_CMD_ROOT)/$(PUBLISH_SITEMAP$(1)).$(EXTN_HTML))
 
 $(PUBLISH_CMD_BEG) box-end $(PUBLISH_CMD_END)
 $(PUBLISH_CMD_BEG) spacer $(PUBLISH_CMD_END)
@@ -7872,7 +8011,8 @@ endef
 
 override define PUBLISH_PAGE_INCLUDE_EXAMPLE =
 ---
-$(PUBLISH_METATITL): $(LIBRARY_DIGEST_TITLE$(1))
+$(PUBLISH_METATITL): "$(PUBLISH_PAGE_INCLUDE_NAME$(1))"
+$(PUBLISH_METADESC): "$(PUBLISH_PAGE_INCLUDE_DESC$(1))"
 $(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
 $(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
 $(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
@@ -7886,7 +8026,8 @@ endef
 
 override define PUBLISH_PAGE_SITEMAP_EXAMPLE =
 ---
-$(PUBLISH_METATITL): $(LIBRARY_SITEMAP_TITLE$(1))
+$(PUBLISH_METATITL): "$(PUBLISH_PAGE_SITEMAP_NAME$(1))"
+$(PUBLISH_METADESC): "$(PUBLISH_PAGE_SITEMAP_DESC$(1))"
 $(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
 $(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
 $(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
@@ -8037,6 +8178,11 @@ override $(.)$(EXAMPLE)$(.)md = { \
 					$(subst ",\\\",$(1)) ,\
 					$(COMPOSER_HEADLINE) \
 				))$(_N)\"); \
+		,$(if $(filter $(FILE),$(PUBLISH_METADESC)),\
+			$(call $(EXAMPLE)-print,,$(_C)$(FILE)$(_D): $(_N)\"$(_M)$(strip $(if $(1),\
+					$(subst ",\\\",$(1)) ,\
+					$(COMPOSER_METADESC) \
+				))$(_N)\"); \
 		,$(if $(filter $(FILE),$(PUBLISH_METADATE)),\
 			$(call $(EXAMPLE)-print,,$(_C)$(FILE)$(_D): $(_M)$$( \
 					$(ECHO) "format: $(call DATESTAMP,$(DATENOW))" \
@@ -8051,7 +8197,7 @@ override $(.)$(EXAMPLE)$(.)md = { \
 				fi; \
 			else					$(call $(EXAMPLE)-print,,  - $(_M)$(COMPOSER_BASENAME)); \
 			fi; \
-		)) \
+		))) \
 	) \
 	$(call $(EXAMPLE)-print,,$(_S)---); \
 	$(call $(EXAMPLE)-print,,$(COMPOSER_TAGLINE)); \
@@ -8115,6 +8261,210 @@ override DIST_SHOT_v4.0			:= $(DIST_SHOT_v3.0)
 # https://creativecommons.org/licenses/by-nc-nd
 override EXT_ICON_GPL			:= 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
 override EXT_ICON_CC			:= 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
+
+########################################
+## {{{2 Templates
+########################################
+
+# https://rssvalidator.app/atom-vs-rss
+# https://validator.w3.org/feed
+
+#WORKING:ADD:RSS:DESC
+#	description -- add to README, examples, digests, sitemap, etc., etc., etc.
+#	verify quotes around all METATITL/pagetitle...
+#	make sure *all* files have a description and that everything is consistent... make +test-heredoc
+#	track down all the metainfo/metalist "skips", and somehow denote them in the default configuration file...
+
+#WORKING:ADD:RSS
+#	add rss file creation to digest
+#	add icon to examples/configurations and personal sites
+
+override CUSTOM_TEMPLATES = $(subst |, ,$(subst $(NULL) ,,$(strip \
+	|RSS	;rss	;xml \
+	|ATOM	;atom	;xml \
+)))
+
+########################################
+### {{{3 RSS
+########################################
+
+# https://www.w3schools.com/xml/xml_rss.asp
+# https://www.rssboard.org/files/sample-rss-2.xml
+override define HEREDOC_CUSTOM_TEMPLATE_RSS =
+
+#WORKING:ADD:RSS
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+<channel>
+
+  <title>W3Schools Home Page</title>
+  <link>https://www.w3schools.com</link>
+  <description>Free web building tutorials</description>
+
+  <item>
+    <title>RSS Tutorial</title>
+    <link>https://www.w3schools.com/xml/xml_rss.asp</link>
+    <description>New RSS tutorial on W3Schools</description>
+  </item>
+
+  <item>
+    <title>XML Tutorial</title>
+    <link>https://www.w3schools.com/xml</link>
+    <description>New XML tutorial on W3Schools</description>
+  </item>
+
+</channel>
+</rss>
+
+#WORKING:ADD:RSS
+<rss version="2.0">
+  <channel>
+
+  <title>NASA Space Station News</title>
+  <link>http://www.nasa.gov/</link>
+  <description>
+    A RSS news feed containing the latest NASA press releases on the International Space Station.
+  </description>
+  <language>en-us</language>
+  <pubDate>Tue, 10 Jun 2003 04:00:00 GMT</pubDate>
+  <lastBuildDate>Fri, 21 Jul 2023 09:04 EDT</lastBuildDate>
+  <docs>https://www.rssboard.org/rss-specification</docs>
+  <generator>Blosxom 2.1.2</generator>
+  <managingEditor>neil.armstrong@example.com (Neil Armstrong)</managingEditor>
+  <webMaster>sally.ride@example.com (Sally Ride)</webMaster>
+  <atom:link href="https://www.rssboard.org/files/sample-rss-2.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Louisiana Students to Hear from NASA Astronauts Aboard Space Station</title>
+    <link>http://www.nasa.gov/press-release/louisiana-students-to-hear-from-nasa-astronauts-aboard-space-station</link>
+    <description>
+      As part of the state's first Earth-to-space call, students from Louisiana will have an opportunity soon to hear from NASA astronauts aboard the International Space Station.
+    </description>
+    <pubDate>Fri, 21 Jul 2023 09:04 EDT</pubDate>
+    <guid>http://www.nasa.gov/press-release/louisiana-students-to-hear-from-nasa-astronauts-aboard-space-station</guid>
+  </item>
+
+  <item>
+    <description>
+      NASA has selected KBR Wyle Services, LLC, of Fulton, Maryland, to provide mission and flight crew operations support for the International Space Station and future human space exploration.
+    </description>
+    <link>http://www.nasa.gov/press-release/nasa-awards-integrated-mission-operations-contract-iii</link>
+    <pubDate>Thu, 20 Jul 2023 15:05 EDT</pubDate>
+    <guid>http://www.nasa.gov/press-release/nasa-awards-integrated-mission-operations-contract-iii</guid>
+  </item>
+
+  <item>
+    <title>NASA Expands Options for Spacewalking, Moonwalking Suits</title>
+    <link>http://www.nasa.gov/press-release/nasa-expands-options-for-spacewalking-moonwalking-suits-services</link>
+    <description>
+      NASA has awarded Axiom Space and Collins Aerospace task orders under existing contracts to advance spacewalking capabilities in low Earth orbit, as well as moonwalking services for Artemis missions.
+    </description>
+    <enclosure url="http://www.nasa.gov/sites/default/files/styles/1x1_cardfeed/public/thumbnails/image/iss068e027836orig.jpg?itok=ucNUaaGx" length="1032272" type="image/jpeg"/>
+    <pubDate>Mon, 10 Jul 2023 14:14 EDT</pubDate>
+    <guid>http://www.nasa.gov/press-release/nasa-expands-options-for-spacewalking-moonwalking-suits-services</guid>
+  </item>
+
+  <item>
+    <title>NASA to Provide Coverage as Dragon Departs Station</title>
+    <link>http://www.nasa.gov/press-release/nasa-to-provide-coverage-as-dragon-departs-station-with-science</link>
+    <description>
+      NASA is set to receive scientific research samples and hardware as a SpaceX Dragon cargo resupply spacecraft departs the International Space Station on Thursday, June 29.
+    </description>
+    <pubDate>Tue, 20 May 2003 08:56:02 GMT</pubDate>
+    <guid>http://www.nasa.gov/press-release/nasa-to-provide-coverage-as-dragon-departs-station-with-science</guid>
+  </item>
+
+  <item>
+    <title>NASA Plans Coverage of Roscosmos Spacewalk Outside Space Station</title>
+    <link>http://liftoff.msfc.nasa.gov/news/2003/news-laundry.asp</link>
+    <description>
+      Compared to earlier spacecraft, the International Space Station has many luxuries, but laundry facilities are not one of them. Instead, astronauts have other options.
+    </description>
+    <enclosure url="http://www.nasa.gov/sites/default/files/styles/1x1_cardfeed/public/thumbnails/image/spacex_dragon_june_29.jpg?itok=nIYlBLme" length="269866" type="image/jpeg"/>
+    <pubDate>Mon, 26 Jun 2023 12:45 EDT</pubDate>
+    <guid>http://liftoff.msfc.nasa.gov/2003/05/20.html#item570</guid>
+  </item>
+
+</channel>
+</rss>
+endef
+
+########################################
+### {{{3 Atom
+########################################
+
+# https://validator.w3.org/feed/docs/atom.html
+# https://validator.w3.org/feed/docs/rfc4287.html
+override define HEREDOC_CUSTOM_TEMPLATE_ATOM =
+
+#WORKING:ADD:RSS:ATOM
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title>Example Feed</title>
+  <link href="http://example.org/"/>
+  <updated>2003-12-13T18:30:02Z</updated>
+  <author>
+    <name>John Doe</name>
+  </author>
+  <id>urn:uuid:60a76c80-d399-11d9-b93C-0003939e0af6</id>
+
+  <entry>
+    <title>Atom-Powered Robots Run Amok</title>
+    <link href="http://example.org/2003/12/13/atom03"/>
+    <id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
+    <updated>2003-12-13T18:30:02Z</updated>
+    <summary>Some text.</summary>
+  </entry>
+
+</feed>
+
+#WORKING:ADD:RSS:ATOM
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title type="text">dive into mark</title>
+  <subtitle type="html">
+    A &lt;em&gt;lot&lt;/em&gt; of effort
+    went into making this effortless
+  </subtitle>
+  <updated>2005-07-31T12:29:29Z</updated>
+  <id>tag:example.org,2003:3</id>
+  <link rel="alternate" type="text/html" hreflang="en" href="http://example.org/"/>
+  <link rel="self" type="application/atom+xml" href="http://example.org/feed.atom"/>
+  <rights>Copyright (c) 2003, Mark Pilgrim</rights>
+  <generator uri="http://www.example.com/" version="1.0">
+    Example Toolkit
+  </generator>
+
+  <entry>
+    <title>Atom draft-07 snapshot</title>
+    <link rel="alternate" type="text/html" href="http://example.org/2005/04/02/atom"/>
+    <link rel="enclosure" type="audio/mpeg" length="1337" href="http://example.org/audio/ph34r_my_podcast.mp3"/>
+    <id>tag:example.org,2003:3.2397</id>
+    <updated>2005-07-31T12:29:29Z</updated>
+    <published>2003-12-13T08:29:29-04:00</published>
+    <author>
+      <name>Mark Pilgrim</name>
+      <uri>http://example.org/</uri>
+      <email>f8dy@example.com</email>
+    </author>
+    <contributor>
+      <name>Sam Ruby</name>
+    </contributor>
+    <contributor>
+      <name>Joe Gregorio</name>
+    </contributor>
+    <content type="xhtml" xml:lang="en"
+     xml:base="https://web.archive.org/web/20110926231958/http://diveintomark.org/">
+      <div xmlns="http://www.w3.org/1999/xhtml">
+        <p><i>[Update: The Atom draft is finished.]</i></p>
+      </div>
+    </content>
+  </entry>
+
+</feed>
+endef
 
 ########################################
 ## {{{2 Heredoc Function
@@ -8390,12 +8740,12 @@ override define HEREDOC_COMPOSER_MK_PUBLISH_EXAMPLE =
 ifneq ($$(COMPOSER_CURDIR),)
 ################################################################################
 $(if $(1),$(call NEWLINE)override COMPOSER_FAILIFW		:=)
-override COMPOSER_IGNORES		:= $(notdir $(PUBLISH_INCLUDE))$(COMPOSER_FILEEXT_DEFAULT) $(notdir $(PUBLISH_SITEMAP_FILE))$(COMPOSER_FILEEXT_DEFAULT)
+override COMPOSER_IGNORES		:= $(notdir $(PUBLISH_INCLUDE))$(COMPOSER_FILEEXT_DEFAULT) $(notdir $(PUBLISH_SITEMAP))$(COMPOSER_FILEEXT_DEFAULT)
 
 ########################################
 
 $(notdir $(PUBLISH_INCLUDE)).$(EXTN_HTML):			$$(COMPOSER_ROOT)/$(PUBLISH_LIBRARY)/$(notdir $($(PUBLISH)-library-digest))
-$(notdir $(PUBLISH_SITEMAP_FILE)).$(EXTN_HTML):				$$(COMPOSER_ROOT)/$(PUBLISH_LIBRARY)/$(notdir $($(PUBLISH)-library-sitemap))
+$(notdir $(PUBLISH_SITEMAP)).$(EXTN_HTML):				$$(COMPOSER_ROOT)/$(PUBLISH_LIBRARY)/$(notdir $($(PUBLISH)-library-sitemap))
 $(notdir $(PUBLISH_EXAMPLE)).$(EXTN_HTML):				$(PUBLISH_EXAMPLE).yml
 
 ########################################
@@ -8478,12 +8828,12 @@ ifneq ($$(COMPOSER_CURDIR),)
 ################################################################################
 
 override COMPOSER_TARGETS		:= $(PHANTOM)$(if $(1), $(notdir $(PUBLISH_PAGEDIR)).$(EXTN_HTML)) $(notdir $(PUBLISH_PAGEDIR)).$(EXTN_LPDF)
-override COMPOSER_IGNORES		:= $(notdir $(PUBLISH_INCLUDE_ALT))$(COMPOSER_FILEEXT_DEFAULT) $(notdir $(PUBLISH_SITEMAP_FILE))$(COMPOSER_FILEEXT_DEFAULT)
+override COMPOSER_IGNORES		:= $(notdir $(PUBLISH_INCLUDE_ALT))$(COMPOSER_FILEEXT_DEFAULT) $(notdir $(PUBLISH_SITEMAP_ALT))$(COMPOSER_FILEEXT_DEFAULT)
 
 ########################################
 
 $(notdir $(PUBLISH_INCLUDE_ALT)).$(EXTN_HTML):			$$(COMPOSER_ROOT)/$(PUBLISH_LIBRARY_ALT)/$(notdir $($(PUBLISH)-library-digest))
-$(notdir $(PUBLISH_SITEMAP_FILE)).$(EXTN_HTML):				$$(COMPOSER_ROOT)/$(PUBLISH_LIBRARY_ALT)/$(notdir $($(PUBLISH)-library-sitemap))
+$(notdir $(PUBLISH_SITEMAP_ALT)).$(EXTN_HTML):				$$(COMPOSER_ROOT)/$(PUBLISH_LIBRARY_ALT)/$(notdir $($(PUBLISH)-library-sitemap))
 
 ########################################
 
@@ -8656,16 +9006,19 @@ $(_S)#$(_D) $(_H)$(PUBLISH)$(_D)
 $(_S)########################################$(_D)
   $(_H)$(PUBLISH)-config$(_D):
 
+    $(_C)metadata$(_D):
+$(_S)#$(MARKER)$(_D)   $(_C)homepage$(_D):				$(_N)"$(_M)$(COMPOSER_HOMEPAGE)$(_N)"$(_D)
+      $(_C)homepage$(_D):				$(_N)"$(_M)$(PUBLISH_OUT_README)$(_N)"$(_D)
+      $(_C)description$(_D):			$(_N)"$(_M)$(COMPOSER_METADESC)$(_N)"$(_D)
+
     $(_C)navbars$(_D):
       $(_C)brand$(_D):				$(_N)"$(_M)LOGO / BRAND$(_N)"$(_D)
-$(_S)#$(MARKER)$(_D)   $(_C)homepage$(_D):				$(_M)$(COMPOSER_HOMEPAGE)$(_D)
-      $(_C)homepage$(_D):				$(_M)$(PUBLISH_OUT_README)$(_D)
       $(_C)search$(_D):
 $(_S)#$(MARKER)$(_D)     $(_C)name$(_D):				$(_N)"$(_M)SEARCH$(_N)"$(_D)
         $(_C)name$(_D): $(_N)|$(_D)
           $(_N)$(PUBLISH_CMD_BEG)$(_D) $(_C)icon search$(_D) $(_N)$(PUBLISH_CMD_END)$(_D)
-        $(_C)site$(_D):				$(_M)https://duckduckgo.com$(_D)
-        $(_C)call$(_D):				$(_M)q$(_D)
+        $(_C)site$(_D):				$(_N)"$(_M)https://duckduckgo.com$(_N)"$(_D)
+        $(_C)call$(_D):				$(_N)"$(_M)q$(_N)"$(_D)
         $(_C)form$(_D): $(_N)|$(_D)
           $(_N)$(PUBLISH_CMD_BEG)$(_D) $(_C)form$(_D) $(_M)sites $(COMPOSER_DOMAIN)$(_D) $(_N)$(PUBLISH_CMD_END)$(_D)
           $(_N)$(PUBLISH_CMD_BEG)$(_D) $(_C)form$(_D) $(_M)ia web$(_D) $(_N)$(PUBLISH_CMD_END)$(_D)
@@ -8714,6 +9067,10 @@ $(_S)#$(MARKER)$(_D)   $(_C)$(PUBLISH_METATITL)$(_D):
 $(_S)#$(MARKER)$(_D)     $(_C)title$(_D):				$(_N)"$(_M)$(PUBLISH_METATITL_TITLE)$(_N)"$(_D)
 $(_S)#$(MARKER)$(_D)     $(_C)display$(_D):			$(_N)"$(_M)$(subst <|>,$(_N)<|>$(_M),$(PUBLISH_METATITL_DISPLAY))$(_N)"$(_D)
 $(_S)#$(MARKER)$(_D)     $(_C)empty$(_D):				$(_N)"$(_M)$(subst <|>,$(_N)<|>$(_M),$(PUBLISH_METATITL_EMPTY))$(_N)"$(_D)
+$(_S)#$(MARKER)$(_D)   $(_C)$(PUBLISH_METADESC)$(_D):
+$(_S)#$(MARKER)$(_D)     $(_C)title$(_D):				$(_N)"$(_M)$(PUBLISH_METADESC_TITLE)$(_N)"$(_D)
+$(_S)#$(MARKER)$(_D)     $(_C)display$(_D):			$(_N)"$(_M)$(subst <|>,$(_N)<|>$(_M),$(PUBLISH_METADESC_DISPLAY))$(_N)"$(_D)
+$(_S)#$(MARKER)$(_D)     $(_C)empty$(_D):				$(_N)"$(_M)$(subst <|>,$(_N)<|>$(_M),$(PUBLISH_METADESC_EMPTY))$(_N)"$(_D)
 $(_S)#$(MARKER)$(_D)   $(_C)$(PUBLISH_METADATE)$(_D):
 $(_S)#$(MARKER)$(_D)     $(_C)title$(_D):				$(_N)"$(_M)$(PUBLISH_METADATE_TITLE)$(_N)"$(_D)
 $(_S)#$(MARKER)$(_D)     $(_C)display$(_D):			$(_N)"$(_M)$(subst <|>,$(_N)<|>$(_M),$(PUBLISH_METADATE_DISPLAY))$(_N)"$(_D)
@@ -8787,9 +9144,11 @@ $(_S)########################################$(_D)
           - $(_M)$(PUBLISH_PAGE_SHOWDIR_NAME)$(_D):		$(_E)$(PUBLISH_CMD_ROOT)/$(PUBLISH_SHOWDIR)/$(PUBLISH_INDEX).$(EXTN_HTML)$(_D)
         - $(_M)$(PUBLISH_PAGE_LIBRARY_NAME)$(_D):
           - $(_C)$(MENU_SELF)$(_D):				$(_E)$(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY)/$(call PUBLISH_LIBRARY_ITEM,digest)$(_D)
-          - $(_M)$(PUBLISH_PAGE_LIBRARY_ALT_NAME)$(_D):	$(_E)$(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY_ALT)/$(call PUBLISH_LIBRARY_ITEM,digest)$(_D)
+          - $(_M)$(PUBLISH_PAGE_LIBRARY_NAME_ALT)$(_D):	$(_E)$(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY_ALT)/$(call PUBLISH_LIBRARY_ITEM,digest)$(_D)
+          - $(_M)$(PUBLISH_PAGE_SITEMAP_NAME)$(_D):	$(_E)$(PUBLISH_CMD_ROOT)/$(PUBLISH_SITEMAP).$(EXTN_HTML)$(_D)
 $(_S)#$(MARKER)$(_D)       - $(_M)$(PUBLISH_PAGE_INCLUDE_NAME)$(_D):	$(_E)$(PUBLISH_CMD_ROOT)/$(PUBLISH_INCLUDE).$(EXTN_HTML)$(_D)
-$(_S)#$(MARKER)$(_D)       - $(_M)$(PUBLISH_PAGE_INCLUDE_ALT_NAME)$(_D):	$(_E)$(PUBLISH_CMD_ROOT)/$(PUBLISH_INCLUDE_ALT).$(EXTN_HTML)$(_D)
+$(_S)#$(MARKER)$(_D)       - $(_M)$(PUBLISH_PAGE_INCLUDE_NAME_ALT)$(_D):	$(_E)$(PUBLISH_CMD_ROOT)/$(PUBLISH_INCLUDE_ALT).$(EXTN_HTML)$(_D)
+$(_S)#$(MARKER)$(_D)       - $(_M)$(PUBLISH_PAGE_SITEMAP_NAME_ALT)$(_D):	$(_E)$(PUBLISH_CMD_ROOT)/$(PUBLISH_SITEMAP_ALT).$(EXTN_HTML)$(_D)
     $(_M)CONTENTS$(_D):
       - $(_M)CONTENTS$(_D):
         - $(_C)contents$(_D)
@@ -8812,6 +9171,7 @@ $(_S)########################################$(_D)
       - $(_M)SITEMAP$(_D):			$(_E)$(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY)/$(call PUBLISH_LIBRARY_ITEM,sitemap)$(_D)
     $(_M)INFO$(_D):
       - $(_C)metalist$(_D) $(_M)$(PUBLISH_METATITL)$(_D)
+      - $(_C)metalist$(_D) $(_M)$(PUBLISH_METADESC)$(_D)
       - $(_C)metalist$(_D) $(_M)$(PUBLISH_METADATE)$(_D)
       - $(_C)metalist$(_D) $(_M)$(PUBLISH_METAAUTH)$(_D)
       - $(_C)metalist$(_D) $(_M)$(PUBLISH_METATAGS)$(_D)
@@ -8840,6 +9200,7 @@ $(_S)########################################$(_D)
       - $(_C)box-begin$(_D) $(_M)$(SPECIAL_VAL) CONTENTS$(_D)
       - $(_C)metainfo$(_D)
       - $(_C)metalist$(_D) $(_M)$(PUBLISH_METATITL)$(_D)
+      - $(_C)metalist$(_D) $(_M)$(PUBLISH_METADESC)$(_D)
       - $(_C)metalist$(_D) $(_M)$(PUBLISH_METADATE)$(_D)
       - $(_C)metalist$(_D) $(_M)$(PUBLISH_METAAUTH)$(_D)
       - $(_C)metalist$(_D) $(_M)$(PUBLISH_METATAGS)$(_D)
@@ -8893,6 +9254,7 @@ $(_S)########################################$(_D)
     $(_M)INFO$(_D):
 $(_S)#$(MARKER)$(_D)   - $(_C)metainfo$(_D)
 $(_S)#$(MARKER)$(_D)   - $(_C)metalist$(_D) $(_M)$(PUBLISH_METATITL)$(_D)
+$(_S)#$(MARKER)$(_D)   - $(_C)metalist$(_D) $(_M)$(PUBLISH_METADESC)$(_D)
 $(_S)#$(MARKER)$(_D)   - $(_C)metalist$(_D) $(_M)$(PUBLISH_METADATE)$(_D)
 $(_S)#$(MARKER)$(_D)   - $(_C)metalist$(_D) $(_M)$(PUBLISH_METAAUTH)$(_D)
 $(_S)#$(MARKER)$(_D)   - $(_C)metalist$(_D) $(_M)$(PUBLISH_METATAGS)$(_D)
@@ -8913,6 +9275,7 @@ $(_S)########################################$(_D)
     $(_M)INFO$(_D):
 $(_S)#$(MARKER)$(_D)   - $(_C)metainfo$(_D)
 $(_S)#$(MARKER)$(_D)   - $(_C)metalist$(_D) $(_M)$(PUBLISH_METATITL)$(_D)
+$(_S)#$(MARKER)$(_D)   - $(_C)metalist$(_D) $(_M)$(PUBLISH_METADESC)$(_D)
 $(_S)#$(MARKER)$(_D)   - $(_C)metalist$(_D) $(_M)$(PUBLISH_METADATE)$(_D)
 $(_S)#$(MARKER)$(_D)   - $(_C)metalist$(_D) $(_M)$(PUBLISH_METAAUTH)$(_D)
 $(_S)#$(MARKER)$(_D)   - $(_C)metalist$(_D) $(_M)$(PUBLISH_METATAGS)$(_D)
@@ -8947,9 +9310,12 @@ variables:
 
   $(PUBLISH)-config:
 
+    metadata:
+      homepage:				"$(COMPOSER_HOMEPAGE)"
+      description:			"$(COMPOSER_METADESC)"
+
     navbars:
       brand:				"$(COMPOSER_TECHNAME)"
-      homepage:				$(COMPOSER_HOMEPAGE)
       copyright: |
         $(PUBLISH_CMD_BEG) icon gpl $(OUT_LICENSE).$(EXTN_HTML) $(PUBLISH_CMD_END)
         $(COPYRIGHT_SHORT)
@@ -9177,9 +9543,11 @@ variables:
 ########################################
 
   $(PUBLISH)-config:
+#$(MARKER) metadata:
+#$(MARKER)   homepage:				$(KEY_NULL)
+#$(MARKER)   description:			$(KEY_NULL)
     navbars:
 #$(MARKER)   brand:				$(KEY_NULL)
-#$(MARKER)   homepage:				$(KEY_NULL)
 #$(MARKER)   search:
 #$(MARKER)     name:				$(KEY_NULL)
 #$(MARKER)     site:				$(KEY_NULL)
@@ -9216,6 +9584,10 @@ variables:
         title:				"$(PUBLISH_METATITL_TITLE$(if $(1),_MOD,_ALT))"
         display:			"$(PUBLISH_METATITL_DISPLAY$(if $(1),_MOD,_ALT))"
         empty:				"$(PUBLISH_METATITL_EMPTY$(if $(1),_MOD,_ALT))"
+      $(PUBLISH_METADESC):
+        title:				"$(PUBLISH_METADESC_TITLE$(if $(1),_MOD,_ALT))"
+        display:			"$(PUBLISH_METADESC_DISPLAY$(if $(1),_MOD,_ALT))"
+        empty:				"$(PUBLISH_METADESC_EMPTY$(if $(1),_MOD,_ALT))"
       $(PUBLISH_METADATE):
         title:				"$(PUBLISH_METADATE_TITLE$(if $(1),_MOD,_ALT))"
         display:			"$(PUBLISH_METADATE_DISPLAY$(if $(1),_MOD,_ALT))"
@@ -9351,6 +9723,7 @@ variables:
       - box-begin $(SPECIAL_VAL) CONTENTS
       - metainfo
       - metalist $(PUBLISH_METATITL)
+      - metalist $(PUBLISH_METADESC)
       - metalist $(PUBLISH_METADATE)
       - metalist $(PUBLISH_METAAUTH)
       - metalist $(PUBLISH_METATAGS)
@@ -9668,7 +10041,7 @@ function $(PUBLISH)-metainfo-block {
 	fi
 	TITLE="$$(
 		$${ECHO} "$${META}" \\
-		| $${YQ_WRITE} ".title" \\
+		| $${YQ_WRITE} ".$(PUBLISH_METATITL)" \\
 		| COMPOSER_YML_DATA_PARSE
 	)"
 	if [ -z "$${TITLE}" ]; then
@@ -9678,6 +10051,14 @@ function $(PUBLISH)-metainfo-block {
 			| COMPOSER_YML_DATA_PARSE
 		)"
 	fi
+	DESC="$$(
+		$${ECHO} "$${META}" \\
+		| $${YQ_WRITE} ".$(PUBLISH_METADESC)" \\
+		| COMPOSER_YML_DATA_PARSE
+	)"
+#>	if [ -z "$${DESC}" ]; then
+#>		DESC="$$(COMPOSER_YML_DATA_VAL config.metadata.description)"
+#>	fi
 	DATE_TIMEZONE="$$(COMPOSER_YML_DATA_VAL config.dates.timezone)"
 	DATE_PARSE=
 	DATE_DISPLAY=
@@ -9747,6 +10128,7 @@ function $(PUBLISH)-metainfo-block {
 ########################################
 
 	META_LIST=
+	META_DESC="$$(COMPOSER_YML_DATA_VAL config.metadata.description)"
 	META_EMPT="$$(COMPOSER_YML_DATA_VAL helpers.metainfo.empty)"
 	INFO_LIST=()
 	INFO_EMPT=()
@@ -9756,6 +10138,8 @@ function $(PUBLISH)-metainfo-block {
 		fi
 		if [ "$${FILE}" = "$(PUBLISH_METATITL)" ]; then
 			INFO_LIST[$${NUM}]="$${TITLE}"
+		elif [ "$${FILE}" = "$(PUBLISH_METADESC)" ]; then
+			INFO_LIST[$${NUM}]="$${DESC}"
 		elif [ "$${FILE}" = "$(PUBLISH_METADATE)" ]; then
 			INFO_LIST[$${NUM}]="$${DATE_DISPLAY}"
 		else
@@ -9820,6 +10204,8 @@ function $(PUBLISH)-metainfo-block {
 			if [ -z "$${INFO_EMPT[$${NUM}]}" ]; then
 				if [ "$${FILE}" = "$(PUBLISH_METATITL)" ]; then
 					$${ECHO} "$${FILE}: \\"$${INFO_LIST[$${NUM}]}\\"\\n"
+				elif [ "$${FILE}" = "$(PUBLISH_METADESC)" ]; then
+					$${ECHO} "$${FILE}: \\"$${INFO_LIST[$${NUM}]}\\"\\n"
 				elif [ "$${FILE}" = "$(PUBLISH_METADATE)" ]; then
 					$${ECHO} "$${FILE}: \\"$(!)$${INFO_LIST[$${NUM}]}\\"\\n"
 				else
@@ -9859,6 +10245,13 @@ function $(PUBLISH)-metainfo-block {
 			if [ -n "$${INFO_LIST[$${NUM}]}" ]; then
 				if [ "$${FILE}" = "$(PUBLISH_METATITL)" ]; then
 					$${ECHO} " \"$${INFO_LIST[$${NUM}]}\""
+				elif [ "$${FILE}" = "$(PUBLISH_METADESC)" ]; then
+#> magic token!
+					if [ -z "$${INFO_EMPT[$${NUM}]}" ]; then
+						$${ECHO} " \"$${INFO_LIST[$${NUM}]}\""
+					else
+						$${ECHO} " \"$${META_DESC}\""
+					fi
 				elif [ "$${FILE}" = "$(PUBLISH_METADATE)" ]; then
 					$${ECHO} " \"$${INFO_LIST[$${NUM}]}\""
 				else
@@ -9894,6 +10287,7 @@ function $(PUBLISH)-metainfo-block {
 		NUM="0"; for FILE in $${COMPOSER_YML_DATA_METALIST}; do
 			if [ "$${FILE}" = "$${META_LIST}" ]; then
 				if	[ "$${FILE}" = "$(PUBLISH_METATITL)" ] ||
+					[ "$${FILE}" = "$(PUBLISH_METADESC)" ] ||
 					[ -n "$${INFO_EMPT[$${NUM}]}" ];
 				then
 					$${ECHO} "$${LIST_BEG}$${INFO_LIST[$${NUM}]}$${LIST_END}\\n"
@@ -9918,10 +10312,8 @@ function $(PUBLISH)-metainfo-block {
 					)"
 					$${ECHO} "$${LIST_BEG}$${TEXT}$${LIST_END}\\n" \\
 						| $${SED} "s|$${TOKEN}|$${LIST_SEP}|g"
-					if [ "$${FILE}" != "$(PUBLISH_METATITL)" ]; then
-						$${ECHO} "$${TEXT}\\n" \\
-							| $${SED} "s|$${TOKEN}|\\n|g"
-					fi
+					$${ECHO} "$${TEXT}\\n" \\
+						| $${SED} "s|$${TOKEN}|\\n|g"
 				fi
 			fi
 			NUM="$$($${EXPR} $${NUM} + 1)"
@@ -9984,7 +10376,7 @@ $${CAT} <<_EOF_
 _EOF_
 		fi
 		$${YQ_WRITE} ".$${2} | keys | .[]" $${COMPOSER_LIBRARY_INDEX} \\
-			| COMPOSER_YML_DATA_PARSE "" "" $${KEY_TRUE} $${KEY_FALSE} \\
+			| COMPOSER_YML_DATA_PARSE "" "" $${KEY_FALSE} $${KEY_TRUE} \\
 			| while read -r FILE; do
 				HREF="$${COMPOSER_LIBRARY_PATH}/$${2}-$$(
 					$(HELPOUT)-$(TARGETS)-format "$${FILE}"
@@ -10035,7 +10427,7 @@ function $(PUBLISH)-brand {
 	$(PUBLISH)-marker $${FUNCNAME} start $${@}
 $${CAT} <<_EOF_
 <a class="navbar-brand" href="$$(
-		COMPOSER_YML_DATA_VAL config.navbars.homepage \\
+		COMPOSER_YML_DATA_VAL config.metadata.homepage \\
 		| $${SED} "s|$${PUBLISH_CMD_ROOT}|$${COMPOSER_ROOT_PATH}|g"
 	)">
 _EOF_
@@ -12393,9 +12785,11 @@ endef
 ### {{{3 Hacks
 ########################################
 
+# https://www.w3schools.com/tags/tag_meta.asp
+# https://www.w3schools.com/tags/att_meta_name.asp
 override define HEREDOC_CUSTOM_HTML_TEMPLATE_HACK =
 	$(SED) -i \
-		"/if .+ IE/,/endif/d"
+		"s|^(.*<title>)|\$$for(generator)\$$\n\ \ <meta name=\"generator\" content=\"\$$generator\$$\" />\n\$$endfor\$$\n\1|g"
 endef
 
 override define HEREDOC_CUSTOM_HTML_PANDOC_HACK =
@@ -12726,6 +13120,7 @@ endef
 override define HEREDOC_REDIRECT_MD =
 ---
 $(PUBLISH_METATITL): "$(if $(REDIRECT_TITLE),$(subst <link>,$(REDIRECT_URL),$(REDIRECT_TITLE)),$(REDIRECT_URL))"
+$(PUBLISH_METADESC): "$(call COMPOSER_YML_DATA_VAL,config.metadata.description)"
 header-includes: |
   <meta http-equiv="refresh" content="$(if $(REDIRECT_TIME),$(REDIRECT_TIME); )url=$(REDIRECT_URL)" />
 ---
@@ -13550,6 +13945,7 @@ makeflags
 maxlist
 metaauth
 metadate
+metadesc
 metatags
 metatitl
 nocolor
@@ -13561,6 +13957,7 @@ pageone
 reldate
 repopage
 rgx
+rss
 showdir
 skel
 src
@@ -13598,6 +13995,8 @@ folderauto
 foldername
 listsexpanded
 listsspacer
+metadatadescription
+metadatahomepage
 metainfodisplay
 metainfoempty
 metalist
@@ -13607,6 +14006,9 @@ metalistauthortitle
 metalistdatedisplay
 metalistdateempty
 metalistdatetitle
+metalistdescriptiondisplay
+metalistdescriptionempty
+metalistdescriptiontitle
 metalisttagsdisplay
 metalisttagsempty
 metalisttagstitle
@@ -13893,8 +14295,8 @@ override TITLE_END = \
 
 override YQ_WRITE_OUT_COLOR_NULL := \
 	$(KEY_NULL) \
-	$(KEY_TRUE) \
 	$(KEY_FALSE) \
+	$(KEY_TRUE) \
 
 override YQ_WRITE_OUT_COLOR_MARK := \
 	spacer \
@@ -14100,10 +14502,10 @@ override $(HEADERS)-options = \
 	$(call $(HEADERS)-table,$(2)) \
 		"$(_C)$(1)" \
 		"$(if $(filter $(1),$(COMPOSER_OPTIONS_GLOBAL)),$(_E)$(MARKER))$(if \
-			$(call $(HEADERS)-options-val,$(1)),$(strip \
-				$(if $(filter $(1),$(COMPOSER_OPTIONS_GLOBAL)),$(_D) )$(strip \
+			$(call $(HEADERS)-options-val,$(1)),$(if \
+				$(filter $(1),$(COMPOSER_OPTIONS_GLOBAL)),$(_D) )$(strip \
 				$(_M)$(call $(HEADERS)-options-conv,$(_M),$(call $(HEADERS)-options-val,$(1))) \
-			)))"
+			))"
 
 ########################################
 ##### {{{5 $(HEADERS)-options-conv
@@ -14990,7 +15392,8 @@ $(CREATOR)$(_)$(notdir $(COMPOSER_ART)):
 				) \
 				|| $(TRUE); \
 			if	[   -f "$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/$(FILE)-default.$(TMPL_$(TYPE))" ] && \
-				[ ! -f "$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/$(FILE).$(TMPL_$(TYPE))" ]; then \
+				[ ! -f "$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/$(FILE).$(TMPL_$(TYPE))" ]; \
+			then \
 				if [ "$(FILE).$(TMPL_$(TYPE))" = "template.$(TMPL_HTML)" ]; then \
 					$(CP)	$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/$(FILE)-default.$(TMPL_$(TYPE)) \
 						$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/$(FILE).$(TMPL_$(TYPE)) \
@@ -15015,11 +15418,26 @@ $(CREATOR)$(_)$(notdir $(COMPOSER_ART)):
 			--print-default-data-file="$(FILE)" \
 			; \
 			if	[   -f "$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/$(subst .,-default.,$(notdir $(FILE)))" ] && \
-				[ ! -f "$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/$(notdir $(FILE))" ]; then \
+				[ ! -f "$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/$(notdir $(FILE))" ]; \
+			then \
 				$(LN)	$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/$(subst .,-default.,$(notdir $(FILE))) \
 					$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/$(notdir $(FILE)) \
 					$($(DEBUGIT)-output); \
 			fi; \
+		$(call NEWLINE) \
+	)
+	@$(foreach FILE,$(CUSTOM_TEMPLATES),\
+		$(eval override HDOC := $(word 1,$(subst ;, ,$(FILE)))) \
+		$(eval override NAME := $(word 2,$(subst ;, ,$(FILE)))) \
+		$(eval override FEXT := $(word 3,$(subst ;, ,$(FILE)))) \
+		$(call DO_HEREDOC,HEREDOC_CUSTOM_TEMPLATE_$(HDOC)) \
+			>$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_CUSTOM))-$(NAME).$(FEXT); \
+		$(LN)	$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_CUSTOM))-$(NAME).$(FEXT) \
+			$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/$(notdir $(COMPOSER_CUSTOM))-$(NAME).$(FEXT) \
+			$($(DEBUGIT)-output); \
+		$(LN)	$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/$(notdir $(COMPOSER_CUSTOM))-$(NAME).$(FEXT) \
+			$(call COMPOSER_CONV,$(CURDIR)/,$(COMPOSER_DAT))/template.$(NAME) \
+			$($(DEBUGIT)-output); \
 		$(call NEWLINE) \
 	)
 	@$(ECHO) "$(_D)"
@@ -16095,7 +16513,7 @@ override $(TESTING)-$(COMPOSER_BASENAME)-done = \
 $(TESTING)-$(COMPOSER_BASENAME)-done:
 	#> precedence
 	@$(call $(TESTING)-count,1,MAKEJOBS.+100)
-	@$(call $(TESTING)-count,1,MAKEJOBS.+10[^0])
+	@$(call $(TESTING)-count,1,MAKEJOBS.+10($(SED_ESCAPE_COLOR))?$$)
 	#> input
 	@$(call $(TESTING)-count,1,Creating.+$(OUT_LICENSE)$(COMPOSER_FILEEXT_DEFAULT).$(EXTN_DEFAULT))
 	@$(call $(TESTING)-count,1,Creating.+$(OUT_LICENSE).$(EXTN_DEFAULT))
@@ -16427,25 +16845,25 @@ endef
 .PHONY: $(TESTING)-COMPOSER_INCLUDE-done
 $(TESTING)-COMPOSER_INCLUDE-done:
 	#> $(call $(TESTING)-pwd)
-	@$(call $(TESTING)-count,2,COMPOSER_DEPENDS.+$(strip	$(subst /,[-],$(realpath $(call $(TESTING)-pwd)))($(SED_ESCAPE_COLOR))?[ ]))
+	@$(call $(TESTING)-count,2,COMPOSER_DEPENDS.+$(strip	$(subst /,[-],$(realpath $(call $(TESTING)-pwd)))($(SED_ESCAPE_COLOR))?$$))
 	@$(call $(TESTING)-count,2,^[^<]+<title>.+$(strip	$(subst /,[/],$(realpath $(call $(TESTING)-pwd)))[<]))
 	@$(call $(TESTING)-count,2,^<!-- css.+$(strip		$(subst /,[/],$(realpath $(call $(TESTING)-pwd)))[[:space:]]))
 	@$(call $(TESTING)-count,4,^[^|]+--defaults=.+$(strip	$(subst /,[/],$(realpath $(call $(TESTING)-pwd))/$(COMPOSER_YML))))
 	@$(call $(TESTING)-count,2,^[^|]+--css=.+$(strip	$(subst /,[/],$(realpath $(call $(TESTING)-pwd))/$(COMPOSER_CSS))))
 	#> $(call $(TESTING)-pwd,/)
-	@$(call $(TESTING)-count,1,COMPOSER_DEPENDS.+$(strip	$(subst /,[-],$(realpath $(call $(TESTING)-pwd,/)))($(SED_ESCAPE_COLOR))?[ ]))
+	@$(call $(TESTING)-count,1,COMPOSER_DEPENDS.+$(strip	$(subst /,[-],$(realpath $(call $(TESTING)-pwd,/)))($(SED_ESCAPE_COLOR))?$$))
 	@$(call $(TESTING)-count,1,^[^<]+<title>.+$(strip	$(subst /,[/],$(realpath $(call $(TESTING)-pwd,/)))[<]))
 	@$(call $(TESTING)-count,2,^<!-- css.+$(strip		$(subst /,[/],$(realpath $(call $(TESTING)-pwd,/)))[[:space:]]))
 	@$(call $(TESTING)-count,2,^[^|]+--defaults=.+$(strip	$(subst /,[/],$(realpath $(call $(TESTING)-pwd,/))/$(COMPOSER_YML))))
 	@$(call $(TESTING)-count,2,^[^|]+--css=.+$(strip	$(subst /,[/],$(realpath $(call $(TESTING)-pwd,/))/$(COMPOSER_CSS))))
 	#> $(call $(TESTING)-pwd,$(COMPOSER_CMS))
-	@$(call $(TESTING)-count,3,COMPOSER_DEPENDS.+$(strip	$(subst /,[-],$(realpath $(call $(TESTING)-pwd,$(COMPOSER_CMS))))($(SED_ESCAPE_COLOR))?[ ]))
+	@$(call $(TESTING)-count,3,COMPOSER_DEPENDS.+$(strip	$(subst /,[-],$(realpath $(call $(TESTING)-pwd,$(COMPOSER_CMS))))($(SED_ESCAPE_COLOR))?$$))
 	@$(call $(TESTING)-count,3,^[^<]+<title>.+$(strip	$(subst /,[/],$(realpath $(call $(TESTING)-pwd,$(COMPOSER_CMS))))[<]))
 	@$(call $(TESTING)-count,6,^<!-- css.+$(strip		$(subst /,[/],$(realpath $(call $(TESTING)-pwd,$(COMPOSER_CMS))))[[:space:]]))
 	@$(call $(TESTING)-count,6,^[^|]+--defaults=.+$(strip	$(subst /,[/],$(realpath $(call $(TESTING)-pwd,$(COMPOSER_CMS)))/$(COMPOSER_YML))))
 	@$(call $(TESTING)-count,6,^[^|]+--css=.+$(strip	$(subst /,[/],$(realpath $(call $(TESTING)-pwd,$(COMPOSER_CMS)))/$(COMPOSER_CSS))))
 	#> $(CONFIGS)
-	@$(call $(TESTING)-count,4,COMPOSER_DEPENDS$(strip	[^-]+$(MARKER)))
+	@$(call $(TESTING)-count,4,COMPOSER_DEPENDS.+$(strip	$(MARKER)($(SED_ESCAPE_COLOR))?$$))
 	@$(call $(TESTING)-count,2,^[#]COMPOSER_CURDIR)
 	#> validation
 	@$(call $(TESTING)-count,10,COMPOSER_DEPENDS)
@@ -16754,7 +17172,7 @@ $(TESTING)-COMPOSER_EXPORTS-COMPOSER_IGNORES:
 $(TESTING)-COMPOSER_EXPORTS-COMPOSER_IGNORES-init:
 	@$(ECHO) "" >$(call $(TESTING)-pwd)/$(COMPOSER_SETTINGS)
 	@$(call $(TESTING)-run,,$(TESTING_MAKEJOBS)) $(DOITALL)-$(DOITALL)
-	@$(call $(TESTING)-run,,$(TESTING_MAKEJOBS)) $(EXPORTS)-$(DOITALL)
+	@$(call $(TESTING)-run,,$(TESTING_MAKEJOBS),1) $(EXPORTS)-$(DOITALL)
 	@$(LS) --recursive $(call COMPOSER_CONV,$(call $(TESTING)-pwd)/,$(COMPOSER_EXPORT),1)
 	@$(ECHO) "override COMPOSER_EXPORTS := $(PHANTOM)\n"			>>$(call $(TESTING)-pwd)/$(COMPOSER_SETTINGS)
 	@$(ECHO) "override COMPOSER_IGNORES := $(OUT_README).* data\n"		>>$(call $(TESTING)-pwd)/$(COMPOSER_SETTINGS)
@@ -16762,7 +17180,7 @@ $(TESTING)-COMPOSER_EXPORTS-COMPOSER_IGNORES-init:
 	@$(MKDIR) $(call COMPOSER_CONV,$(call $(TESTING)-pwd)/,$(COMPOSER_EXPORT),1)/$(call /,$(TESTING))
 	@$(ECHO) "" >$(call $(TESTING)-pwd)/$(call /,$(TESTING)).$(EXTN_HTML)
 	@$(LN) $(call $(TESTING)-pwd)/$(call /,$(TESTING)).$(EXTN_HTML) $(call $(TESTING)-pwd)/$(PUBLISH_REDIRECT_FILE).$(EXTN_HTML)
-	@$(call $(TESTING)-run) $(EXPORTS)-$(DOITALL)
+	@$(call $(TESTING)-run,,,1) $(EXPORTS)-$(DOITALL)
 	@$(LS) --recursive $(call COMPOSER_CONV,$(call $(TESTING)-pwd)/,$(COMPOSER_EXPORT),1)
 
 override define $(TESTING)-COMPOSER_EXPORTS-COMPOSER_IGNORES-init =
@@ -16775,7 +17193,7 @@ endef
 
 .PHONY: $(TESTING)-COMPOSER_EXPORTS-COMPOSER_IGNORES-done
 $(TESTING)-COMPOSER_EXPORTS-COMPOSER_IGNORES-done:
-	@$(call $(TESTING)-count,21,$(MARKER).+$(EXPORTS).+$(subst .,[.],$(EXPAND)))
+	@$(call $(TESTING)-count,19,Processing.+$(EXPORTS).+$(notdir $(word 1,$(RSYNC))))
 	@$(call $(TESTING)-count,12,deleting)
 	@$(call $(TESTING)-count,1,Removing.+$(call /,$(TESTING)))
 	@$(call $(TESTING)-count,4,[ ]$(call /,$(TESTING)).$(EXTN_HTML))
@@ -16840,7 +17258,7 @@ $(TESTING)-CSS-done:
 		@$(call $(TESTING)-count,1,$(notdir $(CUSTOM_HTML_CSS)))
 		@$(call $(TESTING)-count,2,template.$(TMPL_HTML))
 	@$(call $(TESTING)-count,1,$(notdir $(call CSS_THEME,$(TYPE_PRES))))
-		@$(call $(TESTING)-count,1,$(notdir $(REVEALJS_CSS_DARK)))
+		@$(call $(TESTING)-count,1,$(notdir $(REVEALJS_CSS_SOLAR_DARK)))
 		@$(call $(TESTING)-count,3,$(OUT_README).$(EXTN_PRES).[-0-9]+.css)
 	@$(call $(TESTING)-count,1,$(notdir $(call CSS_THEME,$(TYPE_HTML),$(CSS_ALT))))
 		@$(call $(TESTING)-count,2,$(notdir $(WATERCSS_CSS_ALT)))
@@ -18513,10 +18931,10 @@ override $(PUBLISH)-$(COMPOSER_YML) = { \
 	$(if $(wildcard $(COMPOSER_LIBRARY).yml),\
 		$(YQ_READ) $(COMPOSER_LIBRARY).yml \
 		| $(YQ_WRITE_FILE) " \
-				.variables.$(PUBLISH)-library.folder.name		= $(KEY_NULL) \
-			|	.variables.$(PUBLISH)-library.folder.auto_update	= $(KEY_NULL) \
-			|	.variables.$(PUBLISH)-library.sitemap.exclude		= [ \"$(PUBLISH_INDEX).$(EXTN_HTML)\" ] \
-			|	.variables.$(PUBLISH)-helpers.redirect.exclude		= [ \"$(PUBLISH_INDEX).$(EXTN_HTML)\" ] \
+				.variables.$(PUBLISH)-library.folder.name = $(KEY_NULL) \
+			|	.variables.$(PUBLISH)-library.folder.auto_update = $(KEY_NULL) \
+			|	.variables.$(PUBLISH)-library.sitemap.exclude = [ \"$(PUBLISH_INDEX).$(EXTN_HTML)\" ] \
+			|	.variables.$(PUBLISH)-helpers.redirect.exclude = [ \"$(PUBLISH_INDEX).$(EXTN_HTML)\" ] \
 		"; \
 	,\
 		$(ECHO) "{}"; \
@@ -18666,6 +19084,7 @@ $(PUBLISH)-library-metadata:
 		$(SPECIAL_VAL) \
 		. \
 		$(PUBLISH_METATITL) \
+		$(PUBLISH_METADESC) \
 		$(PUBLISH_METADATE) \
 		$(PUBLISH_METAAUTH) \
 		$(PUBLISH_METATAGS) \
@@ -18755,7 +19174,9 @@ $($(PUBLISH)-library-index):
 
 override $(PUBLISH)-library-index-create = \
 	$(ECHO) "$(2): {\n" >>$(1); \
-	if [ "$(2)" = "$(PUBLISH_METATITL)" ]; then \
+	if	[ "$(2)" = "$(PUBLISH_METATITL)" ] || \
+		[ "$(2)" = "$(PUBLISH_METADESC)" ]; \
+	then \
 		$(foreach FILE,NULL FALSE,\
 			if [ -n "$$( \
 				$(YQ_READ) "map(select(.\"$(2)\" == $(KEY_$(FILE))))" $($(PUBLISH)-library-metadata) \
@@ -18764,12 +19185,17 @@ override $(PUBLISH)-library-index-create = \
 				$(ECHO) "$(KEY_$(FILE))\n"; \
 			fi; \
 		) \
-		$(YQ_WRITE_FILE) ".[].\"$(COMPOSER_CMS)\".\"$(KEY_META)\"" $($(PUBLISH)-library-metadata); \
+		if [ -n "$$( \
+			$(YQ_READ) "map(select(.\"$(2)\" != $(KEY_NULL) and .\"$(2)\" != $(KEY_FALSE)))" $($(PUBLISH)-library-metadata) \
+			| $(call COMPOSER_YML_DATA_PARSE) \
+		)" ]; then \
+			$(ECHO) "$(KEY_TRUE)\n"; \
+		fi; \
 	elif [ "$(2)" = "$(PUBLISH_METADATE)" ]; then \
 		$(YQ_WRITE_FILE) ".[].\"$(COMPOSER_CMS)\".\"$(KEY_DATE)\".\"$(KEY_DATE_LIBRARY)\"" $($(PUBLISH)-library-metadata) \
 		| $(SED) "s|^[$(!)]||g"; \
 	else \
-		$(foreach FILE,NULL TRUE FALSE,\
+		$(foreach FILE,NULL FALSE,\
 			if [ -n "$$( \
 				$(YQ_READ) "map(select(.\"$(2)\" == $(KEY_$(FILE))))" $($(PUBLISH)-library-metadata) \
 				| $(call COMPOSER_YML_DATA_PARSE) \
@@ -18778,7 +19204,7 @@ override $(PUBLISH)-library-index-create = \
 			fi; \
 		) \
 		$(YQ_WRITE) ".[].$(2).[]" $($(PUBLISH)-library-metadata) \
-		| $(call COMPOSER_YML_DATA_PARSE,,,$(KEY_TRUE) $(KEY_FALSE)); \
+		| $(call COMPOSER_YML_DATA_PARSE,,,$(KEY_FALSE) $(KEY_TRUE)); \
 	fi \
 		| $(call $(PUBLISH)-library-sort-sh,$(2)) \
 		| while read -r FILE; do \
@@ -18786,22 +19212,22 @@ override $(PUBLISH)-library-index-create = \
 			$(ECHO) "$(_N)"; \
 			$(ECHO) "\"$${FILE}\": [\n" \
 				| $(TEE) --append $(1) $($(DEBUGIT)-output); \
-			if		[ "$(2)" = "$(PUBLISH_METATITL)" ]; then \
-				if	[ "$${FILE}" = "$(KEY_NULL)" ] || \
+			if		[ "$(2)" = "$(PUBLISH_METATITL)" ] || \
+					[ "$(2)" = "$(PUBLISH_METADESC)" ]; \
+			then	if	[ "$${FILE}" = "$(KEY_NULL)" ] || \
 					[ "$${FILE}" = "$(KEY_FALSE)" ]; then		$(YQ_WRITE) "map(select(.\"$(2)\" == $${FILE}))"								$($(PUBLISH)-library-metadata); \
 				elif	[ "$${FILE}" = "$(KEY_TRUE)" ]; then		$(YQ_WRITE) "map(select(	.\"$(2)\" != $(KEY_NULL)	and \
 															.\"$(2)\" != $(KEY_FALSE)	))"						$($(PUBLISH)-library-metadata); \
-				else							$(YQ_WRITE) "map(select(.\"$(COMPOSER_CMS)\".\"$(KEY_META)\" == \"$${FILE}\"))"					$($(PUBLISH)-library-metadata); \
 				fi; \
 			elif		[ "$(2)" = "$(PUBLISH_METADATE)" ]; then \
 				if	[ "$${FILE}" = "$(KEY_NULL)" ] || \
-					[ "$${FILE}" = "$(KEY_TRUE)" ] || \
-					[ "$${FILE}" = "$(KEY_FALSE)" ]; then		$(YQ_WRITE) "map(select(.\"$(COMPOSER_CMS)\".\"$(KEY_DATE)\".\"$(KEY_DATE_LIBRARY)\" == $${FILE}))"		$($(PUBLISH)-library-metadata); \
+					[ "$${FILE}" = "$(KEY_FALSE)" ] || \
+					[ "$${FILE}" = "$(KEY_TRUE)" ]; then		$(YQ_WRITE) "map(select(.\"$(COMPOSER_CMS)\".\"$(KEY_DATE)\".\"$(KEY_DATE_LIBRARY)\" == $${FILE}))"		$($(PUBLISH)-library-metadata); \
 				else							$(YQ_WRITE) "map(select(.\"$(COMPOSER_CMS)\".\"$(KEY_DATE)\".\"$(KEY_DATE_LIBRARY)\" == \"$(!)$${FILE}\"))"	$($(PUBLISH)-library-metadata); \
 				fi; \
 			else	if	[ "$${FILE}" = "$(KEY_NULL)" ] || \
-					[ "$${FILE}" = "$(KEY_TRUE)" ] || \
-					[ "$${FILE}" = "$(KEY_FALSE)" ]; then		$(YQ_WRITE) "map(select(.\"$(2)\" == $${FILE}))"								$($(PUBLISH)-library-metadata); \
+					[ "$${FILE}" = "$(KEY_FALSE)" ] || \
+					[ "$${FILE}" = "$(KEY_TRUE)" ]; then		$(YQ_WRITE) "map(select(.\"$(2)\" == $${FILE}))"								$($(PUBLISH)-library-metadata); \
 				else							$(YQ_WRITE) "map(select(.\"$(2)\" | .[] | contains(\"$${FILE}\")))"						$($(PUBLISH)-library-metadata); \
 				fi; \
 			fi \
@@ -18867,17 +19293,19 @@ ifneq ($(wildcard $($(PUBLISH)-library-index)),)
 #> update: $(HEADERS)-note.*$(_H)
 $(info $(shell $(call $(HEADERS)-note,$(CURDIR),$(_H)$(COMPOSER_LIBRARY),$(PUBLISH)-digest)))
 #>		$(PUBLISH_METATITL)
+#>		$(PUBLISH_METADESC)
 #WORKING:FIX:TESTING:CLISTVAR:DIGEST
 #	mixed make/shell syntax can be improved, here...
 #	use a double $(TOKEN) before the tags, just like $(COMPOSER)$(.)COMPOSER_EXPORTS_* ...
 override $(PUBLISH)-library-digest-glob := $(shell \
 	for TYPE in $(filter-out \
 		$(PUBLISH_METATITL) \
+		$(PUBLISH_METADESC) \
 		,\
 		$(COMPOSER_YML_DATA_METALIST) \
 	); do \
 		$(YQ_WRITE) ".\"$${TYPE}\" | keys | .[]" $($(PUBLISH)-library-index) \
-			| $(call COMPOSER_YML_DATA_PARSE,,,$(KEY_TRUE) $(KEY_FALSE)) \
+			| $(call COMPOSER_YML_DATA_PARSE,,,$(KEY_FALSE) $(KEY_TRUE)) \
 			| while read -r FILE; do \
 				$(ECHO) "$(COMPOSER_LIBRARY)/$${TYPE}-$$( \
 					$(call $(HELPOUT)-$(TARGETS)-format,$${FILE}) \
@@ -18947,11 +19375,12 @@ $($(PUBLISH)-library-digest):
 		$(PUBLISH)-library-digest
 	@$(call $(PUBLISH)-library-digest-file) >$(@)
 
-#>		$(ECHO) "$(PUBLISH_METATITL): $(call COMPOSER_YML_DATA_VAL,library.digest.title)\n";
+#>		$(ECHO) "$(PUBLISH_METATITL): \"$(call COMPOSER_YML_DATA_VAL,library.digest.title)\"\n";
 override $(PUBLISH)-library-digest-file = \
 	{ \
 		$(ECHO) "---\n"; \
-		$(ECHO) "pagetitle: $(call COMPOSER_YML_DATA_VAL,library.digest.title)\n"; \
+		$(ECHO) "pagetitle: \"$(call COMPOSER_YML_DATA_VAL,library.digest.title)\"\n"; \
+		$(ECHO) "$(PUBLISH_METADESC): \"$(call COMPOSER_YML_DATA_VAL,config.metadata.description)\"\n"; \
 		$(ECHO) "$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))\n"; \
 		$(ECHO) "---\n"; \
 		$(ECHO) "$(PUBLISH_CMD_BEG) $(patsubst $(COMPOSER_ROOT)%,$(PUBLISH_CMD_ROOT)%,$($(PUBLISH)-library-digest-src)) $(PUBLISH_CMD_END)\n"; \
@@ -18971,6 +19400,10 @@ $($(PUBLISH)-library-digest-src):
 #>	@$(call $(HEADERS)-note,$(@),*,$(PUBLISH)-digest)
 	@$(ECHO) "" >$(@).$(COMPOSER_BASENAME)
 	@$(ECHO) "$(PUBLISH_CMD_BEG) fold-begin group library-digest $(PUBLISH_CMD_END)\n" >>$(@).$(COMPOSER_BASENAME)
+#WORKING:FIX:TESTING:CLISTVAR:DIGEST
+#	this yq_write is a duplicate of $(PUBLISH)-library-digests-glob...
+#		add sort there, and rewrite this as a $(foreach loop...
+#		use $(wordlist 1,$(DIGEST_COUNT) in place of $(HEAD)...
 	@shopt -s lastpipe; \
 		NUM="0"; \
 		$(YQ_WRITE) " \
@@ -19013,6 +19446,7 @@ $($(PUBLISH)-library-digest-files):
 		{ \
 			$(ECHO) "---\n"; \
 			$(ECHO) "pagetitle: \"$$($(call $(PUBLISH)-library-index-title,$(TYPE),$(NAME)))\"\n"; \
+			$(ECHO) "$(PUBLISH_METADESC): \"$(call COMPOSER_YML_DATA_VAL,config.metadata.description)\"\n"; \
 			$(ECHO) "$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))\n"; \
 			$(ECHO) "---\n"; \
 		} \
@@ -19300,11 +19734,12 @@ $($(PUBLISH)-library-sitemap):
 		$(PUBLISH)-library-sitemap
 	@$(call $(PUBLISH)-library-sitemap-file) >$(@)
 
-#>		$(ECHO) "$(PUBLISH_METATITL): $(call COMPOSER_YML_DATA_VAL,library.sitemap.title)\n";
+#>		$(ECHO) "$(PUBLISH_METATITL): \"$(call COMPOSER_YML_DATA_VAL,library.sitemap.title)\"\n";
 override $(PUBLISH)-library-sitemap-file = \
 	{ \
 		$(ECHO) "---\n"; \
-		$(ECHO) "pagetitle: $(call COMPOSER_YML_DATA_VAL,library.sitemap.title)\n"; \
+		$(ECHO) "pagetitle: \"$(call COMPOSER_YML_DATA_VAL,library.sitemap.title)\"\n"; \
+		$(ECHO) "$(PUBLISH_METADESC): \"$(call COMPOSER_YML_DATA_VAL,config.metadata.description)\"\n"; \
 		$(ECHO) "$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))\n"; \
 		$(ECHO) "---\n"; \
 		$(ECHO) "$(PUBLISH_CMD_BEG) $(patsubst $(COMPOSER_ROOT)%,$(PUBLISH_CMD_ROOT)%,$($(PUBLISH)-library-sitemap-src)) $(PUBLISH_CMD_END)\n"; \
@@ -20011,8 +20446,14 @@ endif
 	@$(LN)									$(PUBLISH_ROOT)/$(PUBLISH_LIBRARY).yml \
 										$(PUBLISH_ROOT)/$(PUBLISH_INCLUDE).$(EXTN_HTML).yml \
 										$($(DEBUGIT)-output)
+	@$(LN)									$(PUBLISH_ROOT)/$(PUBLISH_LIBRARY).yml \
+										$(PUBLISH_ROOT)/$(PUBLISH_SITEMAP).$(EXTN_HTML).yml \
+										$($(DEBUGIT)-output)
 	@$(LN)									$(PUBLISH_ROOT)/$(PUBLISH_LIBRARY_ALT).yml \
 										$(PUBLISH_ROOT)/$(PUBLISH_INCLUDE_ALT).$(EXTN_HTML).yml \
+										$($(DEBUGIT)-output)
+	@$(LN)									$(PUBLISH_ROOT)/$(PUBLISH_LIBRARY_ALT).yml \
+										$(PUBLISH_ROOT)/$(PUBLISH_SITEMAP_ALT).$(EXTN_HTML).yml \
 										$($(DEBUGIT)-output)
 	@$(ECHO) "$(_D)"
 
@@ -20196,8 +20637,8 @@ $(PUBLISH)-$(EXAMPLE)$(_)$(notdir $(PUBLISH_LIBRARY)):
 	@$(call DO_HEREDOC,PUBLISH_PAGE_LIBRARY_ALT)	>$(PUBLISH_ROOT)/$(PUBLISH_LIBRARY_ALT)$(COMPOSER_FILEEXT_SPECIAL)
 	@$(call DO_HEREDOC,PUBLISH_PAGE_INCLUDE)	>$(PUBLISH_ROOT)/$(PUBLISH_INCLUDE)$(COMPOSER_FILEEXT_DEFAULT)
 	@$(call DO_HEREDOC,PUBLISH_PAGE_INCLUDE_ALT)	>$(PUBLISH_ROOT)/$(PUBLISH_INCLUDE_ALT)$(COMPOSER_FILEEXT_DEFAULT)
-	@$(call DO_HEREDOC,PUBLISH_PAGE_SITEMAP)	>$(PUBLISH_ROOT)/$(word 1,$(PUBLISH_DIRS))/$(PUBLISH_SITEMAP_FILE)$(COMPOSER_FILEEXT_DEFAULT)
-	@$(call DO_HEREDOC,PUBLISH_PAGE_SITEMAP_ALT)	>$(PUBLISH_ROOT)/$(word 3,$(PUBLISH_DIRS))/$(PUBLISH_SITEMAP_FILE)$(COMPOSER_FILEEXT_DEFAULT)
+	@$(call DO_HEREDOC,PUBLISH_PAGE_SITEMAP)	>$(PUBLISH_ROOT)/$(PUBLISH_SITEMAP)$(COMPOSER_FILEEXT_DEFAULT)
+	@$(call DO_HEREDOC,PUBLISH_PAGE_SITEMAP_ALT)	>$(PUBLISH_ROOT)/$(PUBLISH_SITEMAP_ALT)$(COMPOSER_FILEEXT_DEFAULT)
 
 ########################################
 #### {{{4 $(PUBLISH)-$(EXAMPLE)$(_)$(COMPOSER_BASENAME)
