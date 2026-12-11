@@ -3123,6 +3123,9 @@ endif
 override $(PUBLISH)-library		:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/$(PUBLISH)-library
 override $(PUBLISH)-library-metadata	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/_metadata.yml
 override $(PUBLISH)-library-index	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/_index.yml
+override $(PUBLISH)-library-feed	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/_feed.yml
+override $(PUBLISH)-library-feed-rss	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/rss.xml
+override $(PUBLISH)-library-feed-atom	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/atom.xml
 override $(PUBLISH)-library-digest	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/digest$(COMPOSER_FILEEXT_DEFAULT)
 override $(PUBLISH)-library-digest-src	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/digest-include$(COMPOSER_FILEEXT_SPECIAL)
 override $(PUBLISH)-library-digest-dir	:= $(if $(COMPOSER_LIBRARY),$(COMPOSER_LIBRARY),$(COMPOSER_ROOT)/$(notdir $(COMPOSER_TMP)))/digest
@@ -4843,8 +4846,8 @@ override define $(HELPOUT)-$(DOITALL)-title =
 $(_M)---$(_D)
 $(_M)$(PUBLISH_METATITL): "$(COMPOSER_HEADLINE)"$(_D)
 $(_M)$(PUBLISH_METADESC): "$(COMPOSER_METADESC)"$(_D)
-$(_M)$(PUBLISH_METADATE): $(COMPOSER_VERSION) ($(COMPOSER_RELDATE))$(_D)
-$(_M)$(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)$(_D)
+$(_M)$(PUBLISH_METADATE): "$(COMPOSER_VERSION) ($(COMPOSER_RELDATE))"$(_D)
+$(_M)$(PUBLISH_METAAUTH): "$(COMPOSER_COMPOSER)"$(_D)
 $(_M)---$(_D)
 endef
 
@@ -6923,9 +6926,9 @@ override define PUBLISH_PAGE_1 =
 ---
 $(if $(1),,$(PUBLISH_METATITL): "$(PUBLISH_PAGE_1_NAME)")
 $(if $(1),,$(PUBLISH_METADESC): "$(PUBLISH_PAGE_1_DESC)")
-$(if $(1),,$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW)))
-$(if $(1),,$(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER))
-$(if $(1),,$(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN))
+$(if $(1),,$(PUBLISH_METADATE): "$(call DATEMARK,$(DATENOW))")
+$(if $(1),,$(PUBLISH_METAAUTH): "$(COMPOSER_COMPOSER)")
+$(if $(1),,$(PUBLISH_METATAGS): "$(PUBLISH_TAGSMAIN)")
 ---
 $(PUBLISH_CMD_BEG) box-begin 1 Introduction $(PUBLISH_CMD_END)
 
@@ -7205,9 +7208,9 @@ override define PUBLISH_PAGE_2 =
 ---
 $(PUBLISH_METATITL): "$(PUBLISH_PAGE_2_NAME)"
 $(PUBLISH_METADESC): "$(PUBLISH_PAGE_2_DESC)"
-$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
-$(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
-$(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
+$(PUBLISH_METADATE): "$(call DATEMARK,$(DATENOW))"
+$(PUBLISH_METAAUTH): "$(COMPOSER_COMPOSER)"
+$(PUBLISH_METATAGS): "$(PUBLISH_TAGSMAIN)"
 ---
 $(PUBLISH_CMD_BEG) box-begin $(SPECIAL_VAL) $(PUBLISH_CMD_END)
 
@@ -7278,14 +7281,14 @@ endef
 
 #> update: $(COMPOSER_DOITALL_$(PUBLISH)-$(EXAMPLE)),$(TESTING)
 
-#>$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
+#>$(PUBLISH_METADATE): "$(call DATEMARK,$(DATENOW))"
 override define PUBLISH_PAGE_3 =
 ---
 $(PUBLISH_METATITL): "$(PUBLISH_PAGE_3_NAME)"
 $(PUBLISH_METADESC): "$(PUBLISH_PAGE_3_DESC)"
-$(PUBLISH_METADATE): $(shell $(call DATEFORMAT,$(DATENOW),$(PUBLISH_PAGES_DATE_FORMAT)))
-$(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
-$(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
+$(PUBLISH_METADATE): "$(shell $(call DATEFORMAT,$(DATENOW),$(PUBLISH_PAGES_DATE_FORMAT)))"
+$(PUBLISH_METAAUTH): "$(COMPOSER_COMPOSER)"
+$(PUBLISH_METATAGS): "$(PUBLISH_TAGSMAIN)"
 ---
 $(PUBLISH_CMD_BEG) box-begin 1 #WORK $(PUBLISH_CMD_END)
 
@@ -7376,9 +7379,9 @@ override define PUBLISH_PAGE_EXAMPLE =
 ---
 $(PUBLISH_METATITL): "$(PUBLISH_PAGE_EXAMPLE_NAME)"
 $(PUBLISH_METADESC): "$(PUBLISH_PAGE_EXAMPLE_DESC)"
-$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
-$(PUBLISH_METAAUTH): [ $(COMPOSER_COMPOSER)$(if	$(1),$(COMMA) $(DONOTDO)-$(PUBLISH_METAAUTH)) ]
-$(PUBLISH_METATAGS): [ $(PUBLISH_TAGSMAIN)$(if	$(1),$(COMMA) $(DONOTDO)-$(PUBLISH_METATAGS)) ]
+$(PUBLISH_METADATE): "$(call DATEMARK,$(DATENOW))"
+$(PUBLISH_METAAUTH): [ "$(COMPOSER_COMPOSER)"$(if	$(1),$(COMMA) "$(DONOTDO)-$(PUBLISH_METAAUTH)") ]
+$(PUBLISH_METATAGS): [ "$(PUBLISH_TAGSMAIN)"$(if	$(1),$(COMMA) "$(DONOTDO)-$(PUBLISH_METATAGS)") ]
 ---
 $(PUBLISH_CMD_BEG) $(PUBLISH_CMD_ROOT)/$(PUBLISH_EXAMPLE)$(COMPOSER_FILEEXT_SPECIAL) $(PUBLISH_CMD_END)
 endef
@@ -7408,9 +7411,9 @@ override define PUBLISH_PAGE_EXAMPLE_INCLUDE =
 ---
 $(PUBLISH_METATITL): "$(PUBLISH_PAGE_EXAMPLE_NAME) [Include File]"
 $(PUBLISH_METADESC): "$(PUBLISH_PAGE_EXAMPLE_DESC)"
-$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
-$(PUBLISH_METAAUTH): [ $(COMPOSER_COMPOSER)$(if	$(1),$(COMMA) $(DONOTDO)-$(PUBLISH_METAAUTH)) ]
-$(PUBLISH_METATAGS): [ $(PUBLISH_TAGSMAIN)$(if	$(1),$(COMMA) $(DONOTDO)-$(PUBLISH_METATAGS)) ]
+$(PUBLISH_METADATE): "$(call DATEMARK,$(DATENOW))"
+$(PUBLISH_METAAUTH): [ "$(COMPOSER_COMPOSER)"$(if	$(1),$(COMMA) "$(DONOTDO)-$(PUBLISH_METAAUTH)") ]
+$(PUBLISH_METATAGS): [ "$(PUBLISH_TAGSMAIN)"$(if	$(1),$(COMMA) "$(DONOTDO)-$(PUBLISH_METATAGS)") ]
 ---
 
 # Page Layout
@@ -7849,9 +7852,9 @@ override define PUBLISH_PAGE_PAGEDIR_HEADER =
 ---
 $(PUBLISH_METATITL): "$(PUBLISH_PAGE_PAGEDIR_NAME)"
 $(PUBLISH_METADESC): "$(PUBLISH_PAGE_PAGEDIR_DESC)"
-$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
-$(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
-$(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
+$(PUBLISH_METADATE): "$(call DATEMARK,$(DATENOW))"
+$(PUBLISH_METAAUTH): "$(COMPOSER_COMPOSER)"
+$(PUBLISH_METATAGS): "$(PUBLISH_TAGSMAIN)"
 ---
 #WORK
 #	metainfo page description text
@@ -7883,9 +7886,9 @@ override define PUBLISH_PAGE_PAGEONE =
 ---
 $(PUBLISH_METATITL): "Page #$(word 2,$(1)) in $(word 1,$(1))"
 $(PUBLISH_METADESC): "$(PUBLISH_PAGE_PAGEONE_DESC)"
-$(PUBLISH_METADATE): $(word 1,$(1))$(PUBLISH_PAGES_DATE)
-$(PUBLISH_METAAUTH): [ $(COMPOSER_COMPOSER), Author 1, Author 2, Author 3 ]
-$(PUBLISH_METATAGS): [ Tag $(word 2,$(1)), Tag 1, Tag 2, Tag 3 ]
+$(PUBLISH_METADATE): "$(word 1,$(1))$(PUBLISH_PAGES_DATE)"
+$(PUBLISH_METAAUTH): [ "$(COMPOSER_COMPOSER)", "Author 1", "Author 2", "Author 3" ]
+$(PUBLISH_METATAGS): [ "Tag $(word 2,$(1))", "Tag 1", "Tag 2", "Tag 3" ]
 ---
 $(if $(and \
 	$(filter $(word 1,$(1)),$(word 1,$(PUBLISH_PAGES_YEARS))) ,\
@@ -7914,9 +7917,9 @@ override define PUBLISH_PAGE_SHOWDIR =
 ---
 $(PUBLISH_METATITL): "$(PUBLISH_PAGE_SHOWDIR_NAME)"
 $(PUBLISH_METADESC): "$(PUBLISH_PAGE_SHOWDIR_DESC)"
-$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
-$(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
-$(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
+$(PUBLISH_METADATE): "$(call DATEMARK,$(DATENOW))"
+$(PUBLISH_METAAUTH): "$(COMPOSER_COMPOSER)"
+$(PUBLISH_METATAGS): "$(PUBLISH_TAGSMAIN)"
 ---
 $(PUBLISH_CMD_BEG) box-begin 1 $(PUBLISH_PAGE_SHOWDIR_NAME) $(PUBLISH_CMD_END)
 
@@ -8014,9 +8017,9 @@ override define PUBLISH_PAGE_INCLUDE_EXAMPLE =
 ---
 $(PUBLISH_METATITL): "$(PUBLISH_PAGE_INCLUDE_NAME$(1))"
 $(PUBLISH_METADESC): "$(PUBLISH_PAGE_INCLUDE_DESC$(1))"
-$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
-$(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
-$(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
+$(PUBLISH_METADATE): "$(call DATEMARK,$(DATENOW))"
+$(PUBLISH_METAAUTH): "$(COMPOSER_COMPOSER)"
+$(PUBLISH_METATAGS): "$(PUBLISH_TAGSMAIN)"
 ---
 $(PUBLISH_CMD_BEG) $(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY$(1))/$(notdir $($(PUBLISH)-library-digest-src)) $(PUBLISH_CMD_END)
 endef
@@ -8029,9 +8032,9 @@ override define PUBLISH_PAGE_SITEMAP_EXAMPLE =
 ---
 $(PUBLISH_METATITL): "$(PUBLISH_PAGE_SITEMAP_NAME$(1))"
 $(PUBLISH_METADESC): "$(PUBLISH_PAGE_SITEMAP_DESC$(1))"
-$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))
-$(PUBLISH_METAAUTH): $(COMPOSER_COMPOSER)
-$(PUBLISH_METATAGS): $(PUBLISH_TAGSMAIN)
+$(PUBLISH_METADATE): "$(call DATEMARK,$(DATENOW))"
+$(PUBLISH_METAAUTH): "$(COMPOSER_COMPOSER)"
+$(PUBLISH_METATAGS): "$(PUBLISH_TAGSMAIN)"
 ---
 $(PUBLISH_CMD_BEG) $(PUBLISH_CMD_ROOT)/$(PUBLISH_LIBRARY$(1))/$(notdir $($(PUBLISH)-library-sitemap-src)) $(PUBLISH_CMD_END)
 endef
@@ -8270,115 +8273,124 @@ override EXT_ICON_CC			:= iVBORw0KGgoAAAANSUhEUgAAAFgAAAAfCAMAAABUFvrSAAAAIGNIUk
 # https://rssvalidator.app/atom-vs-rss
 # https://validator.w3.org/feed
 
-#WORKING:ADD:RSS
-#	add rss file creation to digest
-#	add icon to examples/configurations and personal sites
-
 override CUSTOM_TEMPLATES = $(subst |, ,$(subst $(NULL) ,,$(strip \
 	|RSS	;rss	;xml \
 	|ATOM	;atom	;xml \
 )))
 
+#WORKING:ADD:RSS
+#	add rss file creation to digest
+#	add icon to examples/configurations and personal sites
+
+.PHONY: FEEDTEST
+FEEDTEST:
+	@$(ECHO) "" >$(COMPOSER_ROOT)/feed.yml
+	@$(call DO_HEREDOC,HEREDOC_CUSTOM_TEMPLATE_FEED_YML_BEG) \
+		| $(SED) \
+			-e "s|<!--.*-->[[:space:]]*||g" \
+		>>$(COMPOSER_ROOT)/feed.yml
+	@$(foreach FILE,1 2 3,\
+		$(call DO_HEREDOC,HEREDOC_CUSTOM_TEMPLATE_FEED_YML_ENTRY,,$(FILE)) \
+			| $(YQ_READ) \
+			| $(YQ_WRITE_FILE) \
+			| $(SED) \
+				-e "s|^|    |g" \
+				-e "s|  ($(PUBLISH_METATITL)[:])|- \1|g" \
+			>>$(COMPOSER_ROOT)/feed.yml; \
+		$(ECHO) "    content: |\n" >>$(COMPOSER_ROOT)/feed.yml; \
+		$(call DO_HEREDOC,HEREDOC_CUSTOM_TEMPLATE_FEED_YML_ENTRY,,$(FILE)) \
+			| $(SED) \
+				-e "1,/^---$$/d" \
+				-e "s|^|      |g" \
+			>>$(COMPOSER_ROOT)/feed.yml; \
+		$(call NEWLINE) \
+	)
+	@$(call DO_HEREDOC,HEREDOC_CUSTOM_TEMPLATE_FEED_YML_END) >>$(COMPOSER_ROOT)/feed.yml
+	@$(ECHO) "$(_H)"
+	@$(CAT) $(COMPOSER_ROOT)/feed.yml
+	@$(ECHO) "$(_F)"
+	@$(PANDOC_MD_TO_HTML) --template="$(COMPOSER_DAT)/template.rss" --output="$(COMPOSER_ROOT)/rss.xml" $(COMPOSER_ROOT)/feed.yml
+	@$(PANDOC_MD_TO_HTML) --template="$(COMPOSER_DAT)/template.atom" --output="$(COMPOSER_ROOT)/atom.xml" $(COMPOSER_ROOT)/feed.yml
+	@$(ECHO) "$(_M)"; $(CAT) $(COMPOSER_ROOT)/rss.xml
+	@$(ECHO) "$(_C)"; $(CAT) $(COMPOSER_ROOT)/atom.xml
+	@$(ECHO) "$(_D)"
+
+override define HEREDOC_CUSTOM_TEMPLATE_FEED_YML_BEG =
+---
+$(PUBLISH_METATITL): "test title"
+$(PUBLISH_METADESC): "$(call COMPOSER_YML_DATA_VAL,config.metadata.description)"
+$(PUBLISH_METADATE): "test date"
+$(PUBLISH_METAAUTH): "test author"
+id: "test id"
+homepage: "$(call COMPOSER_YML_DATA_VAL,config.metadata.homepage)"
+copyright: "$(call COMPOSER_YML_DATA_VAL,config.navbars.copyright)"
+updated: "test updated"
+lang: "$(c_lang)"
+entries:
+endef
+
+override define HEREDOC_CUSTOM_TEMPLATE_FEED_YML_ENTRY =
+---
+$(PUBLISH_METATITL): "title #$(1)"
+$(PUBLISH_METADESC): "description #$(1)"
+$(PUBLISH_METADATE): "date #$(1)"
+$(PUBLISH_METAAUTH):
+  - "author #$(1)-1"
+  - "author #$(1)-2"
+  - "author #$(1)-3"
+link: "link #$(1)"
+guid: "guid #$(1)"
+---
+# content #$(1)
+
+content #$(1)-1
+
+content #$(1)-2
+
+content #$(1)-3
+endef
+
+override define HEREDOC_CUSTOM_TEMPLATE_FEED_YML_END =
+---
+endef
+
 ########################################
 ### {{{3 RSS
 ########################################
 
+#WORKING:ADD:RSS
+# <docs>https://www.rssboard.org/rss-specification</docs>
+# <atom:link href="https://www.rssboard.org/files/sample-rss-2.xml" rel="self" type="application/rss+xml"/>
+
 # https://www.w3schools.com/xml/xml_rss.asp
 # https://www.rssboard.org/files/sample-rss-2.xml
-override define HEREDOC_CUSTOM_TEMPLATE_RSS =
 
-#WORKING:ADD:RSS
+override define HEREDOC_CUSTOM_TEMPLATE_RSS =
 <?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
 <channel>
 
-  <title>W3Schools Home Page</title>
-  <link>https://www.w3schools.com</link>
-  <description>Free web building tutorials</description>
+$${if(title)}<title>$${title}</title>$${endif}
+$${if(description)}<description>$${description}</description>$${endif}
+$${if(date)}<pubDate>$${date}</pubDate>$${endif}
+$${if(homepage)}<link>$${homepage}</link>$${endif}
+$${if(updated)}<lastBuildDate>$${updated}</lastBuildDate>$${endif}
+$${if(lang)}<language>$${lang}</language>$${endif}
+<generator>$(COMPOSER_TECHNAME)</generator>
+$${for(entries)}
 
-  <item>
-    <title>RSS Tutorial</title>
-    <link>https://www.w3schools.com/xml/xml_rss.asp</link>
-    <description>New RSS tutorial on W3Schools</description>
-  </item>
-
-  <item>
-    <title>XML Tutorial</title>
-    <link>https://www.w3schools.com/xml</link>
-    <description>New XML tutorial on W3Schools</description>
-  </item>
-
-</channel>
-</rss>
-
-#WORKING:ADD:RSS
-<rss version="2.0">
-  <channel>
-
-  <title>NASA Space Station News</title>
-  <link>http://www.nasa.gov/</link>
-  <description>
-    A RSS news feed containing the latest NASA press releases on the International Space Station.
-  </description>
-  <language>en-us</language>
-  <pubDate>Tue, 10 Jun 2003 04:00:00 GMT</pubDate>
-  <lastBuildDate>Fri, 21 Jul 2023 09:04 EDT</lastBuildDate>
-  <docs>https://www.rssboard.org/rss-specification</docs>
-  <generator>Blosxom 2.1.2</generator>
-  <managingEditor>neil.armstrong@example.com (Neil Armstrong)</managingEditor>
-  <webMaster>sally.ride@example.com (Sally Ride)</webMaster>
-  <atom:link href="https://www.rssboard.org/files/sample-rss-2.xml" rel="self" type="application/rss+xml"/>
-
-  <item>
-    <title>Louisiana Students to Hear from NASA Astronauts Aboard Space Station</title>
-    <link>http://www.nasa.gov/press-release/louisiana-students-to-hear-from-nasa-astronauts-aboard-space-station</link>
-    <description>
-      As part of the state's first Earth-to-space call, students from Louisiana will have an opportunity soon to hear from NASA astronauts aboard the International Space Station.
-    </description>
-    <pubDate>Fri, 21 Jul 2023 09:04 EDT</pubDate>
-    <guid>http://www.nasa.gov/press-release/louisiana-students-to-hear-from-nasa-astronauts-aboard-space-station</guid>
-  </item>
-
-  <item>
-    <description>
-      NASA has selected KBR Wyle Services, LLC, of Fulton, Maryland, to provide mission and flight crew operations support for the International Space Station and future human space exploration.
-    </description>
-    <link>http://www.nasa.gov/press-release/nasa-awards-integrated-mission-operations-contract-iii</link>
-    <pubDate>Thu, 20 Jul 2023 15:05 EDT</pubDate>
-    <guid>http://www.nasa.gov/press-release/nasa-awards-integrated-mission-operations-contract-iii</guid>
-  </item>
-
-  <item>
-    <title>NASA Expands Options for Spacewalking, Moonwalking Suits</title>
-    <link>http://www.nasa.gov/press-release/nasa-expands-options-for-spacewalking-moonwalking-suits-services</link>
-    <description>
-      NASA has awarded Axiom Space and Collins Aerospace task orders under existing contracts to advance spacewalking capabilities in low Earth orbit, as well as moonwalking services for Artemis missions.
-    </description>
-    <enclosure url="http://www.nasa.gov/sites/default/files/styles/1x1_cardfeed/public/thumbnails/image/iss068e027836orig.jpg?itok=ucNUaaGx" length="1032272" type="image/jpeg"/>
-    <pubDate>Mon, 10 Jul 2023 14:14 EDT</pubDate>
-    <guid>http://www.nasa.gov/press-release/nasa-expands-options-for-spacewalking-moonwalking-suits-services</guid>
-  </item>
-
-  <item>
-    <title>NASA to Provide Coverage as Dragon Departs Station</title>
-    <link>http://www.nasa.gov/press-release/nasa-to-provide-coverage-as-dragon-departs-station-with-science</link>
-    <description>
-      NASA is set to receive scientific research samples and hardware as a SpaceX Dragon cargo resupply spacecraft departs the International Space Station on Thursday, June 29.
-    </description>
-    <pubDate>Tue, 20 May 2003 08:56:02 GMT</pubDate>
-    <guid>http://www.nasa.gov/press-release/nasa-to-provide-coverage-as-dragon-departs-station-with-science</guid>
-  </item>
-
-  <item>
-    <title>NASA Plans Coverage of Roscosmos Spacewalk Outside Space Station</title>
-    <link>http://liftoff.msfc.nasa.gov/news/2003/news-laundry.asp</link>
-    <description>
-      Compared to earlier spacecraft, the International Space Station has many luxuries, but laundry facilities are not one of them. Instead, astronauts have other options.
-    </description>
-    <enclosure url="http://www.nasa.gov/sites/default/files/styles/1x1_cardfeed/public/thumbnails/image/spacex_dragon_june_29.jpg?itok=nIYlBLme" length="269866" type="image/jpeg"/>
-    <pubDate>Mon, 26 Jun 2023 12:45 EDT</pubDate>
-    <guid>http://liftoff.msfc.nasa.gov/2003/05/20.html#item570</guid>
-  </item>
+<item>
+$${if(entries.title)}<title>$${entries.title}</title>$${endif}
+$${if(entries.date)}<pubDate>$${entries.date}</pubDate>$${endif}
+$${if(entries.link)}<link>$${entries.link}</link>$${endif}
+$${if(entries.guid)}<guid>$${entries.guid}</guid>$${endif}
+$${if(entries.content)}
+<description>
+$${entries.content}
+</description>
+$${endif}
+</item>
+$${endfor}
 
 </channel>
 </rss>
@@ -8388,75 +8400,51 @@ endef
 ### {{{3 Atom
 ########################################
 
+#WORKING:ADD:RSS
+# <id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
+# <id>tag:example.org,2003:3.2397</id>
+# <language>$${lang}</language>
+# <link rel="alternate" type="text/html" hreflang="en" href="http://example.org/"/>
+# <link rel="self" type="application/atom+xml" href="http://example.org/feed.atom"/>
+
 # https://validator.w3.org/feed/docs/atom.html
 # https://validator.w3.org/feed/docs/rfc4287.html
+
 override define HEREDOC_CUSTOM_TEMPLATE_ATOM =
-
-#WORKING:ADD:RSS:ATOM
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
 
-  <title>Example Feed</title>
-  <link href="http://example.org/"/>
-  <updated>2003-12-13T18:30:02Z</updated>
-  <author>
-    <name>John Doe</name>
-  </author>
-  <id>urn:uuid:60a76c80-d399-11d9-b93C-0003939e0af6</id>
+$${if(title)}<title>$${title}</title>$${endif}
+$${if(description)}<subtitle>$${description}</subtitle>$${endif}
+$${if(date)}<updated>$${date}</updated>$${endif}
+$${if(author)}<author><name>$${author}</name></author>$${endif}
+$${if(id)}<id>$${id}</id>$${endif}
+$${if(homepage)}<link>$${homepage}</link>$${endif}
+$${if(copyright)}<rights>$${copyright}</rights>$${endif}
+<generator uri="$(COMPOSER_HOMEPAGE)" version="$(COMPOSER_VERSION)">$(COMPOSER_TECHNAME)</generator>
+$${for(entries)}
 
-  <entry>
-    <title>Atom-Powered Robots Run Amok</title>
-    <link href="http://example.org/2003/12/13/atom03"/>
-    <id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
-    <updated>2003-12-13T18:30:02Z</updated>
-    <summary>Some text.</summary>
-  </entry>
-
-</feed>
-
-#WORKING:ADD:RSS:ATOM
-<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
-
-  <title type="text">dive into mark</title>
-  <subtitle type="html">
-    A &lt;em&gt;lot&lt;/em&gt; of effort
-    went into making this effortless
-  </subtitle>
-  <updated>2005-07-31T12:29:29Z</updated>
-  <id>tag:example.org,2003:3</id>
-  <link rel="alternate" type="text/html" hreflang="en" href="http://example.org/"/>
-  <link rel="self" type="application/atom+xml" href="http://example.org/feed.atom"/>
-  <rights>Copyright (c) 2003, Mark Pilgrim</rights>
-  <generator uri="http://www.example.com/" version="1.0">
-    Example Toolkit
-  </generator>
-
-  <entry>
-    <title>Atom draft-07 snapshot</title>
-    <link rel="alternate" type="text/html" href="http://example.org/2005/04/02/atom"/>
-    <link rel="enclosure" type="audio/mpeg" length="1337" href="http://example.org/audio/ph34r_my_podcast.mp3"/>
-    <id>tag:example.org,2003:3.2397</id>
-    <updated>2005-07-31T12:29:29Z</updated>
-    <published>2003-12-13T08:29:29-04:00</published>
-    <author>
-      <name>Mark Pilgrim</name>
-      <uri>http://example.org/</uri>
-      <email>f8dy@example.com</email>
-    </author>
-    <contributor>
-      <name>Sam Ruby</name>
-    </contributor>
-    <contributor>
-      <name>Joe Gregorio</name>
-    </contributor>
-    <content type="xhtml" xml:lang="en"
-     xml:base="https://web.archive.org/web/20110926231958/http://diveintomark.org/">
-      <div xmlns="http://www.w3.org/1999/xhtml">
-        <p><i>[Update: The Atom draft is finished.]</i></p>
-      </div>
-    </content>
-  </entry>
+<entry>
+$${if(entries.title)}<title>$${entries.title}</title>$${endif}
+$${if(entries.description)}<summary>$${entries.description}</summary>$${endif}
+$${if(entries.date)}<published>$${entries.date}</published>$${endif}
+$${for(entries.author)}
+<author><name>$${entries.author}</name></author>
+$${endfor}
+$${if(entries.link)}<link href="$${entries.link}"></link>$${endif}
+$${if(entries.guid)}<guid>$${entries.guid}</guid>$${endif}
+<!-- #WORKING:ADD:RSS -->
+<link rel="alternate" type="text/html" href="http://example.org/2005/04/02/atom"/>
+<link rel="enclosure" type="audio/mpeg" length="1337" href="http://example.org/audio/ph34r_my_podcast.mp3"/>
+$${if(entries.content)}
+<content type="xhtml" xml:lang="en" xml:base="https://web.archive.org/web/20110926231958/http://diveintomark.org/">
+<div xmlns="http://www.w3.org/1999/xhtml">
+$${entries.content}
+</div>
+</content>
+$${endif}
+</entry>
+$${endfor}
 
 </feed>
 endef
@@ -13134,7 +13122,7 @@ endef
 override define HEREDOC_LICENSE =
 ---
 pagetitle: "$(COMPOSER_LICENSE_HEADLINE)"
-$(PUBLISH_METADATE): $(COMPOSER_VERSION) ($(COMPOSER_RELDATE))
+$(PUBLISH_METADATE): "$(COMPOSER_VERSION) ($(COMPOSER_RELDATE))"
 ---
 
 # $(COMPOSER_LICENSE_HEADLINE)
@@ -19266,6 +19254,11 @@ override $(PUBLISH)-library-index-title = \
 #> update: $(PUBLISH)-library-$(@)
 
 override $(PUBLISH)-library-digest-vars = \
+	$(eval override FEED_HOMEPAGE		:= $(call COMPOSER_YML_DATA_VAL,config.metadata.homepage)) \
+	$(eval override FEED_DESCRIPTION	:= $(call COMPOSER_YML_DATA_VAL,config.metadata.description)) \
+	$(eval override FEED_COPYRIGHT		:= $(call COMPOSER_YML_DATA_VAL,config.navbars.copyright)) \
+	\
+	$(eval override DIGEST_TITLE		:= $(call COMPOSER_YML_DATA_VAL,library.digest.title)) \
 	$(eval override DIGEST_CONTINUE		:= $(call COMPOSER_YML_DATA_VAL,library.digest.continue)) \
 	$(eval override DIGEST_PERMALINK	:= $(call COMPOSER_YML_DATA_VAL,library.digest.permalink)) \
 	$(eval override DIGEST_CHARS		:= $(call COMPOSER_YML_DATA_VAL,library.digest.chars)) \
@@ -19361,22 +19354,48 @@ $($(PUBLISH)-library-digest): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_
 $($(PUBLISH)-library-digest): $($(PUBLISH)-library-digest-src)
 $($(PUBLISH)-library-digest): $($(PUBLISH)-library-digest-files)
 $($(PUBLISH)-library-digest): $($(PUBLISH)-library-digests-files)
+$($(PUBLISH)-library-digest): $(call $(PUBLISH)-library-digest-vars,digest)
 $($(PUBLISH)-library-digest):
 	@$(MAKE) \
 		COMPOSER_DOITALL_$(PUBLISH)="$(DOFORCE)" \
 		$(PUBLISH)-library-digest
+	@$(ECHO) "$(_F)"
+	@$(PANDOC_MD_TO_HTML) --template="$(COMPOSER_DAT)/template.rss" --output="$($(PUBLISH)-library-feed-rss)" $($(PUBLISH)-library-feed)
+	@$(PANDOC_MD_TO_HTML) --template="$(COMPOSER_DAT)/template.atom" --output="$($(PUBLISH)-library-feed-atom)" $($(PUBLISH)-library-feed)
+	@$(ECHO) "$(_D)"
 	@$(call $(PUBLISH)-library-digest-file) >$(@)
 
-#>		$(ECHO) "$(PUBLISH_METATITL): \"$(call COMPOSER_YML_DATA_VAL,library.digest.title)\"\n";
+#>		$(ECHO) "$(PUBLISH_METATITL): \"$(DIGEST_TITLE)\"\n";
 override $(PUBLISH)-library-digest-file = \
 	{ \
 		$(ECHO) "---\n"; \
-		$(ECHO) "pagetitle: \"$(call COMPOSER_YML_DATA_VAL,library.digest.title)\"\n"; \
-		$(ECHO) "$(PUBLISH_METADESC): \"$(call COMPOSER_YML_DATA_VAL,config.metadata.description)\"\n"; \
-		$(ECHO) "$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))\n"; \
+		$(ECHO) "pagetitle: \"$(DIGEST_TITLE)\"\n"; \
+		$(ECHO) "$(PUBLISH_METADESC): \"$(FEED_DESCRIPTION)\"\n"; \
+		$(ECHO) "$(PUBLISH_METADATE): \"$(call DATEMARK,$(DATENOW))\"\n"; \
 		$(ECHO) "---\n"; \
 		$(ECHO) "$(PUBLISH_CMD_BEG) $(patsubst $(COMPOSER_ROOT)%,$(PUBLISH_CMD_ROOT)%,$($(PUBLISH)-library-digest-src)) $(PUBLISH_CMD_END)\n"; \
 	}
+
+#WORKING:ADD:RSS
+#	add a metadata author to composer.yml, and do a metainfo-block pass-through like description...
+#	also need to add FEED_AUTHOR to digest-vars and sitemap-vars...
+#	add to all constructed library pages...?
+override define $(PUBLISH)-library-feed-file-beg =
+---
+$(PUBLISH_METATITL): "$(DIGEST_TITLE)"
+$(PUBLISH_METADESC): "$(FEED_DESCRIPTION)"
+$(PUBLISH_METADATE): "$(call DATEMARK,$(DATENOW))"
+$(PUBLISH_METAAUTH): "$(FEED_AUTHOR)"
+id: "$(FEED_HOMEPAGE)"
+homepage: "$(FEED_HOMEPAGE)"
+copyright: "$(FEED_COPYRIGHT)"
+updated: "$(call DATEMARK,$(DATENOW))"
+lang: "$(c_lang)"
+entries:
+endef
+override define $(PUBLISH)-library-feed-file-end =
+---
+endef
 
 ########################################
 ##### {{{5 $(PUBLISH)-library-digest-src
@@ -19391,11 +19410,20 @@ $($(PUBLISH)-library-digest-src): $(call $(PUBLISH)-library-digest-vars,digest)
 $($(PUBLISH)-library-digest-src):
 #>	@$(call $(HEADERS)-note,$(@),*,$(PUBLISH)-digest)
 	@$(ECHO) "" >$(@).$(COMPOSER_BASENAME)
+	@$(ECHO) "" >$($(PUBLISH)-library-feed).$(COMPOSER_BASENAME)
 	@$(ECHO) "$(PUBLISH_CMD_BEG) fold-begin group library-digest $(PUBLISH_CMD_END)\n" >>$(@).$(COMPOSER_BASENAME)
+	@$(call DO_HEREDOC,$(PUBLISH)-library-feed-file-beg) \
+		| $(SED) "s|<!--.*-->[[:space:]]*||g" \
+		>>$($(PUBLISH)-library-feed).$(COMPOSER_BASENAME)
 #WORKING:FIX:TESTING:CLISTVAR:DIGEST
 #	this yq_write is a duplicate of $(PUBLISH)-library-digests-glob...
 #		add sort there, and rewrite this as a $(foreach loop...
 #		use $(wordlist 1,$(DIGEST_COUNT) in place of $(HEAD)...
+#WORKING:FIX:TESTING:CLISTVAR:DIGEST
+#	this metainfo-block does not have full paths...
+#WORKING:ADD:RSS
+#	@$(eval override DIGEST_COUNT := 1)
+#	need to convert guid/link extension to $(EXTN_HTML) ...
 	@shopt -s lastpipe; \
 		NUM="0"; \
 		$(YQ_WRITE) " \
@@ -19406,12 +19434,34 @@ $($(PUBLISH)-library-digest-src):
 		| $(call COMPOSER_YML_DATA_PARSE) \
 		| $(HEAD) -n$(DIGEST_COUNT) \
 	| while read -r FILE; do \
+		$(call PUBLISH_SH_RUN) metainfo-block $(SPECIAL_VAL) $(COMPOSER_LIBRARY_ROOT)/$${FILE} \
+			$($(PUBLISH)-$(DEBUGIT)-date) \
+			| $(YQ_READ) " \
+				.\"guid\" = \"$(FEED_HOMEPAGE)/$${FILE}\" \
+				| .\"link\" = \"$(FEED_HOMEPAGE)/$${FILE}\" \
+				" \
+			| $(YQ_WRITE_FILE) \
+			| $(SED) \
+				-e "s|^|    |g" \
+				-e "s|^    pagetitle[:](.*)$$|  - $(PUBLISH_METATITL):\1|g" \
+			>>$($(PUBLISH)-library-feed).$(COMPOSER_BASENAME); \
+		$(ECHO) "    content: |\n" \
+			>>$($(PUBLISH)-library-feed).$(COMPOSER_BASENAME); \
+		$(call PUBLISH_SH_RUN) $(MENU_SELF) \
+				$(COMPOSER_LIBRARY_ROOT)/$${FILE} \
+				$(INCLUDE_FILE_APPEND) \
+			| $(SED) \
+				-e "s|$(PUBLISH_CMD_ROOT)|$(FEED_HOMEPAGE)|g" \
+				-e "s|^|      |g" \
+			>>$($(PUBLISH)-library-feed).$(COMPOSER_BASENAME); \
 		$(call $(PUBLISH)-library-digest-create,$(@).$(COMPOSER_BASENAME),$${FILE}); \
 		NUM="$$($(EXPR) $${NUM} + 1)"; \
 	done
 	@$(ECHO) "$(PUBLISH_CMD_BEG) fold-end group $(PUBLISH_CMD_END)\n" >>$(@).$(COMPOSER_BASENAME)
+	@$(call DO_HEREDOC,$(PUBLISH)-library-feed-file-end) >>$($(PUBLISH)-library-feed).$(COMPOSER_BASENAME)
 	@$(ECHO) "$(_S)"
 	@$(MV) $(@).$(COMPOSER_BASENAME) $(@) $($(DEBUGIT)-output)
+	@$(MV) $($(PUBLISH)-library-feed).$(COMPOSER_BASENAME) $($(PUBLISH)-library-feed) $($(DEBUGIT)-output)
 	@$(ECHO) "$(_D)"
 
 ########################################
@@ -19439,7 +19489,7 @@ $($(PUBLISH)-library-digest-files):
 			$(ECHO) "---\n"; \
 			$(ECHO) "pagetitle: \"$$($(call $(PUBLISH)-library-index-title,$(TYPE),$(NAME)))\"\n"; \
 			$(ECHO) "$(PUBLISH_METADESC): \"$(call COMPOSER_YML_DATA_VAL,config.metadata.description)\"\n"; \
-			$(ECHO) "$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))\n"; \
+			$(ECHO) "$(PUBLISH_METADATE): \"$(call DATEMARK,$(DATENOW))\"\n"; \
 			$(ECHO) "---\n"; \
 		} \
 			>>$(@).$(COMPOSER_BASENAME); \
@@ -19513,13 +19563,9 @@ $($(PUBLISH)-library-digests-files):
 	@$(ECHO) "$(_S)"
 	@$(MKDIR) $(abspath $(dir $(@))) $($(DEBUGIT)-output)
 	@$(ECHO) "$(_N)"
-#>		$(ECHO) "<!-- $(MARKER) $($(@)) -->\n"; \
-#>		$(ECHO) "<!-- $($(@)) $(MARKER) "; \
-#>		cd $(COMPOSER_LIBRARY_ROOT)/$(dir $($(@))) && \
-#>			$(call PUBLISH_SH_RUN) metainfo-block . $(filter-out $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY)),$(^)) \
-#>				$($(PUBLISH)-$(DEBUGIT)-date) \
-#>				; \
-#>		$(ECHO) " -->\n\n"
+#>		$(call PUBLISH_SH_RUN) metainfo-block $(SPECIAL_VAL) \
+#>				$(filter-out $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY)),$(^)) \
+#>			$($(PUBLISH)-$(DEBUGIT)-date);
 #> magic token!
 	@{ \
 		$(call PUBLISH_SH_RUN) $(MENU_SELF) \
@@ -19527,8 +19573,8 @@ $($(PUBLISH)-library-digests-files):
 				$($(PUBLISH)-library-append) \
 				$(INCLUDE_FILE_APPEND) \
 			$($(PUBLISH)-$(DEBUGIT)-date) \
-			| $(SED) "s|$(PUBLISH_CMD_ROOT)|$(TOKEN)|g" \
 			$(if $(COMPOSER_DEBUGIT),| $(TEE) $(@)$(COMPOSER_FILEEXT_SPECIAL)) \
+			| $(SED) "s|$(PUBLISH_CMD_ROOT)|$(TOKEN)|g" \
 			| $(PANDOC_MD_TO_JSON) \
 			>$(@).json; \
 		LEN="$$($(EXPR) $$( \
@@ -19615,6 +19661,11 @@ $($(PUBLISH)-library-digests-files):
 #> update: $(CONFIGS)$(.)COMPOSER_.*
 
 override $(PUBLISH)-library-sitemap-vars = \
+	$(eval override FEED_HOMEPAGE		:= $(call COMPOSER_YML_DATA_VAL,config.metadata.homepage)) \
+	$(eval override FEED_DESCRIPTION	:= $(call COMPOSER_YML_DATA_VAL,config.metadata.description)) \
+	$(eval override FEED_COPYRIGHT		:= $(call COMPOSER_YML_DATA_VAL,config.navbars.copyright)) \
+	\
+	$(eval override SITEMAP_TITLE		:= $(call COMPOSER_YML_DATA_VAL,library.sitemap.title)) \
 	$(eval override SITEMAP_EXCLUDE		:= $(call COMPOSER_YML_DATA_VAL,library.sitemap.exclude,, $(NULL))) \
 	$(eval override SITEMAP_EXPANDED	:= $(call COMPOSER_YML_DATA_VAL,library.sitemap.expanded)) \
 	$(eval override SITEMAP_SPACER		:= $(call COMPOSER_YML_DATA_VAL,library.sitemap.spacer)) \
@@ -19720,19 +19771,20 @@ endif
 $($(PUBLISH)-library-sitemap): $(call $(COMPOSER_PANDOC)-dependencies,$(COMPOSER_LIBRARY))
 $($(PUBLISH)-library-sitemap): $($(PUBLISH)-library-sitemap-src)
 $($(PUBLISH)-library-sitemap): $($(PUBLISH)-library-sitemap-files)
+$($(PUBLISH)-library-sitemap): $($(PUBLISH)-library-sitemap-vars)
 $($(PUBLISH)-library-sitemap):
 	@$(MAKE) \
 		COMPOSER_DOITALL_$(PUBLISH)="$(DOFORCE)" \
 		$(PUBLISH)-library-sitemap
 	@$(call $(PUBLISH)-library-sitemap-file) >$(@)
 
-#>		$(ECHO) "$(PUBLISH_METATITL): \"$(call COMPOSER_YML_DATA_VAL,library.sitemap.title)\"\n";
+#>		$(ECHO) "$(PUBLISH_METATITL): \"$(SITEMAP_TITLE)\"\n";
 override $(PUBLISH)-library-sitemap-file = \
 	{ \
 		$(ECHO) "---\n"; \
-		$(ECHO) "pagetitle: \"$(call COMPOSER_YML_DATA_VAL,library.sitemap.title)\"\n"; \
-		$(ECHO) "$(PUBLISH_METADESC): \"$(call COMPOSER_YML_DATA_VAL,config.metadata.description)\"\n"; \
-		$(ECHO) "$(PUBLISH_METADATE): $(call DATEMARK,$(DATENOW))\n"; \
+		$(ECHO) "pagetitle: \"$(SITEMAP_TITLE)\"\n"; \
+		$(ECHO) "$(PUBLISH_METADESC): \"$(FEED_DESCRIPTION)\"\n"; \
+		$(ECHO) "$(PUBLISH_METADATE): \"$(call DATEMARK,$(DATENOW))\"\n"; \
 		$(ECHO) "---\n"; \
 		$(ECHO) "$(PUBLISH_CMD_BEG) $(patsubst $(COMPOSER_ROOT)%,$(PUBLISH_CMD_ROOT)%,$($(PUBLISH)-library-sitemap-src)) $(PUBLISH_CMD_END)\n"; \
 	}
